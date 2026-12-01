@@ -26,6 +26,16 @@ class WhAppController extends Controller
 
         // Master templates uploaded by admin
         $masterTemplates = masterwhapp::where('status', 1)->get();
+        $activeMasterImages = $masterTemplates->pluck('image')->filter()->values()->all();
+
+        // Remove stale/deleted/inactive admin templates from this vendor's synced list
+        if (empty($activeMasterImages)) {
+            wh_app::where("vendor_id", $vendor_id)->delete();
+        } else {
+            wh_app::where("vendor_id", $vendor_id)
+                ->whereNotIn('image', $activeMasterImages)
+                ->delete();
+        }
 
         // Existing templates customized by this vendor
         $vendorTemplates = wh_app::where("vendor_id", $vendor_id)->get();
@@ -147,9 +157,27 @@ class WhAppController extends Controller
 
         if($wh)
         {
+            $dir = public_path($this->main_image_path);
+            $master = masterwhapp::where('image', $wh->image)->first();
+            $studioConfig = null;
+            $rawImage = null;
+
+            if ($master) {
+                $studioFile = $dir . '/studio_' . $master->id . '.json';
+                if (file_exists($studioFile)) {
+                    $studioConfig = json_decode(file_get_contents($studioFile), true);
+                }
+                $rawMatches = glob($dir . '/raw_' . $master->id . '.*');
+                if (!empty($rawMatches)) {
+                    $rawImage = basename($rawMatches[0]);
+                }
+            }
+
             return response()->json([
                 'status' => 200,
-                'whapp'  => $wh
+                'whapp'  => $wh,
+                'studio_config' => $studioConfig,
+                'raw_image' => $rawImage,
             ]);
         }
         else

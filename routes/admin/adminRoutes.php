@@ -312,6 +312,7 @@ Route::controller(PinCodeController1::class)->group(function(){
 
 //marketting   
 Route::post('whatsapp/changestatus', [WhAppController::class, 'changestatus'])->name('whatsapp.changestatus');
+Route::post('whatsapp/save-poster', [WhAppController::class, 'savePoster'])->name('whatsapp.save_poster');
 Route::resource('whatsapp',  WhAppController::class,['names' => 'whatsapp']);
 Route::post('facebook/changestatus', [FaceBookController::class, 'changestatus'])->name('facebook.changestatus');
 Route::post('facebook/approve', [FaceBookController::class, 'approve'])->name('facebook.approve');

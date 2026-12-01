@@ -115,23 +115,23 @@ class WhAppController extends Controller
     {
         $wh = wh_app::find($id);
 
-        //return ($ox);
-        
-        if($wh)
-        {
-            return response()->json([
+        if ($wh) {
+            $dir = public_path($this->main_image_path);
+            $studioFile = $dir . '/studio_' . $wh->id . '.json';
+            $studioConfig = file_exists($studioFile) ? json_decode(file_get_contents($studioFile), true) : null;
+            $rawMatches = glob($dir . '/raw_' . $wh->id . '.*');
+            $rawImage = !empty($rawMatches) ? basename($rawMatches[0]) : null;
 
-                'status'=>200,
-                'whapp'=>$wh
-               
+            return response()->json([
+                'status' => 200,
+                'whapp' => $wh,
+                'studio_config' => $studioConfig,
+                'raw_image' => $rawImage,
             ]);
-        }
-        else
-        {
+        } else {
             return response()->json([
-
-                'status'=>404,
-                'message'=>'oxygen not found',
+                'status' => 404,
+                'message' => 'oxygen not found',
             ]);
         }
     }
@@ -209,12 +209,21 @@ class WhAppController extends Controller
     {
         try {
             $image = wh_app::find($id);
-           // print_r($image);exit();
-            $file = $this->main_image_path . "/" . $image->image;
-            
-            if (file_exists($file)) unlink($file);
-            //dd($file);
-            wh_app::where("id", $id)->delete();
+            if ($image) {
+                $dir = public_path($this->main_image_path);
+                if (!empty($image->image)) {
+                    $file = $dir . "/" . $image->image;
+                    if (file_exists($file)) @unlink($file);
+                    \App\Models\vendor\Marketting\wh_app::where('image', $image->image)->delete();
+                }
+                foreach (glob($dir . '/raw_' . $image->id . '.*') as $rawFile) {
+                    if (file_exists($rawFile)) @unlink($rawFile);
+                }
+                $studioFile = $dir . '/studio_' . $image->id . '.json';
+                if (file_exists($studioFile)) @unlink($studioFile);
+
+                $image->delete();
+            }
 
             $flasher->addsuccess('Template Removed!');
             return redirect()->route('whatsapp.index');
@@ -230,5 +239,90 @@ class WhAppController extends Controller
         $wh->save();
 
         return response()->json(['success' => 'Status changed successfully.']);
+    }
+
+    public function savePoster(Request $request)
+    {
+        try {
+            $wh = wh_app::find($request->id);
+            if (!$wh) {
+                return response()->json(['success' => false, 'message' => 'Template not found.'], 404);
+            }
+
+            $posterData = $request->input('poster_data');
+            if (empty($posterData) || strpos($posterData, 'base64,') === false) {
+                return response()->json(['success' => false, 'message' => 'Invalid poster image data.'], 422);
+            }
+
+            $parts = explode('base64,', $posterData, 2);
+            $binary = base64_decode($parts[1]);
+            if ($binary === false) {
+                return response()->json(['success' => false, 'message' => 'Failed to decode poster image.'], 422);
+            }
+
+            $dir = public_path($this->main_image_path);
+            if (!is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+
+            $oldImage = $wh->image;
+
+            // Preserve original clean template image on first Poster Studio save so text can be re-edited cleanly
+            $rawMatches = glob($dir . '/raw_' . $wh->id . '.*');
+            if (empty($rawMatches) && !empty($oldImage) && file_exists($dir . '/' . $oldImage)) {
+                $ext = pathinfo($oldImage, PATHINFO_EXTENSION) ?: 'png';
+                @copy($dir . '/' . $oldImage, $dir . '/raw_' . $wh->id . '.' . $ext);
+            }
+
+            $filename = time() . '_' . $wh->id . '_poster.png';
+            file_put_contents($dir . '/' . $filename, $binary);
+
+            if ($request->filled('studio_config')) {
+                file_put_contents($dir . '/studio_' . $wh->id . '.json', $request->input('studio_config'));
+            }
+
+            $wh->admin_id = session()->get('login_id') ?? 1;
+            $wh->image    = $filename;
+            if ($request->filled('title')) {
+                $wh->title = $request->input('title');
+            }
+            if ($request->has('line1')) {
+                $wh->line1 = $request->input('line1') ?: '-';
+            }
+            if ($request->has('line2')) {
+                $wh->line2 = $request->input('line2') ?: '-';
+            }
+            if ($request->has('ph_no')) {
+                $wh->ph_no = $request->input('ph_no') ?: '-';
+            }
+            $wh->status = 1;
+            $wh->save();
+
+            // Update existing vendor template copies referencing the old image so all vendors see the updated poster & values
+            if (!empty($oldImage) && $oldImage !== $filename) {
+                \App\Models\vendor\Marketting\wh_app::where('image', $oldImage)->update([
+                    'image' => $filename,
+                    'title' => $wh->title,
+                    'line1' => $wh->line1,
+                    'line2' => $wh->line2,
+                    'ph_no' => $wh->ph_no,
+                ]);
+                $oldFile = $dir . '/' . $oldImage;
+                if (file_exists($oldFile)) {
+                    @unlink($oldFile);
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Poster saved and shared with all vendors successfully!',
+                'image'   => asset($this->main_image_path . '/' . $filename),
+            ]);
+        } catch (\Throwable $th) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to save poster: ' . $th->getMessage(),
+            ], 500);
+        }
     }
 }

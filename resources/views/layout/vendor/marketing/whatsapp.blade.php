@@ -893,13 +893,47 @@
              success: function (response) {
                 if(response.status == 200 && response.whapp) {
                     var data = response.whapp;
-                    var img = data.image ? "/assets/images/Marketting/Wh_app_template/" + data.image : getSameOriginImageUrl(dataImage);
+                    var cfg = response.studio_config || null;
+                    var imgFile = response.raw_image ? response.raw_image : data.image;
+                    var img = imgFile ? "/assets/images/Marketting/Wh_app_template/" + imgFile : getSameOriginImageUrl(dataImage);
                     var title = (data.title && data.title !== '-') ? data.title : '';
                     var subtitle = (data.sub_title && data.sub_title !== '-') ? data.sub_title : '';
-                    var line1 = (data.line1 && data.line1 !== '-') ? data.line1 : '';
-                    var line2 = (data.line2 && data.line2 !== '-') ? data.line2 : '';
-                    var phone = (data.ph_no && data.ph_no !== '-') ? data.ph_no : '';
-                    openPosterStudio(data.id, img, title, subtitle, line1, line2, phone);
+                    var line1 = (cfg && cfg.line1 !== undefined) ? cfg.line1 : ((data.line1 && data.line1 !== '-') ? data.line1 : '');
+                    var line2 = (cfg && cfg.line2 !== undefined) ? cfg.line2 : ((data.line2 && data.line2 !== '-') ? data.line2 : '');
+                    var phone = (cfg && cfg.phone !== undefined) ? cfg.phone : ((data.ph_no && data.ph_no !== '-') ? data.ph_no : '');
+                    openPosterStudio(data.id, img, title, subtitle, line1, line2, phone, cfg);
+                    if (cfg) {
+                        if (cfg.text_pos) $('#studio_text_pos').val(cfg.text_pos);
+                        if (cfg.text_color) {
+                            $('#studio_text_color_picker').val(cfg.text_color);
+                            $('#studio_text_color_preset').val(cfg.text_color_preset || 'custom');
+                        }
+                        if (cfg.text_shadow) $('#studio_text_shadow').val(cfg.text_shadow);
+                        if (cfg.txt_1_size) $('#studio_txt_1_size').val(cfg.txt_1_size);
+                        if (cfg.txt_2_size) $('#studio_txt_2_size').val(cfg.txt_2_size);
+                        if (cfg.txt_3_size) $('#studio_txt_3_size').val(cfg.txt_3_size);
+                        if (cfg.txt_4_size) $('#studio_txt_4_size').val(cfg.txt_4_size);
+                        if (cfg.txt_5_size) $('#studio_txt_5_size').val(cfg.txt_5_size);
+                        if (cfg.txt_6_size) $('#studio_txt_6_size').val(cfg.txt_6_size);
+                        if (cfg.txt_1_margin_top !== undefined) $('#studio_txt_1_margin_top').val(cfg.txt_1_margin_top);
+                        if (cfg.txt_2_margin_top !== undefined) $('#studio_txt_2_margin_top').val(cfg.txt_2_margin_top);
+                        if (cfg.txt_3_margin_top !== undefined) $('#studio_txt_3_margin_top').val(cfg.txt_3_margin_top);
+                        if (cfg.txt_4_margin_top !== undefined) $('#studio_txt_4_margin_top').val(cfg.txt_4_margin_top);
+                        if (cfg.txt_5_margin_top !== undefined) $('#studio_txt_5_margin_top').val(cfg.txt_5_margin_top);
+                        if (cfg.txt_6_margin_top !== undefined) $('#studio_txt_6_margin_top').val(cfg.txt_6_margin_top);
+                        if (cfg.addr_size) $('#studio_addr_size').val(cfg.addr_size);
+                        if (cfg.addr_margin_top !== undefined) $('#studio_addr_margin_top').val(cfg.addr_margin_top);
+                        if (cfg.domain_size) $('#studio_domain_size').val(cfg.domain_size);
+                        if (cfg.bar_bg) { $('#studio_bar_bg_picker').val(cfg.bar_bg); $('#studio_bar_bg_hex').text(cfg.bar_bg.toUpperCase()); }
+                        if (cfg.bar_text) { $('#studio_bar_text_picker').val(cfg.bar_text); $('#studio_bar_text_hex').text(cfg.bar_text.toUpperCase()); }
+                        if (cfg.pill_align) $('#studio_pill_align').val(cfg.pill_align);
+                        if (cfg.pill_size) $('#studio_pill_size').val(cfg.pill_size);
+                        if (cfg.theme) $('#studio_theme').val(cfg.theme);
+                        if (cfg.font) $('#studio_font').val(cfg.font);
+                        if (cfg.filter) $('#studio_filter').val(cfg.filter);
+                        if (cfg.vignette !== undefined) { $('#studio_vignette').val(cfg.vignette); $('#vignette_val').text(cfg.vignette + '%'); }
+                        renderStudioPoster();
+                    }
                 }
                 else {
                     openPosterStudio(
@@ -1626,14 +1660,23 @@
         });
     }
 
-    function openPosterStudio(id, imageSrc, title, subtitle, line1, line2, phone) {
+    function openPosterStudio(id, imageSrc, title, subtitle, line1, line2, phone, studioConfig) {
         $('#studio_item_id').val(id);
+        $('#posterStudioModal input').attr('autocomplete', 'off');
         imageSrc = getSameOriginImageUrl(imageSrc);
 
         const cleanTitle = cleanStudioText(title);
-        const cleanSub = cleanStudioText(subtitle);
+        let cleanSub = cleanStudioText(subtitle);
+        if (/^(Portrait|Landscape)\s*\(/i.test(cleanSub)) cleanSub = '';
 
-        if (cleanTitle || cleanSub) {
+        if (studioConfig && typeof studioConfig === 'object') {
+            $('#studio_txt_1').val(studioConfig.txt_1 !== undefined ? studioConfig.txt_1 : '');
+            $('#studio_txt_2').val(studioConfig.txt_2 !== undefined ? studioConfig.txt_2 : '');
+            $('#studio_txt_3').val(studioConfig.txt_3 !== undefined ? studioConfig.txt_3 : '');
+            $('#studio_txt_4').val(studioConfig.txt_4 !== undefined ? studioConfig.txt_4 : '');
+            $('#studio_txt_5').val(studioConfig.txt_5 !== undefined ? studioConfig.txt_5 : '');
+            $('#studio_txt_6').val(studioConfig.txt_6 !== undefined ? studioConfig.txt_6 : '');
+        } else if (cleanTitle || cleanSub) {
             $('#studio_txt_1').val(cleanTitle || '');
             $('#studio_txt_2').val(cleanSub || '');
             $('#studio_txt_3').val('');
