@@ -74,7 +74,7 @@
                 @endif
 
                 <div class="row">
-                    <div class="col-xl-4">
+                    <div class="col-12">
                         <div class="card">
                             <div class="card-body">
                                 <div class="profile-details text-center">
@@ -127,7 +127,7 @@
                         </div>
                     </div>
 
-                    <div class="col-xl-8">
+                    <div class="col-12">
                         <div class="card tab2-card">
                             <div class="card-body">
                                 <ul class="nav nav-tabs nav-material" id="top-tab" role="tablist">
