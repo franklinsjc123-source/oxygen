@@ -1025,22 +1025,22 @@ class DashboardController extends Controller
             ->where('flag', 1)
             ->get();
 
-        // New metrics based on the dashboard image
+        // New metrics based on the dashboard image (aligned with vendor/SalesController::vendorOrderProductsQuery)
         $completedOrdersTotalValue = DB::table('ecom_order_product')
             ->join('products_details', 'products_details.id', '=', 'ecom_order_product.product_id')
-            ->join('products', 'products.id', '=', 'products_details.products_id')
-            ->where('products.login_id', $id)
+            ->join('products', 'products.product_id', '=', 'products_details.products_id')
+            ->where('products.created_by', $id)
             ->where('products.logintype', 'Vendor')
-            ->where('products.flag', 1)
+            ->whereColumn('ecom_order_product.created_at', '>=', 'products.created_at')
             ->where('ecom_order_product.order_status', 'Delivered')
             ->sum('ecom_order_product.total_price');
 
         $completedOrdersCount = DB::table('ecom_order_product')
             ->join('products_details', 'products_details.id', '=', 'ecom_order_product.product_id')
-            ->join('products', 'products.id', '=', 'products_details.products_id')
-            ->where('products.login_id', $id)
+            ->join('products', 'products.product_id', '=', 'products_details.products_id')
+            ->where('products.created_by', $id)
             ->where('products.logintype', 'Vendor')
-            ->where('products.flag', 1)
+            ->whereColumn('ecom_order_product.created_at', '>=', 'products.created_at')
             ->where('ecom_order_product.order_status', 'Delivered')
             ->distinct('ecom_order_product.order_id')
             ->count('ecom_order_product.order_id');
@@ -1049,10 +1049,10 @@ class DashboardController extends Controller
 
         $completedOrderIds = DB::table('ecom_order_product')
             ->join('products_details', 'products_details.id', '=', 'ecom_order_product.product_id')
-            ->join('products', 'products.id', '=', 'products_details.products_id')
-            ->where('products.login_id', $id)
+            ->join('products', 'products.product_id', '=', 'products_details.products_id')
+            ->where('products.created_by', $id)
             ->where('products.logintype', 'Vendor')
-            ->where('products.flag', 1)
+            ->whereColumn('ecom_order_product.created_at', '>=', 'products.created_at')
             ->where('ecom_order_product.order_status', 'Delivered')
             ->distinct('ecom_order_product.order_id')
             ->pluck('ecom_order_product.order_id')
@@ -1086,11 +1086,11 @@ class DashboardController extends Controller
 
         $activeOrders = DB::table('ecom_order_product')
             ->join('products_details', 'products_details.id', '=', 'ecom_order_product.product_id')
-            ->join('products', 'products.id', '=', 'products_details.products_id')
+            ->join('products', 'products.product_id', '=', 'products_details.products_id')
             ->join('ecom_order_info', 'ecom_order_info.order_id', '=', 'ecom_order_product.order_id')
-            ->where('products.login_id', $id)
+            ->where('products.created_by', $id)
             ->where('products.logintype', 'Vendor')
-            ->where('products.flag', 1)
+            ->whereColumn('ecom_order_product.created_at', '>=', 'products.created_at')
             ->whereIn('ecom_order_product.order_status', ['Pending', 'Accept', 'Dispatch'])
             ->select(
                 'ecom_order_product.order_id',
@@ -1144,10 +1144,10 @@ class DashboardController extends Controller
         // Setup orders query for this specific vendor
         $orderIdsQuery = DB::table('ecom_order_product')
             ->join('products_details', 'products_details.id', '=', 'ecom_order_product.product_id')
-            ->join('products', 'products.id', '=', 'products_details.products_id')
-            ->where('products.login_id', $id)
+            ->join('products', 'products.product_id', '=', 'products_details.products_id')
+            ->where('products.created_by', $id)
             ->where('products.logintype', 'Vendor')
-            ->where('products.flag', 1);
+            ->whereColumn('ecom_order_product.created_at', '>=', 'products.created_at');
 
         if ($startDate && $endDate) {
             $orderIdsQuery->whereBetween('ecom_order_product.created_at', [$startDate . ' 00:00:00', $endDate . ' 23:59:59']);
