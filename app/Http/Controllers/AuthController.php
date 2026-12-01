@@ -92,7 +92,14 @@ class AuthController extends Controller
                 FacadesSession::put('log_name', $user->name);
                 FacadesSession::put('log_type', $user->log_type ?? 'Vendor');
 
-                $redirect = redirect()->route('vendordashboard', $user->login_id);
+                if ((int) ($user->first_login ?? 0) === 1) {
+                    $user->first_login = 0;
+                    $user->save();
+                    $redirect = redirect()->route('vendor.profile', ['tab' => 'edit'])
+                        ->with('first_login_notice', 'Welcome! Since this is your first login, please update your Username & Password or review your profile details.');
+                } else {
+                    $redirect = redirect()->route('vendordashboard', $user->login_id);
+                }
 
                 if ($remember) {
                     Cookie::queue('remember_vendor_username', $request->username, 60 * 24 * 30);

@@ -337,6 +337,9 @@ class VendorcreateController extends Controller
                 $user->password = $pass;
                 $user->level = 0;
                 $user->status = 2;
+                if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'first_login')) {
+                    $user->first_login = 1;
+                }
                 $user->save();
 
                 // Seed sub_category_mapping for the new vendor from admin attribute/specification group assignments
@@ -745,6 +748,9 @@ class VendorcreateController extends Controller
                 }
                 $user->level = 0;
                 $user->status = 2;
+                if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'first_login')) {
+                    $user->first_login = 1;
+                }
                 $user->save();
 
                 // Seed sub_category_mapping for the vendor from admin attribute/specification group assignments

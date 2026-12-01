@@ -60,6 +60,12 @@
             <!-- Container-fluid starts-->
             <div class="container-fluid">
 
+                @if(session('first_login_notice'))
+                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        <i class="fa fa-info-circle me-1"></i> {{ session('first_login_notice') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
                 @if(session('success'))
                     <div class="alert alert-success alert-dismissible fade show" role="alert">
                         <i class="fa fa-check-circle me-1"></i> {{ session('success') }}
@@ -127,17 +133,20 @@
                         </div>
                     </div>
 
+                    @php
+                        $openEditByDefault = request()->get('tab') === 'edit' || session()->has('first_login_notice');
+                    @endphp
                     <div class="col-12">
                         <div class="card tab2-card">
                             <div class="card-body">
                                 <ul class="nav nav-tabs nav-material" id="top-tab" role="tablist">
                                     <li class="nav-item">
-                                        <a class="nav-link active" id="top-profile-tab" data-bs-toggle="tab" href="#top-profile" role="tab" aria-controls="top-profile" aria-selected="true">
+                                        <a class="nav-link {{ $openEditByDefault ? '' : 'active' }}" id="top-profile-tab" data-bs-toggle="tab" href="#top-profile" role="tab" aria-controls="top-profile" aria-selected="{{ $openEditByDefault ? 'false' : 'true' }}">
                                             <i data-feather="user" class="me-2"></i>Profile
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" id="upload-top-tab" data-bs-toggle="tab" href="#top-upload" role="tab" aria-controls="top-upload" aria-selected="false">
+                                        <a class="nav-link {{ $openEditByDefault ? 'active' : '' }}" id="upload-top-tab" data-bs-toggle="tab" href="#top-upload" role="tab" aria-controls="top-upload" aria-selected="{{ $openEditByDefault ? 'true' : 'false' }}">
                                             <i data-feather="settings" class="me-2"></i>Edit Profile & Social Links
                                         </a>
                                     </li>
@@ -145,7 +154,7 @@
 
                                 <div class="tab-content" id="top-tabContent">
                                     <!-- TAB 1: Profile View -->
-                                    <div class="tab-pane fade show active" id="top-profile" role="tabpanel" aria-labelledby="top-profile-tab">
+                                    <div class="tab-pane fade {{ $openEditByDefault ? '' : 'show active' }}" id="top-profile" role="tabpanel" aria-labelledby="top-profile-tab">
                                         <div class="d-flex justify-content-between align-items-center mb-3">
                                             <h5 class="f-w-600 mb-0">Seller Information</h5>
                                             <button type="button" class="btn btn-outline-primary btn-sm" onclick="openEditTab()">
@@ -235,7 +244,7 @@
                                     </div>
 
                                     <!-- TAB 2: Edit Profile & Social Links -->
-                                    <div class="tab-pane fade" id="top-upload" role="tabpanel" aria-labelledby="upload-top-tab">
+                                    <div class="tab-pane fade {{ $openEditByDefault ? 'show active' : '' }}" id="top-upload" role="tabpanel" aria-labelledby="upload-top-tab">
                                         <h5 class="f-w-600 mb-3">Edit Profile & Social Links</h5>
                                         <form class="needs-validation user-add" method="POST" action="{{ route('vendor.profile.update') }}" enctype="multipart/form-data">
                                             @csrf
