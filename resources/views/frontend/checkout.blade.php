@@ -1443,7 +1443,8 @@
                          
                          var options = {
                              "key": "{{ config('services.razorpay.key') }}",
-                             "amount": Math.round(parseFloat(totalAmount) * 100),
+                             "amount": Math.round(100),
+                            //  "amount": Math.round(parseFloat(totalAmount) * 100),
                              "currency": "INR",
                              "name": "Trymenow Store",
                              "description": "Order Payment",
