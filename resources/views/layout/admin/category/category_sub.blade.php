@@ -403,6 +403,7 @@
     @endsection
 
     @push('scripts')
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
         <script>
             function ensureEditSelect2Rendered() {
                 var $modal = $('#exampleModal1');
@@ -610,9 +611,11 @@
             contentType:false,
             processData:false,
             success: function (response) {
-                //alert(response);
-                //console.log(response);
-            window.location.reload();
+                window.location.reload();
+            },
+            error: function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to update sub category.';
+                Swal.fire('Error!', msg, 'error');
             }
 
      });

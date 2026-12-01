@@ -124,13 +124,17 @@
 										</div>
 </div>
 </div>
+@php
+	$trackerAddress1 = !empty($tracker->address1) ? $tracker->address1 : ($tracker->address ?? '');
+	$trackerAddress2 = !empty($tracker->address1) ? ($tracker->address ?? '') : '';
+@endphp
 <div class="row">
 										<div class="col-md-6">
 											
 										<div class="form-group row">
 											<label for="validationCustom0" class="col-xl-4 col-md-4"> Address Line 1</label>
 											<div class="col-xl-8 col-md-8">
-												<input class="form-control" id="validationCustom0" type="text" name="address1" value="{{ old('address1', $tracker->address) }}">
+												<input class="form-control" id="validationCustom0" type="text" name="address1" value="{{ old('address1', $trackerAddress1) }}">
 											</div>
 										</div>
 </div>
@@ -138,7 +142,7 @@
 										<div class="form-group row">
 											<label for="validationCustom0" class="col-xl-4 col-md-4">Address Line 2</label>
 											<div class="col-xl-8 col-md-8">
-												<input class="form-control" id="validationCustom0" type="text" name="address2" value="{{ old('address2', $tracker->address1) }}">
+												<input class="form-control" id="validationCustom0" type="text" name="address2" value="{{ old('address2', $trackerAddress2) }}">
 											</div>
 										</div>
 </div>

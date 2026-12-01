@@ -591,7 +591,6 @@
                                         <th data-field="line1" data-sortable="true">Line 1</th>
                                         <th data-field="line2" data-sortable="true">Line 2</th>
                                         <th data-field="mobile" data-sortable="true">Mobile</th>
-										<th data-field="status" data-sortable="true">Status</th>										
 									    <th>Action</th>
                                      </tr>
                                     </thead>
@@ -613,19 +612,6 @@
 										<td>{{ !empty($item->line1) && $item->line1 != '-' ? $item->line1 : '-' }}</td>
 										<td>{{ !empty($item->line2) && $item->line2 != '-' ? $item->line2 : '-' }}</td>
 										<td>{{ !empty($item->ph_no) && $item->ph_no != '-' ? $item->ph_no : '-' }}</td>
-										<td>
-											<label class="switch">
-												 @if($item->status == 1)
-												 <input type="checkbox" checked id="togBtn_{{$item->id}}" class="status-toggle" data-id="{{$item->id}}">
-												 @else
-												 <input type="checkbox" id="togBtn_{{$item->id}}" class="status-toggle" data-id="{{$item->id}}">
-												 @endif
-												 <div class="slider round">
-													 <span class="on">Active</span>
-													 <span class="off">Inactive </span>                                                                
-												 </div>
-											 </label>										
-                            			</td>
 										<td>
 											<div class="d-flex align-items-center gap-1">
 												<button type="button" value="{{$item->id}}" class="edit_facebook btn btn-primary btn-sm" 
