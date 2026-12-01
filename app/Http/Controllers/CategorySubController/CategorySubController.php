@@ -168,67 +168,61 @@ class CategorySubController extends Controller
      */
     public function update(Request $request, $id, FlasherInterface $flasher)
     {
-        $category = CategorySub::find($id);
-        if (!$category) {
-            if ($request->ajax()) {
-                return response()->json(['success' => false, 'message' => 'Sub Category not found.'], 404);
-            }
-            $flasher->addError('Sub Category not found.');
-            return redirect()->route('category.sub.index');
-        }
+        
 
-        $filename = $request->oldeditsub_category_iamge ?: $category->category_sub_image;
-
-        if ($request->hasFile('editsub_category_iamge') && $request->file('editsub_category_iamge')->isValid()) {
+        $category =  CategorySub::find($id);
+       
+         if(isset($request->editsub_category_iamge))
+        {   
             $category_image = $request->file('editsub_category_iamge');
-            $ext = $category_image->getClientOriginalExtension() ?: 'jpg';
-            $image = time() . '_' . $id . '_image.' . $ext;
-
-            $image_path = public_path('assets/images/categorySub');
-            if (!is_dir($image_path)) {
-                mkdir($image_path, 0755, true);
-            }
-
+            
+            $image=$id."_image.".$category_image->getClientOriginalExtension();
+            
             $img = Image::make($category_image->getRealPath());
+            
+            $image_path  = "assets/images/categorySub";
             $img->fit(400, 400)->save($image_path . '/' . $image);
-
-            if (!empty($category->category_sub_image) && $category->category_sub_image !== '-' && $category->category_sub_image !== $image) {
-                $oldFile = $image_path . '/' . $category->category_sub_image;
-                if (file_exists($oldFile)) {
-                    @unlink($oldFile);
-                }
-            }
-
-            $filename = $image;
+            
+            
+            $filename =  $image;
         }
-
-        try {
-            $category->category_main_id = $request->editmain_category_id ?: $category->category_main_id;
-            $category->category_id = $request->editcategory_id ?: ($category->category_id ?? 0);
-            $category->category_sub_name = $request->editsub_category_name;
-            $category->category_sub_sortorder = $request->editsub_category_sortorder;
-            $category->category_sub_keywords = $request->editsub_category_keywords;
-            $category->category_sub_attributes = ($request->category_sub_attributes) ? implode(',', $request->category_sub_attributes) : '';
-            $category->category_sub_specifications = ($request->category_sub_specifications) ? implode(',', $request->category_sub_specifications) : '';
-            $category->category_sub_image = $filename ?: '-';
-            $category->status = $request->editstatus;
-            $category->flag = 0;
-            $category->created_byid = 1;
-            $category->created_by = 'admin';
-            $category->update();
-
-            $flasher->addSuccess('Sub Category updated successfully!');
-            if ($request->ajax()) {
-                return response()->json(['success' => true, 'message' => 'Sub Category updated successfully!']);
-            }
-            return redirect()->route('category.sub.index');
-        } catch (\Throwable $th) {
-            if ($request->ajax()) {
-                return response()->json(['success' => false, 'message' => $th->getMessage()], 500);
-            }
-            $flasher->addError('Something Error!! => ' . $th->getMessage());
-            return redirect()->route('category.sub.index')->withErrors($th->getMessage());
+		
+        else
+        {
+            $filename =$request->oldeditsub_category_iamge;
         }
+       
+        //    return ([
+        //       $request->editmain_category_id,
+        //       $request->editcategory_id,
+        //       $request->oldeditsub_category_iamge,
+        //       $request->editstatus
+        //    ]);
+         try {
+             
+              $category->category_main_id = $request->editmain_category_id;
+              $category->category_id = $request->editcategory_id;
+              $category->category_sub_name = $request->editsub_category_name;
+              
+              $category->category_sub_sortorder = $request->editsub_category_sortorder;
+              $category->category_sub_keywords = $request->editsub_category_keywords;
+              $category->category_sub_attributes = ($request->category_sub_attributes)?implode(',',$request->category_sub_attributes):'';
+              $category->category_sub_specifications =($request->category_sub_specifications)? implode(',',$request->category_sub_specifications):'';
+              $category->category_sub_image = $filename ?? "-";
+              $category->status = $request->editstatus;
+              $category->flag = 0;
+            
+              $category->created_byid = 1;
+              $category->created_by = "admin";
+              $category->update();
+              return redirect()->route('category.main.index');
+             } catch (\Throwable $th) {
+                //  $flasher->addError('Something Error!!' . $th);
+               // return error();
+               dd($th);
+                  return redirect()->route('category.main.index')->withErrors($th);
+             }
+               
     }
 
     public function changestatus(Request $request)

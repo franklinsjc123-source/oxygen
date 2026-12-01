@@ -139,7 +139,7 @@ Route::post('category/changestatus', [CategoryController::class, 'changestatus']
 // Category Sub
 Route::get('category_sub_export', [CategorySubController::class, 'get_category_sub_data'])->name('staffcategory.sub.export');
 Route::resource('category_sub', CategorySubController::class, ['names' => 'staffcategory.sub']);
-Route::post('category_sub/update/{id}', [CategorySubController::class, 'update'])->name('subcategory_update');
+Route::post('category_sub/update/{id}', [CategorySubController::class, 'update'])->name('staff.category_sub.update');
 Route::post('category_sub/changestatus', [CategorySubController::class, 'changestatus'])->name('staffcategory.sub.changestatus');
 
 Route::post('subcategory/update/{id}', [CategorySubController::class, 'update'])->name('staffsubcategory_update');

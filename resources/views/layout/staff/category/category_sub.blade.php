@@ -566,7 +566,7 @@
         e.preventDefault();
         var updatecate_id = $('#edit_id').val();
         let editformDate = new FormData($('#UPDATEFORM')[0]);
-        var url ="{{route('subcategory_update', ":updatecate_id")}}";
+        var url ="{{route('staff.category_sub.update', ":updatecate_id")}}";
 
         url = url.replace(":updatecate_id", updatecate_id);
         $.ajax({

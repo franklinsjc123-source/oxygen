@@ -169,8 +169,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="modal-footer">
-                                                            <a href="category.php"> <button class="btn btn-primary"
-                                                                    type="submit">Save</button></a>
+                                                            <button class="btn btn-primary" type="submit">Save</button>
                                                             <button class="btn btn-secondary" type="button"
                                                                 data-bs-dismiss="modal">Close</button>
                                                         </div>
@@ -298,8 +297,8 @@
                                                             </div>
                                                         </div>
                                                         <div class="modal-footer">
-                                                            <a href="category.php"> <button class="btn btn-primary" id="btnupdate"
-                                                                    type="submit">Update</button></a>
+                                                            <button class="btn btn-primary" id="btnupdate"
+                                                                    type="submit">Update</button>
                                                             <button class="btn btn-secondary" type="button"
                                                                 data-bs-dismiss="modal">Close</button>
                                                         </div>
