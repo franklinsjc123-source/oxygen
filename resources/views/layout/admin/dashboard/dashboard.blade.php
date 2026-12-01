@@ -1102,7 +1102,7 @@
                         <div class="card-header" style="background-color: transparent; border: none; padding: 24px 24px 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <h4 style="font-weight: 700; color: #1a202c; margin: 0; font-size: 18px;">Transaction</h4>
-                                <a href="{{ route('transaction') }}" style="font-size: 12.5px; font-weight: 600; color: #5c67f2; text-decoration: none;">See History</a>
+                                <a href="{{ route('order') }}" style="font-size: 12.5px; font-weight: 600; color: #5c67f2; text-decoration: none;">See History</a>
                             </div>
                             <!-- Transaction Filter Tabs -->
                             <div style="display: flex; gap: 16px; align-items: center;">
