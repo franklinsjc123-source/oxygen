@@ -1137,9 +1137,45 @@
                 || name.indexOf('shipping_container') === 0;
         };
 
+        const syncAndValidateDescription = function() {
+            const descEl = document.getElementById('description');
+            if (!descEl) return true;
+            let rawHtml = descEl.value || '';
+            if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances && CKEDITOR.instances.description) {
+                CKEDITOR.instances.description.updateElement();
+                rawHtml = CKEDITOR.instances.description.getData() || '';
+            }
+            const plainText = rawHtml.replace(/<[^>]*>/g, '').replace(/&nbsp;/gi, ' ').trim();
+            const ckeWrap = document.getElementById('cke_description');
+            if (plainText === '') {
+                descEl.value = '';
+                descEl.classList.add('invalid-field');
+                return false;
+            } else {
+                descEl.classList.remove('invalid-field');
+                if (ckeWrap) ckeWrap.style.border = '';
+                return true;
+            }
+        };
+
+        if (typeof CKEDITOR !== 'undefined') {
+            CKEDITOR.on('instanceReady', function(evt) {
+                if (evt.editor && evt.editor.name === 'description') {
+                    evt.editor.on('change', function() {
+                        syncAndValidateDescription();
+                    });
+                }
+            });
+        }
+
         const markRequiredInvalidFields = function(form) {
+            syncAndValidateDescription();
             form.querySelectorAll('input[required], select[required], textarea[required]').forEach(function(el) {
                 if (el.disabled || shouldSkipValidation(el)) return;
+                if (el.id === 'description') {
+                    syncAndValidateDescription();
+                    return;
+                }
                 const value = (el.value || '').trim();
                 if (value === '' || !el.checkValidity()) {
                     el.classList.add('invalid-field');
@@ -1150,6 +1186,7 @@
         };
 
         document.querySelectorAll('form').forEach(function(form) {
+            form.setAttribute('novalidate', 'novalidate');
             form.querySelectorAll('input, select, textarea').forEach(function(el) {
                 el.addEventListener('input', function() {
                     if (el.checkValidity()) {
@@ -1172,11 +1209,21 @@
 
             form.addEventListener('submit', function(e) {
                 markRequiredInvalidFields(form);
-                if (!form.checkValidity()) {
+                const descValid = !form.querySelector('#description[required]') || syncAndValidateDescription();
+                if (!form.checkValidity() || !descValid) {
                     e.preventDefault();
                     e.stopPropagation();
                     form.classList.add('validation-attempted');
-                    form.reportValidity();
+                    const firstInvalid = form.querySelector('.invalid-field') || form.querySelector(':invalid');
+                    if (firstInvalid) {
+                        const scrollTarget = (firstInvalid.id === 'description' && document.getElementById('cke_description'))
+                            ? document.getElementById('cke_description')
+                            : firstInvalid;
+                        scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        if (firstInvalid.id !== 'description' && typeof firstInvalid.focus === 'function') {
+                            firstInvalid.focus({ preventScroll: true });
+                        }
+                    }
                 }
             });
         });
