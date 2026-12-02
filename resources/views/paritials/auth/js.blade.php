@@ -597,10 +597,18 @@ $(document).ready(function() {
     // Re-run when color changes
     $(document).on('change', 'select[name="attrcolor[]"]', function() {
         let newColor = $(this).val();
+        if (newColor) {
+            $(this).removeClass('invalid-field');
+        }
         let $parentCard = $(this).closest('.variant-card');
         if ($parentCard.length) {
             // Update color on ALL rows in this card (including cloned ones)
-            $parentCard.find('select[name="attrcolor[]"]').val(newColor);
+            $parentCard.find('select[name="attrcolor[]"]').not(this).each(function() {
+                $(this).val(newColor).trigger('change.select2');
+                if (newColor) {
+                    $(this).removeClass('invalid-field');
+                }
+            });
         }
         syncVariantImages();
     });
@@ -724,11 +732,23 @@ $(document).ready(function() {
         let $parentImages = $cardBody.find('.variant-images-wrapper').first();
 
         // 1. Clone the entire row (inputs + dropdowns)
+        let selectedColor = $currentRow.find('select[name="attrcolor[]"]').val() || $parentCard.find('select[name="attrcolor[]"]').first().val() || '';
         let $newRow = $currentRow.clone(false);
 
+        // Strip any cloned Select2 container so it can be cleanly re-initialized
+        $newRow.find('.select2-container').remove();
+        $newRow.find('select.select2-hidden-accessible')
+            .removeClass('select2-hidden-accessible')
+            .removeAttr('data-select2-id')
+            .removeAttr('tabindex')
+            .removeAttr('aria-hidden');
+        $newRow.find('option').removeAttr('data-select2-id');
+
         // Copy selected color to the cloned row
-        let selectedColor = $currentRow.find('select[name="attrcolor[]"]').val();
         $newRow.find('select[name="attrcolor[]"]').val(selectedColor);
+        if (selectedColor) {
+            $newRow.find('select[name="attrcolor[]"]').removeClass('invalid-field');
+        }
 
         // 2. Reset Size to placeholder
         let $sizeSelect = $newRow.find('select[name="attrsize[]"]');
@@ -796,6 +816,12 @@ $(document).ready(function() {
 
         // 8. Update button states so '+' moves to this newly appended row
         updateInlineSizeRowButtons($parentCard);
+        if (typeof window.initColorSelect2 === 'function') {
+            window.initColorSelect2($newRow);
+            if (selectedColor) {
+                $newRow.find('select[name="attrcolor[]"]').val(selectedColor).trigger('change.select2');
+            }
+        }
     });
 
     // ========================================================
@@ -843,8 +869,101 @@ $(document).ready(function() {
             updateInlineSizeRowButtons();
         }, 300);
     });
+
+    // ========================================================
+    // Scrollable, searchable Select2 for Color dropdowns
+    // ========================================================
+    function formatColorOption(option) {
+        if (!option.id) return option.text;
+        var el = option.element;
+        var bg = el ? (el.getAttribute('data-color-code') || el.style.backgroundColor || '') : '';
+        if (!bg) return option.text;
+        return $('<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,0.2);flex-shrink:0;background:' + bg + ';"></span><span>' + $('<div>').text(option.text).html() + '</span></span>');
+    }
+
+    window.initColorSelect2 = function($scope) {
+        if (typeof $.fn.select2 !== 'function') return;
+        var $root = $scope ? $($scope) : $(document);
+
+        $root.find('select[name="attrcolor[]"]').each(function() {
+            var $sel = $(this);
+            if ($sel.hasClass('select2-hidden-accessible')) return;
+            $sel.find('option').each(function() {
+                if ($(this).text().trim() === 'Color' && $(this).attr('value') === undefined) {
+                    $(this).attr('value', '');
+                }
+            });
+            $sel.select2({
+                width: '100%',
+                placeholder: 'Color',
+                templateResult: formatColorOption,
+                templateSelection: formatColorOption
+            });
+        });
+
+        $root.find('select[name="attrsize[]"]').each(function() {
+            var $sel = $(this);
+            if ($sel.hasClass('select2-hidden-accessible')) return;
+            $sel.find('option').each(function() {
+                if ($(this).text().trim() === 'Size' && $(this).attr('value') === undefined) {
+                    $(this).attr('value', '');
+                }
+            });
+            $sel.select2({
+                width: '100%',
+                placeholder: 'Size'
+            });
+        });
+
+        // Match Select2 single-select height & radius to adjacent .form-control inputs
+        var $refInput = $root.find('.variant-fields-wrapper input.form-control:visible').first();
+        if (!$refInput.length) {
+            $refInput = $('input.form-control:visible').first();
+        }
+        var refHeight = $refInput.length ? Math.round($refInput.outerHeight()) : 34;
+        var refRadius = $refInput.length ? $refInput.css('border-radius') : '0.25rem';
+        if (refHeight > 0) {
+            $root.find('.select2-container--default .select2-selection--single').each(function() {
+                this.style.setProperty('height', refHeight + 'px', 'important');
+                this.style.setProperty('min-height', refHeight + 'px', 'important');
+                if (refRadius) {
+                    this.style.setProperty('border-radius', refRadius, 'important');
+                }
+            });
+        }
+    };
+
+    initColorSelect2();
+
+    $(document).on('click', '#add_m, #addmore', function() {
+        setTimeout(function() {
+            initColorSelect2();
+        }, 120);
+    });
 });
 </script>
+<style>
+    .select2-container--default .select2-results > .select2-results__options {
+        max-height: 220px !important;
+        overflow-y: auto !important;
+    }
+    .select2-container--default .select2-selection--single {
+        height: 34px !important;
+        border: 1px solid #ced4da !important;
+        border-radius: 0.25rem !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 1.5 !important;
+        padding-left: 0.5rem !important;
+        padding-right: 24px !important;
+    }
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+        height: 100% !important;
+        top: 0 !important;
+    }
+</style>
 
 <!-- sidebar handled by assets/js/sidebar-menu.js -->
 

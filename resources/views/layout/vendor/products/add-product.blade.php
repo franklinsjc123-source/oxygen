@@ -554,21 +554,21 @@
                                                      </div>
                                                      <div class="col-md-3">
                                                          <div class="form-group mb-3">
-                                                             <label class="form-label fw-bold text-dark">Exchange <span class="text-danger">*</span></label>
+                                                             <label class="form-label fw-bold text-dark">Return / Exchange <span class="text-danger">*</span></label>
                                                              <select class="custom-select form-control dropdown text-secondary" name="return_replace" required>
-                                                                 <option value="" selected hidden>--Select Exchange--</option>
+                                                                 <option value="" selected hidden>--Select Return / Exchange--</option>
                                                                  <option value="Return">Return</option>
                                                                  <option value="Replacement">Exchange</option>
                                                              </select>
-                                                             <div class="invalid-feedback-custom">Please select exchange option</div>
+                                                             <div class="invalid-feedback-custom">Please select return / exchange option</div>
                                                          </div>
                                                      </div>
 
                                                      <div class="col-md-3">
                                                          <div class="form-group mb-3">
-                                                             <label class="form-label fw-bold text-dark">Return Days <span class="text-danger">*</span></label>
+                                                             <label class="form-label fw-bold text-dark">Return / Exchange Days <span class="text-danger">*</span></label>
                                                              <input type="text" name="r_days" placeholder="Days" class="form-control" required>
-                                                             <div class="invalid-feedback-custom">Please enter return days</div>
+                                                             <div class="invalid-feedback-custom">Please enter return / exchange days</div>
                                                          </div>
                                                      </div>
                                                      <div class="col-md-3">
@@ -700,8 +700,9 @@
                                                         </div>
                                                         <span class="btn btn-xs btn-outline-primary btn-productimg w-100">
                                                             <i class="fa fa-cloud-upload"></i> Upload
-                                                            <input class="form-control add_product" type="file" onchange="previewmainImg(this)" id="p_mainimg0" name="mainimg[]" accept="image/*">
+                                                            <input class="form-control add_product" type="file" onchange="previewmainImg(this)" id="p_mainimg0" name="mainimg[]" accept="image/*" required>
                                                         </span>
+                                                        <div class="invalid-feedback-custom variant-img1-error">Please upload variant image 1</div>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-3 col-sm-6">
@@ -1081,6 +1082,18 @@
                     syncAndValidateDescription();
                     return;
                 }
+                if (el.name === 'mainimg[]') {
+                    const hasFile = el.files && el.files.length > 0;
+                    const errEl = el.closest('.border') ? el.closest('.border').querySelector('.variant-img1-error') : null;
+                    if (!hasFile) {
+                        el.classList.add('invalid-field');
+                        if (errEl) errEl.style.setProperty('display', 'block', 'important');
+                    } else {
+                        el.classList.remove('invalid-field');
+                        if (errEl) errEl.style.setProperty('display', 'none', 'important');
+                    }
+                    return;
+                }
                 const value = (el.value || '').trim();
                 if (value === '' || !el.checkValidity()) {
                     el.classList.add('invalid-field');
@@ -1099,6 +1112,15 @@
                     }
                 });
                 el.addEventListener('change', function() {
+                    if (el.name === 'mainimg[]') {
+                        const hasFile = el.files && el.files.length > 0;
+                        const errEl = el.closest('.border') ? el.closest('.border').querySelector('.variant-img1-error') : null;
+                        if (hasFile) {
+                            el.classList.remove('invalid-field');
+                            if (errEl) errEl.style.setProperty('display', 'none', 'important');
+                        }
+                        return;
+                    }
                     if (el.checkValidity()) {
                         el.classList.remove('invalid-field');
                     }
@@ -1249,8 +1271,9 @@
                     '                    </div>' +
                     '                    <span class="btn btn-xs btn-outline-primary btn-productimg w-100">' +
                     '                        <i class="fa fa-cloud-upload"></i> Upload' +
-                    '                        <input class="form-control add_product" type="file" onchange="previewmainImg(this)" id="p_mainimg'+x+'" name="mainimg[]" accept="image/*">' +
+                    '                        <input class="form-control add_product" type="file" onchange="previewmainImg(this)" id="p_mainimg'+x+'" name="mainimg[]" accept="image/*" required>' +
                     '                    </span>' +
+                    '                    <div class="invalid-feedback-custom variant-img1-error">Please upload variant image 1</div>' +
                     '                </div>' +
                     '            </div>' +
                     '            <div class="col-md-3 col-sm-6">' +

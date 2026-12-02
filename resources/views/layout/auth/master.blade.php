@@ -211,6 +211,7 @@
         @endif
     @endif
 @include('paritials.auth.footer-js')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
 @include('paritials.auth.js')
 
 {{-- CKEditor 4 - Global --}}

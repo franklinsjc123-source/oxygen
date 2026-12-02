@@ -661,14 +661,14 @@
                                             </option>
 
                                         </select>
-                                            <div class="invalid-feedback-custom">Please select exchange option</div>
+                                            <div class="invalid-feedback-custom">Please select return / exchange option</div>
                                     </div>
 
                                     <div class="form-group col-md-2">
-                                        <label class="form-label fw-bold text-dark">Return Days <span class="text-danger">*</span></label>
+                                        <label class="form-label fw-bold text-dark">Return / Exchange Days <span class="text-danger">*</span></label>
                                         <input type="text" name="r_days[{{ $i }}]" placeholder="Days"
                                             class="form-control" required>
-                                            <div class="invalid-feedback-custom">Please enter return days</div>
+                                            <div class="invalid-feedback-custom">Please enter return / exchange days</div>
                                     </div>
                                     <div class="col-md-12">
                                         <div id="previewContainer{{ $i }}" class="row"></div>

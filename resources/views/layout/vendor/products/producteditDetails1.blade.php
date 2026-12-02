@@ -208,7 +208,7 @@
                                                                         </option>
                                                                         <?php } ?>
                                                                     </select>
-                                            <div class="invalid-feedback-custom">Please select exchange option</div>
+                                            <div class="invalid-feedback-custom">Please select return / exchange option</div>
                                                                 </div>
                                 
                                                                
@@ -216,7 +216,7 @@
                                                                 <div class="col-md-2">
                                                                     <input type="text" name="r_days[]" placeholder="Days"
                                                                         class="form-control" required value="{{ $productdetails->r_days }}">
-                                            <div class="invalid-feedback-custom">Please enter return days</div>
+                                            <div class="invalid-feedback-custom">Please enter return / exchange days</div>
                                                                 </div>  
                                                                 <div class="col-md-2">
                                                                     <input type="number" name="low_stock_limit[]"

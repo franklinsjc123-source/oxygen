@@ -112,7 +112,7 @@
                                                                             Exchange
                                                                         </option>
                                                                     </select>
-                                            <div class="invalid-feedback-custom">Please select exchange option</div>
+                                            <div class="invalid-feedback-custom">Please select return / exchange option</div>
                                                                 </div>
                                 
                                                                
@@ -120,7 +120,7 @@
                                                                 <div class="col-md-2">
                                                                     <input type="text" name="r_days[]" placeholder="Days"
                                                                         class="form-control" required>
-                                            <div class="invalid-feedback-custom">Please enter return days</div>
+                                            <div class="invalid-feedback-custom">Please enter return / exchange days</div>
                                                                 </div>  
                                                                 <div class="col-md-2">
                                                                     <input type="number" id="low_stock_limit" name="low_stock_limit[]"
@@ -182,7 +182,7 @@
                                                             <select class="form-control text-secondary"
                                                                 name="return_replace[]" required>
                                                                 <option selected value="" hidden>
-                                                                    Exchange
+                                                                    Return / Exchange
                                                                 </option>
                                                                 <option value="1">
                                                                     Return
@@ -192,12 +192,12 @@
                                                                     Exchange
                                                                 </option>
                                                             </select>
-                                            <div class="invalid-feedback-custom">Please select exchange option</div>
+                                            <div class="invalid-feedback-custom">Please select return / exchange option</div>
                                                         </div>
                                                         <div class="col-md-2">
                                                             <input type="text" name="r_days[]" placeholder="Days"
                                                                 class="form-control" required>
-                                            <div class="invalid-feedback-custom">Please enter return days</div>
+                                            <div class="invalid-feedback-custom">Please enter return / exchange days</div>
                                                         </div>
                                                         <div class="col-md-2">
                                                             <input type="number" name="low_stock_limit[]"
@@ -248,7 +248,7 @@
                                                             <select class="form-control text-secondary"
                                                                 name="return_replace[]" required>
                                                                 <option selected value="" hidden>
-                                                                    Exchange
+                                                                    Return / Exchange
                                                                 </option>
                                                                 <option value="1">
                                                                     Return
@@ -258,12 +258,12 @@
                                                                     Exchange
                                                                 </option>
                                                             </select>
-                                            <div class="invalid-feedback-custom">Please select exchange option</div>
+                                            <div class="invalid-feedback-custom">Please select return / exchange option</div>
                                                         </div>
                                                         <div class="col-md-2">
                                                             <input type="text" name="r_days[]" placeholder="Days"
                                                                 class="form-control" required>
-                                            <div class="invalid-feedback-custom">Please enter return days</div>
+                                            <div class="invalid-feedback-custom">Please enter return / exchange days</div>
                                                         </div>
                                                         <div class="col-md-2">
                                                             <input type="number" name="low_stock_limit[]"

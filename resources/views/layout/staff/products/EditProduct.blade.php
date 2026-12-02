@@ -243,22 +243,22 @@
                                          <!-- Return Policy -->
                                          <div class="col-md-3">
                                              <div class="form-group">
-                                                 <label class="form-label fw-bold text-dark">Exchange <span class="text-danger">*</span></label>
+                                                 <label class="form-label fw-bold text-dark">Return / Exchange <span class="text-danger">*</span></label>
                                                  <select class="form-select text-secondary" name="return_replace" required>
                                                      <option value="">Select</option>
                                                      <option value="Return" {{ ($productdetailss[0]->return_replace ?? '') == 'Return' ? 'selected' : '' }}>Return</option>
                                                      <option value="Replacement" {{ ($productdetailss[0]->return_replace ?? '') == 'Replacement' ? 'selected' : '' }}>Exchange</option>
                                                  </select>
-                                                 <div class="invalid-feedback-custom">Please select exchange option</div>
+                                                 <div class="invalid-feedback-custom">Please select return / exchange option</div>
                                              </div>
                                          </div>
 
-                                         <!-- Return Days -->
+                                         <!-- Return / Exchange Days -->
                                          <div class="col-md-3">
                                              <div class="form-group">
-                                                 <label class="form-label fw-bold text-dark">Return Days <span class="text-danger">*</span></label>
+                                                 <label class="form-label fw-bold text-dark">Return / Exchange Days <span class="text-danger">*</span></label>
                                                  <input type="text" name="r_days" placeholder="Days" class="form-control" required value="{{ $productdetailss[0]->r_days ?? '' }}">
-                                                 <div class="invalid-feedback-custom">Please enter return days</div>
+                                                 <div class="invalid-feedback-custom">Please enter return / exchange days</div>
                                              </div>
                                          </div>
 
@@ -626,7 +626,7 @@
         //         //                             Replacement
         //         //                         </option>
         //         //                     </select>
-                                            <div class="invalid-feedback-custom">Please select exchange option</div>
+                                            <div class="invalid-feedback-custom">Please select return / exchange option</div>
         //         //                 </div>
 
                                
@@ -634,7 +634,7 @@
         //         //                 <div class="col-md-2">
         //         //                     <input type="text" name="r_days[]" placeholder="Days"
         //         //                         class="form-control" required>
-                                            <div class="invalid-feedback-custom">Please enter return days</div>
+                                            <div class="invalid-feedback-custom">Please enter return / exchange days</div>
         //         //                 </div>  
         //         //                 <div class="col-md-2">
         //         //                     <input type="number" name="low_stock_limit[]"
