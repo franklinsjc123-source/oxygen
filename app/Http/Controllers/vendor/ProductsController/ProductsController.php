@@ -411,7 +411,7 @@ public function store(Request $request, FlasherInterface $flasher)
             $products_details_file3 = isset($request->subimg3[$key]) ? $request->subimg3[$key] : null;
 
             if ($products_details_file instanceof \Illuminate\Http\UploadedFile && $products_details_file->isValid()) {
-                $newName = $productId . '_p' . $key . '_' . time() . '_0_' . $products_details_file->getClientOriginalName();
+                $newName = $productId . '_p' . $key . '_' . time() . '_0.' . ($products_details_file->getClientOriginalExtension() ?: 'jpg');
                 $img = Image::make($products_details_file->getRealPath());
                 $img->fit(800, 900)->save($image_path . '/' . $newName);
                 $arr[] = $newName;
@@ -420,7 +420,7 @@ public function store(Request $request, FlasherInterface $flasher)
             }
             
             if ($products_details_file1 instanceof \Illuminate\Http\UploadedFile && $products_details_file1->isValid()) {
-                $newName1 = $productId . '_p' . $key . '_' . time() . '_1_' . $products_details_file1->getClientOriginalName();
+                $newName1 = $productId . '_p' . $key . '_' . time() . '_1.' . ($products_details_file1->getClientOriginalExtension() ?: 'jpg');
                 $img = Image::make($products_details_file1->getRealPath());
                 $img->fit(800, 900)->save($image_path . '/' . $newName1);
                 $arr[] = $newName1;
@@ -429,7 +429,7 @@ public function store(Request $request, FlasherInterface $flasher)
             }
 
             if ($products_details_file2 instanceof \Illuminate\Http\UploadedFile && $products_details_file2->isValid()) {
-                $newName2 = $productId . '_p' . $key . '_' . time() . '_2_' . $products_details_file2->getClientOriginalName();
+                $newName2 = $productId . '_p' . $key . '_' . time() . '_2.' . ($products_details_file2->getClientOriginalExtension() ?: 'jpg');
                 $img = Image::make($products_details_file2->getRealPath());
                 $img->fit(800, 900)->save($image_path . '/' . $newName2);
                 $arr[] = $newName2;
@@ -438,7 +438,7 @@ public function store(Request $request, FlasherInterface $flasher)
             }
 
             if ($products_details_file3 instanceof \Illuminate\Http\UploadedFile && $products_details_file3->isValid()) {
-                $newName3 = $productId . '_p' . $key . '_' . time() . '_3_' . $products_details_file3->getClientOriginalName();
+                $newName3 = $productId . '_p' . $key . '_' . time() . '_3.' . ($products_details_file3->getClientOriginalExtension() ?: 'jpg');
                 $img = Image::make($products_details_file3->getRealPath());
                 $img->fit(800, 900)->save($image_path . '/' . $newName3);
                 $arr[] = $newName3;
@@ -1036,7 +1036,7 @@ public function store(Request $request, FlasherInterface $flasher)
                     // Image 0 (mainimg)
                     $file = $mainimgs[$key] ?? null;
                     if ($file instanceof \Illuminate\Http\UploadedFile && $file->isValid()) {
-                        $fname = $filePrefix . '.' . time() . '.0.' . $file->getClientOriginalName();
+                        $fname = $filePrefix . '.' . time() . '_0.' . ($file->getClientOriginalExtension() ?: 'jpg');
                         Image::make($file->getRealPath())->resize(500, 300, function ($c) {
                             $c->aspectRatio();
                         })->save($this->detail_image_path . '/' . $fname);
@@ -1055,7 +1055,7 @@ public function store(Request $request, FlasherInterface $flasher)
                     // Image 1 (subimg1)
                     $file1 = $subimg1s[$key] ?? null;
                     if ($file1 instanceof \Illuminate\Http\UploadedFile && $file1->isValid()) {
-                        $fname1 = $filePrefix . '.' . time() . '.1.' . $file1->getClientOriginalName();
+                        $fname1 = $filePrefix . '.' . time() . '_1.' . ($file1->getClientOriginalExtension() ?: 'jpg');
                         Image::make($file1->getRealPath())->resize(500, 300, function ($c) {
                             $c->aspectRatio();
                         })->save($this->detail_image_path . '/' . $fname1);
@@ -1074,7 +1074,7 @@ public function store(Request $request, FlasherInterface $flasher)
                     // Image 2 (subimg2)
                     $file2 = $subimg2s[$key] ?? null;
                     if ($file2 instanceof \Illuminate\Http\UploadedFile && $file2->isValid()) {
-                        $fname2 = $filePrefix . '.' . time() . '.2.' . $file2->getClientOriginalName();
+                        $fname2 = $filePrefix . '.' . time() . '_2.' . ($file2->getClientOriginalExtension() ?: 'jpg');
                         Image::make($file2->getRealPath())->resize(500, 300, function ($c) {
                             $c->aspectRatio();
                         })->save($this->detail_image_path . '/' . $fname2);
@@ -1093,7 +1093,7 @@ public function store(Request $request, FlasherInterface $flasher)
                     // Image 3 (subimg3)
                     $file3 = $subimg3s[$key] ?? null;
                     if ($file3 instanceof \Illuminate\Http\UploadedFile && $file3->isValid()) {
-                        $fname3 = $filePrefix . '.' . time() . '.3.' . $file3->getClientOriginalName();
+                        $fname3 = $filePrefix . '.' . time() . '_3.' . ($file3->getClientOriginalExtension() ?: 'jpg');
                         Image::make($file3->getRealPath())->resize(500, 300, function ($c) {
                             $c->aspectRatio();
                         })->save($this->detail_image_path . '/' . $fname3);
