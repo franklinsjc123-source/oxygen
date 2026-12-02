@@ -1051,14 +1051,25 @@
                 CKEDITOR.instances.description.updateElement();
                 rawHtml = CKEDITOR.instances.description.getData() || '';
             }
-            const plainText = rawHtml.replace(/<[^>]*>/g, '').replace(/&nbsp;/gi, ' ').trim();
+            const plainText = rawHtml
+                .replace(/<[^>]*>/g, '')
+                .replace(/&nbsp;|&#160;/gi, ' ')
+                .replace(/[\u200B-\u200D\uFEFF]/g, '')
+                .trim();
             const ckeWrap = document.getElementById('cke_description');
             if (plainText === '') {
                 descEl.value = '';
                 descEl.classList.add('invalid-field');
+                if (typeof descEl.setCustomValidity === 'function') {
+                    descEl.setCustomValidity('Please enter product description');
+                }
+                if (ckeWrap) ckeWrap.style.border = '1px solid #dc3545';
                 return false;
             } else {
                 descEl.classList.remove('invalid-field');
+                if (typeof descEl.setCustomValidity === 'function') {
+                    descEl.setCustomValidity('');
+                }
                 if (ckeWrap) ckeWrap.style.border = '';
                 return true;
             }
@@ -1127,20 +1138,16 @@
                 });
             });
 
-            form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    form.classList.add('validation-attempted');
-                    markRequiredInvalidFields(form);
-                });
-            });
-
-            form.addEventListener('submit', function(e) {
+            const handleInvalidForm = function(e) {
+                form.classList.add('validation-attempted');
                 markRequiredInvalidFields(form);
-                const descValid = !form.querySelector('#description[required]') || syncAndValidateDescription();
+                const descEl = form.querySelector('#description');
+                const descValid = !descEl || !descEl.hasAttribute('required') || syncAndValidateDescription();
                 if (!form.checkValidity() || !descValid) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    form.classList.add('validation-attempted');
+                    if (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
                     const firstInvalid = form.querySelector('.invalid-field') || form.querySelector(':invalid');
                     if (firstInvalid) {
                         const scrollTarget = (firstInvalid.id === 'description' && document.getElementById('cke_description'))
@@ -1151,8 +1158,20 @@
                             firstInvalid.focus({ preventScroll: true });
                         }
                     }
+                    return false;
                 }
+                return true;
+            };
+
+            form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    handleInvalidForm(e);
+                });
             });
+
+            form.addEventListener('submit', function(e) {
+                handleInvalidForm(e);
+            }, true);
         });
 
         document.addEventListener('change', function(e) {
