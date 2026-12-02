@@ -334,12 +334,16 @@
 
     }
 
-    $(".js-select2").select2({
-        closeOnSelect: true,
-        placeholder: '--Select--',
-        allowHtml: false,
-        allowClear: true,
-        tags: false // создает новые опции на лет
+    $(function() {
+        if (typeof $.fn.select2 === 'function') {
+            $(".js-select2").select2({
+                closeOnSelect: true,
+                placeholder: '--Select--',
+                allowHtml: false,
+                allowClear: true,
+                tags: false // создает новые опции на лет
+            });
+        }
     });
 </script>
 <script type="text/javascript">
