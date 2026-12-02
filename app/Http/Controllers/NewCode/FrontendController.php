@@ -983,8 +983,12 @@ class FrontendController extends Controller
             $colorExists = false;
             foreach ($resultArr[$productId]['color_options'] as $opt) {
                 if (($opt['name'] ?? '') === $displayColorName) {
-                    // For multicolor/imaging variants, we show different options if images or common_product IDs differ
-                    if (!$isMulticolorVariant || (($opt['image'] ?? '') === $previewImage && ($opt['common_product'] ?? '') === $val->common_product)) {
+                    // For multicolor/imaging variants, treat rows with the same common_product OR same preview image as one swatch
+                    if (
+                        !$isMulticolorVariant
+                        || (!empty($val->common_product) && (string) ($opt['common_product'] ?? '') === (string) $val->common_product)
+                        || ($opt['image'] ?? '') === $previewImage
+                    ) {
                         $colorExists = true;
                         break;
                     }

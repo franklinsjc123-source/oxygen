@@ -771,11 +771,13 @@
                     '        <div class="variant-fields-wrapper">' +
                     '            <input type="hidden" name="product_details_id[]" value="" required>' +
                     '            <div class="row g-3">' +
-                    '            <div class="col-md-2 color-col-wrapper">' +
-                    '                <label class="form-label fw-bold text-secondary mb-1">Color</label>' +
-                    '                <select class="form-select text-secondary attrcolor" name="attrcolor[]" id="attrcolor'+x+'"><option hidden>Color</option></select>' +
-                    '                <div class="invalid-feedback-custom">Please select color</div>' +
-                    '            </div>' +
+                    ((($('#is_color_summary').val() || 'yes') === 'no')
+                        ? '<input type="hidden" name="attrcolor[]" value="">'
+                        : '            <div class="col-md-2 color-col-wrapper">' +
+                          '                <label class="form-label fw-bold text-secondary mb-1">Color</label>' +
+                          '                <select class="form-select text-secondary attrcolor" name="attrcolor[]" id="attrcolor'+x+'"><option hidden>Color</option></select>' +
+                          '                <div class="invalid-feedback-custom">Please select color</div>' +
+                          '            </div>') +
                     '            <div class="col-md-2">' +
                     '                <label class="form-label fw-bold text-secondary mb-1">Size</label>' +
                     '                <select class="form-select text-secondary attrsize" name="attrsize[]" id="attrsize'+x+'"><option hidden>Size</option></select>' +

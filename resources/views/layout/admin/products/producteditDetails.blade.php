@@ -113,6 +113,7 @@
                                 
                                 <div class="row g-3">
                                 <!-- Color -->
+                                @if(($is_color ?? 'yes') != 'no')
                                 <div class="col-md-2">
                                     <label class="form-label fw-bold text-dark mb-1">Color <span class="text-danger">*</span></label>
                                     <select class="form-select text-secondary" name="attrcolor[]" id="attrcolor" required>
@@ -129,6 +130,9 @@
                                     </select>
                                     <div class="invalid-feedback-custom">Please select color</div>
                                 </div>
+                                @else
+                                <input type="hidden" name="attrcolor[]" value="">
+                                @endif
                                 
                                 <!-- Size -->
                                 <div class="col-md-2">

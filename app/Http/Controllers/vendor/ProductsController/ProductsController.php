@@ -462,11 +462,16 @@ public function store(Request $request, FlasherInterface $flasher)
             $detail->return_replace = is_array($request->return_replace) ? ($request->return_replace[$key] ?? 'Return') : ($request->return_replace ?? 'Return');
             $detail->r_days = is_array($request->r_days) ? ($request->r_days[$key] ?? 0) : ($request->r_days ?? 0);
             
-            $detail->color = isset($request->attrcolor[$key]) ? $request->attrcolor[$key] : NULL;
+            $isColorNo = ($request->is_color === 'no' || $request->is_color_summary === 'no');
+            $rowColorVal = (!$isColorNo && isset($request->attrcolor[$key]) && trim((string) $request->attrcolor[$key]) !== '')
+                ? trim((string) $request->attrcolor[$key])
+                : null;
+
+            $detail->color = $rowColorVal;
             $detail->size = isset($request->attrsize[$key]) ? $request->attrsize[$key] : NULL;
             
-            $detail->attributevalue1 = $request->attrcolor[$key] ?? '';
-            $detail->attributename1 = 'Color';
+            $detail->attributevalue1 = $rowColorVal ?? '';
+            $detail->attributename1 = $rowColorVal !== null ? 'Color' : '';
             $detail->attributevalue2 = $request->attrsize[$key] ?? '';
             $detail->attributename2 = $attrGroupName;
             

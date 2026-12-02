@@ -2412,11 +2412,11 @@
      function renderSizesForColor(colorName, colorImage, commonProduct) {
          const filtered = productVariants.filter(function(v) {
              const nameMatch = String(v.color_name || '') === String(colorName || '');
-             // Use optional imaging/id matching to distinguish between same-named options (like "As Shown")
-             const imageMatch = !colorImage || String(v.preview_image || '') === String(colorImage || '');
-             const commonMatch = !commonProduct || String(v.common_product || '') === String(commonProduct || '');
-             
-             return nameMatch && imageMatch && commonMatch;
+             if (!nameMatch) return false;
+             if (!colorImage && !commonProduct) return true;
+             const commonMatch = commonProduct ? String(v.common_product || '') === String(commonProduct || '') : false;
+             const imageMatch = colorImage ? String(v.preview_image || '') === String(colorImage || '') : false;
+             return commonMatch || imageMatch;
          });
 
          const sizeMap = {};

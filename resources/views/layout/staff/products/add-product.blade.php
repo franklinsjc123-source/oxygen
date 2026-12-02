@@ -692,7 +692,7 @@
                                                         <div class="invalid-feedback-custom">Please select color</div>
                                                     </div>
                                                     @else
-                                                    <input type="hidden" name="attrcolor[]" value="Multicolor">
+                                                    <input type="hidden" name="attrcolor[]" value="">
                                                     @endif
 
                                                     {{-- Size --}}
@@ -1236,7 +1236,7 @@
                     '                <div class="invalid-feedback-custom">Please select color</div>' +
                     '            </div>';
                 } else {
-                    colorFieldHtml = '<input type="hidden" name="attrcolor[]" value="Multicolor">';
+                    colorFieldHtml = '<input type="hidden" name="attrcolor[]" value="">';
                 }
 
                 $(wrapper).append(

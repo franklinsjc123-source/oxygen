@@ -488,11 +488,16 @@ class ProductsController extends Controller
                 $products_details->return_replace = is_array($request->return_replace) ? ($request->return_replace[$key] ?? 'Return') : ($request->return_replace ?? 'Return');
                 $products_details->r_days = is_array($request->r_days) ? ($request->r_days[$key] ?? 0) : ($request->r_days ?? 0);
                 
-                $products_details->color = isset($request->attrcolor[$key]) ? $request->attrcolor[$key] : NULL;
+                $isColorNo = ($request->is_color === 'no' || $request->is_color_summary === 'no');
+                $rowColorVal = (!$isColorNo && isset($request->attrcolor[$key]) && trim((string) $request->attrcolor[$key]) !== '')
+                    ? trim((string) $request->attrcolor[$key])
+                    : null;
+
+                $products_details->color = $rowColorVal;
                 $products_details->size = isset($request->attrsize[$key]) ? $request->attrsize[$key] : NULL;
                 
-                $products_details->attributevalue1 = $request->attrcolor[$key] ?? '';
-                $products_details->attributename1 = 'Color';
+                $products_details->attributevalue1 = $rowColorVal ?? '';
+                $products_details->attributename1 = $rowColorVal !== null ? 'Color' : '';
                 $products_details->attributevalue2 = $request->attrsize[$key] ?? '';
                 $products_details->attributename2 = $attrGroupName;
                 
