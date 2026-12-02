@@ -102,18 +102,17 @@
                                                                     <select class="form-control text-secondary"
                                                                         name="return_replace[]" required>
                                                                         <option selected value="1">
-                                                                            Return /
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="2">
                                                                             Return
                                                                         </option>
                                 
                                                                         <option value="3">
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                     </select>
-                                            <div class="invalid-feedback-custom">Please select return/replacement option</div>
+                                            <div class="invalid-feedback-custom">Please select exchange option</div>
                                                                 </div>
                                 
                                                                
@@ -183,18 +182,17 @@
                                                             <select class="form-control text-secondary"
                                                                 name="return_replace[]" required>
                                                                 <option selected value="" hidden>
-                                                                    Return /
-                                                                    Replacement
+                                                                    Exchange
                                                                 </option>
                                                                 <option value="1">
                                                                     Return
                                                                 </option>
 
                                                                 <option value="2">
-                                                                    Replacement
+                                                                    Exchange
                                                                 </option>
                                                             </select>
-                                            <div class="invalid-feedback-custom">Please select return/replacement option</div>
+                                            <div class="invalid-feedback-custom">Please select exchange option</div>
                                                         </div>
                                                         <div class="col-md-2">
                                                             <input type="text" name="r_days[]" placeholder="Days"
@@ -250,18 +248,17 @@
                                                             <select class="form-control text-secondary"
                                                                 name="return_replace[]" required>
                                                                 <option selected value="" hidden>
-                                                                    Return /
-                                                                    Replacement
+                                                                    Exchange
                                                                 </option>
                                                                 <option value="1">
                                                                     Return
                                                                 </option>
 
                                                                 <option value="2">
-                                                                    Replacement
+                                                                    Exchange
                                                                 </option>
                                                             </select>
-                                            <div class="invalid-feedback-custom">Please select return/replacement option</div>
+                                            <div class="invalid-feedback-custom">Please select exchange option</div>
                                                         </div>
                                                         <div class="col-md-2">
                                                             <input type="text" name="r_days[]" placeholder="Days"

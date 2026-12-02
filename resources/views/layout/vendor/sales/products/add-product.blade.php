@@ -629,11 +629,11 @@
                                             </option>
 
                                             <option value="Replacement">
-                                                Replacement
+                                                Exchange
                                             </option>
 
                                         </select>
-                                            <div class="invalid-feedback-custom">Please select return/replacement option</div>
+                                            <div class="invalid-feedback-custom">Please select exchange option</div>
                                     </div>
 
                                     <div class="form-group col-md-2">

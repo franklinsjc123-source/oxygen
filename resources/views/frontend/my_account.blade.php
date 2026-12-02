@@ -1154,7 +1154,7 @@
                                                                             @csrf
                                                                             <input type="hidden" name="request_type" value="Replacement">
                                                                             <input type="hidden" name="reason" id="replace-reason-{{ $invoice->invoice_id }}">
-                                                                            <button type="button" class="btn btn-outline btn-warning btn-sm btn-rounded" style="font-size: 12px; padding: 5px 14px;" onclick="submitReturnRequest('{{ $invoice->invoice_id }}', 'Replacement')">Replacement</button>
+                                                                            <button type="button" class="btn btn-outline btn-warning btn-sm btn-rounded" style="font-size: 12px; padding: 5px 14px;" onclick="submitReturnRequest('{{ $invoice->invoice_id }}', 'Replacement')">Exchange</button>
                                                                         </form>
                                                                     @endif
                                                                 @elseif(!empty($invoice->return_deadline))

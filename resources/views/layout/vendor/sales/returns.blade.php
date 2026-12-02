@@ -170,7 +170,7 @@
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="8" class="text-center">No return/replacement requests found.</td>
+                                                <td colspan="8" class="text-center">No exchange requests found.</td>
                                             </tr>
                                         @endforelse
                                     </tbody>
@@ -189,7 +189,7 @@ function confirmAction(id, action) {
     const actionLower = action.toLowerCase();
     Swal.fire({
         title: 'Are you sure?',
-        text: `Do you want to ${actionLower} this return/replacement request?`,
+        text: `Do you want to ${actionLower} this exchange request?`,
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: action === 'Approve' ? '#2ecc71' : '#e74c3c',

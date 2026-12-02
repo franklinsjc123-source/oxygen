@@ -236,10 +236,10 @@
                                                                             Return
                                                                         </option>
                                                                         <option value="Replacement" {{ $productdetails->return_replace == 'Replacement' ? 'selected' : '' }}>
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                     </select>
-                                            <div class="invalid-feedback-custom">Please select return/replacement option</div>
+                                            <div class="invalid-feedback-custom">Please select exchange option</div>
                                                                 </div>
                                 
                                                                

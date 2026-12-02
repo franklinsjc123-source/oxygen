@@ -811,7 +811,10 @@ public function store(Request $request, FlasherInterface $flasher)
             ->where('status', 'Active')
             ->get();
 
-        $productdetails = ProductsDetails::where('products_id', $id)->get();        
+        $productdetails = ProductsDetails::where('products_id', $id)->get();
+        if ($productdetails->isEmpty() && !empty($products->product_id) && (string) $products->product_id !== (string) $id) {
+            $productdetails = ProductsDetails::where('products_id', $products->product_id)->get();
+        }
         $productspecs = ProductSpecs::where('products_id', $id)->get();
         $productsAttri = productsAttri::where('products_id', $id)->get();
 

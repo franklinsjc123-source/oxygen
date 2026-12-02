@@ -544,13 +544,13 @@
                                                     </div>
                                                     <div class="col-md-3">
                                                         <div class="form-group mb-3">
-                                                            <label class="form-label fw-bold text-dark">Return / Replacement <span class="text-danger">*</span></label>
+                                                            <label class="form-label fw-bold text-dark">Exchange <span class="text-danger">*</span></label>
                                                             <select class="custom-select form-control dropdown text-secondary" name="return_replace" required>
-                                                                <option value="" selected hidden>--Select Return/Replacement--</option>
+                                                                <option value="" selected hidden>--Select Exchange--</option>
                                                                 <option value="Return">Return</option>
-                                                                <option value="Replacement">Replacement</option>
+                                                                <option value="Replacement">Exchange</option>
                                                             </select>
-                                                            <div class="invalid-feedback-custom">Please select return/replacement option</div>
+                                                            <div class="invalid-feedback-custom">Please select exchange option</div>
                                                         </div>
                                                     </div>
 

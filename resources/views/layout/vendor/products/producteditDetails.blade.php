@@ -79,8 +79,27 @@
 <div class="form-group mt-3" style="background-color: #f8f9fc; padding: 1.5rem; border-radius: 5px;">
     <div class="row" id="p1">
         <div class="container-fluid w-100">
-            <div id="product_details"> 
-                @foreach($productdetailss as $key => $productdetails)
+            <div id="product_details">
+                @php
+                    $detailsToRender = (isset($productdetailss) && count($productdetailss) > 0)
+                        ? $productdetailss
+                        : collect([(object) [
+                            'id' => '',
+                            'product_detail_image' => '[]',
+                            'color' => null,
+                            'size' => null,
+                            'attributevalue1' => null,
+                            'attributevalue2' => null,
+                            'attributename2' => null,
+                            'attributename3' => null,
+                            'attributevalue3' => null,
+                            'retail_price' => '',
+                            'selling_price' => '',
+                            'quantity' => '',
+                            'low_stock_limit' => '',
+                        ]]);
+                @endphp
+                @foreach($detailsToRender as $key => $productdetails)
                     @php
                         $qtyinc = $key + 1;
                         $inc = $key + 1;

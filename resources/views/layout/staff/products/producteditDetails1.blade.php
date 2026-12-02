@@ -149,14 +149,13 @@
                                                                         name="return_replace[]" required>
                                                                         <?php if($productdetails->return_replace == 1) { ?>
                                                                         <option selected value="1">
-                                                                            Return /
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="2">
                                                                             Return
                                                                         </option>
                                                                         <option value="3">
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="4">
                                                                             NA
@@ -167,11 +166,10 @@
                                                                             Return
                                                                         </option>
                                                                         <option value="1">
-                                                                            Return /
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="3">
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="4">
                                                                             NA
@@ -179,11 +177,10 @@
                                                                         <?php } ?>
                                                                         <?php if($productdetails->return_replace == 3) { ?>
                                                                         <option selected value="3">
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="1">
-                                                                            Return /
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="2">
                                                                             Return
@@ -193,7 +190,7 @@
                                                                         </option>
                                                                         <?php } ?>
                                                                     </select>
-                                            <div class="invalid-feedback-custom">Please select return/replacement option</div>
+                                            <div class="invalid-feedback-custom">Please select exchange option</div>
                                                                 </div>
                                 
                                                                

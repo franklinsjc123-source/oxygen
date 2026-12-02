@@ -156,7 +156,7 @@
                                                                                     $returnReplace = '2';
                                                                                 } elseif ($normalized === 'replacement') {
                                                                                     $returnReplace = '3';
-                                                                                } elseif (in_array($normalized, ['return/replacement', 'return & replacement', 'return and replacement'], true)) {
+                                                                                } elseif (in_array($normalized, ['exchange', 'return & replacement', 'return and replacement'], true)) {
                                                                                     $returnReplace = '1';
                                                                                 } elseif (in_array($normalized, ['na', 'n/a', 'none'], true)) {
                                                                                     $returnReplace = '4';
@@ -167,14 +167,13 @@
                                                                         ?>
                                                                         <?php if($returnReplace == 1) { ?>
                                                                         <option selected value="1">
-                                                                            Return /
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="2">
                                                                             Return
                                                                         </option>
                                                                         <option value="3">
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="4">
                                                                             NA
@@ -185,11 +184,10 @@
                                                                             Return
                                                                         </option>
                                                                         <option value="1">
-                                                                            Return /
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="3">
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="4">
                                                                             NA
@@ -197,11 +195,10 @@
                                                                         <?php } ?>
                                                                         <?php if($returnReplace == 3) { ?>
                                                                         <option selected value="3">
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="1">
-                                                                            Return /
-                                                                            Replacement
+                                                                            Exchange
                                                                         </option>
                                                                         <option value="2">
                                                                             Return
@@ -211,7 +208,7 @@
                                                                         </option>
                                                                         <?php } ?>
                                                                     </select>
-                                            <div class="invalid-feedback-custom">Please select return/replacement option</div>
+                                            <div class="invalid-feedback-custom">Please select exchange option</div>
                                                                 </div>
                                 
                                                                

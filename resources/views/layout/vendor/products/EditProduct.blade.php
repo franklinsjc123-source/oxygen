@@ -233,13 +233,13 @@
                                         <!-- Return Policy -->
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <label class="form-label fw-bold text-dark">Return / Replacement <span class="text-danger">*</span></label>
+                                                <label class="form-label fw-bold text-dark">Exchange <span class="text-danger">*</span></label>
                                                 <select class="form-select text-secondary" name="return_replace" required>
                                                     <option value="">Select</option>
                                                     <option value="Return" {{ ($productdetailss[0]->return_replace ?? '') == 'Return' ? 'selected' : '' }}>Return</option>
-                                                    <option value="Replacement" {{ ($productdetailss[0]->return_replace ?? '') == 'Replacement' ? 'selected' : '' }}>Replacement</option>
+                                                    <option value="Replacement" {{ ($productdetailss[0]->return_replace ?? '') == 'Replacement' ? 'selected' : '' }}>Exchange</option>
                                                 </select>
-                                                <div class="invalid-feedback-custom">Please select return/replacement option</div>
+                                                <div class="invalid-feedback-custom">Please select exchange option</div>
                                             </div>
                                         </div>
 
