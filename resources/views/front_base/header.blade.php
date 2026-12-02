@@ -264,11 +264,60 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
             body.sidebar-active .mobile-sticky-container,
             body.right-sidebar-active .mobile-sticky-container,
             body.mmenu-active .mobile-sticky-container,
-            body:has(.cart-dropdown.opened) .mobile-sticky-container {
+            body:has(.cart-dropdown.opened) .mobile-sticky-container,
+            body.cart-opened .sticky-toolbox.mobile-toolbox-frozen,
+            body.sidebar-active .sticky-toolbox.mobile-toolbox-frozen,
+            body.right-sidebar-active .sticky-toolbox.mobile-toolbox-frozen,
+            body.mmenu-active .sticky-toolbox.mobile-toolbox-frozen,
+            body:has(.cart-dropdown.opened) .sticky-toolbox.mobile-toolbox-frozen {
                 display: none !important;
                 visibility: hidden !important;
                 opacity: 0 !important;
                 pointer-events: none !important;
+            }
+
+            /* Freeze Filter & Sort By toolbox directly below mobile header on product pages */
+            .sticky-toolbox.mobile-toolbox-frozen {
+                position: fixed !important;
+                left: 0 !important;
+                right: 0 !important;
+                z-index: 9998 !important;
+                background: #ffffff !important;
+                padding: 6px 12px !important;
+                margin: 0 !important;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+                border-bottom: 1px solid #eef2f6 !important;
+                width: 100% !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 6px !important;
+            }
+            .sticky-toolbox.mobile-toolbox-frozen .toolbox-left,
+            .sticky-toolbox.mobile-toolbox-frozen .toolbox-right {
+                margin: 0 !important;
+                padding: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+            }
+            .sticky-toolbox.mobile-toolbox-frozen .left-sidebar-toggle,
+            .sticky-toolbox.mobile-toolbox-frozen .toolbox-item,
+            .sticky-toolbox.mobile-toolbox-frozen .toolbox-sort,
+            .sticky-toolbox.mobile-toolbox-frozen .select-box {
+                margin: 0 !important;
+            }
+            .sticky-toolbox.mobile-toolbox-frozen .toolbox-sort label {
+                margin-bottom: 0 !important;
+                white-space: nowrap !important;
+            }
+            .sticky-toolbox #active-filters:empty {
+                display: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .mobile-toolbox-placeholder {
+                display: none;
+                width: 100%;
             }
 
             .header-middle .container {
@@ -1239,14 +1288,47 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
             if ($headerBottom.length && !$headerBottom.next('.header-bottom-placeholder').length) {
                 $('<div class="header-bottom-placeholder" style="display:none;"></div>').insertAfter($headerBottom);
             }
-            $(window).on('scroll', function() {
+            var $mobileToolbox = $('.sticky-toolbox').first();
+            var $mobileToolboxPlaceholder = null;
+            var mobileToolboxOffset = null;
+            if ($mobileToolbox.length) {
+                $mobileToolboxPlaceholder = $('<div class="mobile-toolbox-placeholder"></div>').insertAfter($mobileToolbox);
+            }
+
+            $(window).on('scroll resize', function() {
                 var scrollTop = $(window).scrollTop();
+                var isMobileView = window.innerWidth <= 767.98;
                 // Mobile sticky
                 if (scrollTop > 60) {
                     $('body').addClass('mobile-header-sticky');
                 } else {
                     $('body').removeClass('mobile-header-sticky');
                 }
+
+                // Mobile-only freeze for Filter & Sort By toolbox below sticky header
+                if ($mobileToolbox.length) {
+                    if (isMobileView) {
+                        var $mobileSticky = $('.mobile-sticky-container');
+                        var headerHeight = $mobileSticky.length ? Math.round($mobileSticky.outerHeight()) : 96;
+                        if (!$mobileToolbox.hasClass('mobile-toolbox-frozen')) {
+                            mobileToolboxOffset = $mobileToolbox.offset().top;
+                        }
+                        if (scrollTop > 60 && mobileToolboxOffset !== null && (scrollTop + headerHeight) >= mobileToolboxOffset) {
+                            if (!$mobileToolbox.hasClass('mobile-toolbox-frozen')) {
+                                $mobileToolboxPlaceholder.css('height', $mobileToolbox.outerHeight(true) + 'px').show();
+                                $mobileToolbox.addClass('mobile-toolbox-frozen');
+                            }
+                            $mobileToolbox.css('top', headerHeight + 'px');
+                        } else {
+                            $mobileToolbox.removeClass('mobile-toolbox-frozen').css('top', '');
+                            if ($mobileToolboxPlaceholder) $mobileToolboxPlaceholder.hide();
+                        }
+                    } else {
+                        $mobileToolbox.removeClass('mobile-toolbox-frozen').css('top', '');
+                        if ($mobileToolboxPlaceholder) $mobileToolboxPlaceholder.hide();
+                    }
+                }
+
                 // Desktop sticky for header-bottom nav
                 if (scrollTop > headerBottomOffset) {
                     if (!$('body').hasClass('desktop-header-sticky')) {
