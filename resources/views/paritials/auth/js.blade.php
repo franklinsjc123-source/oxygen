@@ -933,40 +933,6 @@ $(document).ready(function() {
         }
     };
 
-    var lastSelect2OpenAt = 0;
-
-    $(document).on('select2:open', 'select[name="attrcolor[]"], select[name="attrsize[]"]', function() {
-        $('.select2-container--open .select2-dropdown').addClass('no-select2-checkbox');
-    });
-
-    $(document).on('select2:open', function() {
-        lastSelect2OpenAt = Date.now();
-        setTimeout(function() {
-            $('.select2-results__options').off('mousewheel DOMMouseScroll');
-        }, 0);
-    });
-
-    // Prevent open Select2 dropdowns from blocking or fighting page scroll
-    $(document).on('wheel touchmove', function(e) {
-        if ($('.select2-container--open').length && !$(e.target).closest('.select2-dropdown, .select2-container').length) {
-            $('select.select2-hidden-accessible').each(function() {
-                if ($(this).data('select2') && $(this).data('select2').isOpen()) {
-                    $(this).select2('close');
-                }
-            });
-        }
-    });
-
-    $(window).on('scroll', function() {
-        if (Date.now() - lastSelect2OpenAt > 200 && $('.select2-container--open').length) {
-            $('select.select2-hidden-accessible').each(function() {
-                if ($(this).data('select2') && $(this).data('select2').isOpen()) {
-                    $(this).select2('close');
-                }
-            });
-        }
-    });
-
     initColorSelect2();
 
     $(document).on('click', '#add_m, #addmore', function() {
@@ -977,15 +943,9 @@ $(document).ready(function() {
 });
 </script>
 <style>
-    .select2-dropdown.no-select2-checkbox .select2-results__option:before,
-    .select2-dropdown.no-select2-checkbox .select2-results__option[aria-selected=true]:before {
-        display: none !important;
-        content: none !important;
-    }
     .select2-container--default .select2-results > .select2-results__options {
         max-height: 220px !important;
         overflow-y: auto !important;
-        overscroll-behavior: contain;
     }
     .select2-container--default .select2-selection--single {
         height: 34px !important;
