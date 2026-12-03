@@ -933,6 +933,27 @@ $(document).ready(function() {
         }
     };
 
+    $(document).on('select2:opening select2:open', 'select[name="attrcolor[]"], select[name="attrsize[]"]', function() {
+        var s2 = $(this).data('select2');
+        if (s2 && s2.$dropdown) {
+            s2.$dropdown.addClass('no-select2-checkbox');
+        }
+        setTimeout(function() {
+            $('.select2-container--open .select2-dropdown').addClass('no-select2-checkbox');
+        }, 0);
+    });
+
+    // Prevent open Select2 dropdowns from blocking or fighting page scroll
+    $(document).on('wheel touchmove', function(e) {
+        if ($('.select2-container--open').length && !$(e.target).closest('.select2-dropdown, .select2-container').length) {
+            $('select.select2-hidden-accessible').each(function() {
+                if ($(this).data('select2') && $(this).data('select2').isOpen()) {
+                    $(this).select2('close');
+                }
+            });
+        }
+    });
+
     initColorSelect2();
 
     $(document).on('click', '#add_m, #addmore', function() {
@@ -943,6 +964,11 @@ $(document).ready(function() {
 });
 </script>
 <style>
+    .select2-dropdown.no-select2-checkbox .select2-results__option:before,
+    .select2-dropdown.no-select2-checkbox .select2-results__option[aria-selected=true]:before {
+        display: none !important;
+        content: none !important;
+    }
     .select2-container--default .select2-results > .select2-results__options {
         max-height: 220px !important;
         overflow-y: auto !important;
