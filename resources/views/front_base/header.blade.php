@@ -379,6 +379,8 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                 align-items: center;
                 justify-content: space-between;
                 gap: 8px;
+                position: relative;
+                min-height: 56px;
             }
 
             .home-mobile-logo {
@@ -391,7 +393,16 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                 flex: 1 1 auto;
                 min-width: 0;
                 margin-right: 0 !important;
-                overflow: hidden;
+                overflow: visible;
+            }
+
+            .header-middle .container .header-left a.logo {
+                position: absolute !important;
+                left: 50% !important;
+                top: 50% !important;
+                transform: translate(-50%, -50%) !important;
+                margin: 0 !important;
+                z-index: 2;
             }
 
             /* Hide existing small search if we use the new row */
