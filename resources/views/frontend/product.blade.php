@@ -634,6 +634,25 @@
         .product-image {
             position: relative;
             cursor: zoom-in;
+            overflow: hidden;
+        }
+        .product-single-swiper .swiper-wrapper,
+        .product-thumbs-wrap .product-thumbs.swiper-wrapper {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            flex-direction: row !important;
+        }
+        .product-single-swiper .swiper-slide {
+            flex-shrink: 0 !important;
+            width: 100% !important;
+        }
+        .product-image > img {
+            transition: transform 0.2s ease-out;
+            will-change: transform;
+        }
+        .product-single-swiper .product-image img.zoomImg {
+            display: none !important;
+            pointer-events: none !important;
         }
         .btn-image-zoom-trigger {
             position: absolute;
@@ -660,6 +679,55 @@
             color: #ffffff;
             transform: scale(1.08);
             box-shadow: 0 6px 16px rgba(0, 136, 221, 0.35);
+        }
+
+        /* Floating Wishlist & Share buttons on main product image */
+        .product-image-floating-actions {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn-image-floating-action {
+            width: 40px;
+            height: 40px;
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 50%;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            color: #333333;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 0;
+            outline: none;
+            text-decoration: none !important;
+            font-size: 18px;
+            line-height: 1;
+        }
+        .btn-image-floating-action:hover {
+            background: #0088dd;
+            color: #ffffff !important;
+            transform: scale(1.08);
+            box-shadow: 0 6px 16px rgba(0, 136, 221, 0.35);
+        }
+        .share-toast-msg {
+            position: absolute;
+            top: 52px;
+            right: 52px;
+            background: rgba(17, 24, 39, 0.9);
+            color: #fff;
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            z-index: 35;
+            display: none;
         }
 
         /* Lightbox Modal */
@@ -838,6 +906,16 @@
                                                 'prevEl': '.swiper-button-prev'
                                             }
                                         }">
+                                     <div class="product-image-floating-actions">
+                                         <a href="#" onclick="event.preventDefault(); addwishlist('{{ $prouctsList['id'] }}', this)"
+                                             class="btn-image-floating-action btn-wishlist {{ in_array($prouctsList['id'], $wishlistedProductIds ?? []) ? 'w-icon-heart-full' : 'w-icon-heart' }}"
+                                             style="{{ in_array($prouctsList['id'], $wishlistedProductIds ?? []) ? 'color: #ef4444 !important;' : '' }}"
+                                             title="Add to Wishlist" aria-label="Add to Wishlist"></a>
+                                         <button type="button" class="btn-image-floating-action btn-product-share" onclick="shareProduct()" title="Share" aria-label="Share product">
+                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                                         </button>
+                                     </div>
+                                     <div id="share-toast-msg" class="share-toast-msg">Link copied!</div>
                                      <div class="swiper-wrapper row cols-1 gutter-no">
                                          <?php
                                             if (isset($imageList)) {
@@ -891,9 +969,6 @@
                                                                 </div>
                                                             @endif
                                                        @endif
-                                                       <button type="button" class="btn-image-zoom-trigger" title="Zoom image" aria-label="Zoom image">
-                                                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                                                       </button>
                                                   </figure>
                                                  </div>
                                          <?php }
@@ -1167,27 +1242,9 @@
                                           </li>
                                       </ul>
                                   </div>
-
-                                  <div class="social-links-wrapper">
-                                     <div class="social-links">
-                                         <div class="social-icons social-no-color border-thin">
-                                               <a href="{{ $vendor_details->facebook_link ?? '#' }}" target="_blank" class="social-icon social-facebook w-icon-facebook"></a>
-                                               <a href="{{ $vendor_details->instagram_link ?? '#' }}" target="_blank" class="social-icon social-instagram w-icon-instagram"></a>
-                                               @php
-                                                   $whatsappNumber = preg_replace('/[^0-9]/', '', $vendor_details->whatsapp_number ?? '');
-                                               @endphp
-                                               <a href="{{ $whatsappNumber ? 'https://wa.me/' . $whatsappNumber : '#' }}" target="_blank" class="social-icon social-whatsapp fab fa-whatsapp"></a>
-                                          </div>          
-                                     </div>
-                                     <span class="divider d-xs-show"></span>
-                                     <div class="product-link-wrapper d-flex">
-                                          <a href="#" onclick="addwishlist('{{ $prouctsList['id'] }}', this)" class="btn-product-icon btn-wishlist {{ in_array($prouctsList['id'], $wishlistedProductIds ?? []) ? 'w-icon-heart-full' : 'w-icon-heart' }}" style="{{ in_array($prouctsList['id'], $wishlistedProductIds ?? []) ? 'color: #ef4444 !important;' : '' }}"><span></span></a>
-                                     </div>
-                                      
-                                 </div>
-                             </div>
-                         </div>
-                     </div>
+                              </div>
+                          </div>
+                      </div>
                      <div class="tab tab-nav-boxed tab-nav-underline product-tabs">
                          <ul class="nav nav-tabs" role="tablist">
                              <li class="nav-item">
@@ -2488,9 +2545,6 @@
                   '<figure class="product-image">' +
                   '<img src="' + imgSrc + '" data-zoom-image="' + imgSrc + '" alt="Product Image" width="800" height="900">' +
                   offerImageHtml +
-                  '<button type="button" class="btn-image-zoom-trigger" title="Zoom image" aria-label="Zoom image">' +
-                  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>' +
-                  '</button>' +
                   '</figure></div>';
               mainWrapper.append(slideHtml);
           });
@@ -2924,27 +2978,83 @@ $('.vote-btn').click(function () {
         $('body').css('overflow', '');
     }
 
+    function shareProduct() {
+        var shareUrl = window.location.href;
+        var shareTitle = @json($prouctsList['product_name'] ?? 'Product');
+        if (navigator.share) {
+            navigator.share({ title: shareTitle, url: shareUrl }).catch(function() {});
+            return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(showShareToast).catch(function() {
+                fallbackCopyShare(shareUrl);
+            });
+        } else {
+            fallbackCopyShare(shareUrl);
+        }
+    }
+
+    function fallbackCopyShare(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showShareToast();
+    }
+
+    function showShareToast() {
+        var $t = $('#share-toast-msg');
+        $t.stop(true, true).fadeIn(150).delay(1600).fadeOut(200);
+    }
+
     function initImageZoom() {
-        // Desktop hover-zoom via jquery.zoom if available
-        setTimeout(function() {
-            if (window.innerWidth > 991 && typeof $.fn.zoom === 'function') {
-                $('.product-single-swiper .product-image').each(function() {
-                    var $fig = $(this);
-                    var $img = $fig.find('img').first();
-                    var zoomUrl = $img.attr('data-zoom-image') || $img.attr('src');
-                    if (zoomUrl) {
-                        try {
-                            $fig.trigger('zoom.destroy');
-                        } catch(e) {}
-                        $fig.zoom({
-                            url: zoomUrl,
-                            touch: false,
-                            magnify: 1.5
-                        });
-                    }
+        // Destroy any legacy jquery.zoom instance
+        try {
+            $('.product-single-swiper .product-image').trigger('zoom.destroy');
+            $('.product-single-swiper .product-image img.zoomImg').remove();
+        } catch(e) {}
+
+        if (window.__hoverZoomBound) return;
+        window.__hoverZoomBound = true;
+
+        $(document).on('mousemove', '.product-single-swiper .product-image', function(e) {
+            if (window.innerWidth <= 767) return;
+            var $fig = $(this);
+            if ($fig.find('img.zoomImg').length) {
+                try { $fig.trigger('zoom.destroy'); } catch(err) {}
+                $fig.find('img.zoomImg').remove();
+            }
+            var $img = $fig.find('img:not(.zoomImg)').first();
+            if (!$img.length) return;
+            if ($(e.target).closest('.btn-image-zoom-trigger, .product-image-floating-actions, .swiper-button-next, .swiper-button-prev').length) {
+                $img.css({ transform: 'scale(1)', transformOrigin: 'center center' });
+                return;
+            }
+            var rect = this.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            var x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+            var y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+            $img.css({
+                transformOrigin: x.toFixed(2) + '% ' + y.toFixed(2) + '%',
+                transform: 'scale(2.2)',
+                transition: 'transform 0.06s ease-out'
+            });
+        });
+
+        $(document).on('mouseleave', '.product-single-swiper .product-image', function() {
+            var $img = $(this).find('img:not(.zoomImg)').first();
+            if ($img.length) {
+                $img.css({
+                    transform: 'scale(1)',
+                    transformOrigin: 'center center',
+                    transition: 'transform 0.2s ease-out'
                 });
             }
-        }, 120);
+        });
     }
 
     // Trigger buttons
