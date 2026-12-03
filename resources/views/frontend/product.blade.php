@@ -646,6 +646,32 @@
             flex-shrink: 0 !important;
             width: 100% !important;
         }
+        .product-sticky-content,
+        .product-sticky-content .product-form {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+        #product_error:empty {
+            display: none !important;
+            margin: 0 !important;
+        }
+        .product-details .product-bm-wrapper {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+        .product-details .product-bm-wrapper .product-meta,
+        .product-details .product-bm-wrapper .product-categories:last-child {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+        .product-details .product-divider {
+            margin-top: 6px !important;
+            margin-bottom: 8px !important;
+        }
+        .product-details .product-pa-wrapper {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
         .product-image > img {
             transition: transform 0.2s ease-out;
             will-change: transform;
@@ -1156,7 +1182,7 @@
                                                  </button>
                                              @endif
                                          </div>
-                                         <div id="product_error" class="mt-3"></div>
+                                         <div id="product_error" style="margin-top: 8px;"></div>
                                         </div>
                                         
                                      </div>
@@ -1164,7 +1190,7 @@
 
 
                                   <!-- Delivery Options Section -->
-                                  <div class="delivery-options-wrapper" style="margin-top: 25px; margin-bottom: 25px; padding: 20px; border: 1px solid #eee; border-radius: 8px; font-family: inherit;">
+                                  <div class="delivery-options-wrapper" style="margin-top: 10px; margin-bottom: 20px; padding: 20px; border: 1px solid #eee; border-radius: 8px; font-family: inherit;">
                                       <h4 style="font-size: 14px; font-weight: 700; text-transform: uppercase; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; color: #333; letter-spacing: 0.5px;">
                                           DELIVERY OPTIONS <i class="w-icon-truck" style="font-size: 18px; color: #333;"></i>
                                       </h4>
@@ -3057,22 +3083,7 @@ $('.vote-btn').click(function () {
         });
     }
 
-    // Trigger buttons
-    $(document).on('click', '.btn-image-zoom-trigger', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var $slide = $(this).closest('.swiper-slide');
-        var index = $slide.index();
-        openZoomModal(index);
-    });
-
-    $(document).on('click', '.product-single-swiper .product-image', function(e) {
-        if ($(e.target).closest('.swiper-button-next, .swiper-button-prev, .btn-image-zoom-trigger').length) return;
-        e.preventDefault();
-        var $slide = $(this).closest('.swiper-slide');
-        var index = $slide.index();
-        openZoomModal(index);
-    });
+    // Lightbox popup on image click disabled (hover zoom is active)
 
     // Lightbox Controls
     $(document).on('click', '.product-zoom-close, .product-zoom-backdrop', function(e) {

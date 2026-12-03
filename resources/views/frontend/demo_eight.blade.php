@@ -202,6 +202,16 @@
         }
         <?php endforeach; endif; ?>
     }
+    .product .product-action-vertical,
+    .product-wrap .product-action-vertical {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    .product .product-action-horizontal,
+    .product-wrap .product-action-horizontal,
+    .btnquickview {
+        display: none !important;
+    }
   </style>
   <!-- Start of Main -->
 
