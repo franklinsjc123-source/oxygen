@@ -1017,7 +1017,11 @@
                                  <input type="hidden" id="product-size" value="" />
                                  <input type="hidden" id="product-color" value="" />
                                  <input type="hidden" id="selected-stock" value="0" />
-                                 <div class="product-form product-variation-form product-color-swatch">
+                                 @php
+                                     $colorOpts = $prouctsList['color_options'] ?? [];
+                                     $isNoColorOnly = count($colorOpts) === 1 && (($colorOpts[0]['name'] ?? '') === 'As Shown');
+                                 @endphp
+                                 <div class="product-form product-variation-form product-color-swatch" @if($isNoColorOnly || empty($colorOpts)) style="display: none !important;" @endif>
                                      <label>Color:</label>
                                      <div class="d-flex align-items-center product-variations" id="product-color-options">
                                          @foreach (($prouctsList['color_options'] ?? []) as $colorOption)

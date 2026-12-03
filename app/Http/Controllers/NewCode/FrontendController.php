@@ -1888,7 +1888,12 @@ class FrontendController extends Controller
             return redirect('home');
         }
 
-        return $this->productVar($product->id);
+        $targetId = $product->id;
+        if (!ProductsDetails::where('products_id', $targetId)->exists() && !empty($product->product_id)) {
+            $targetId = $product->product_id;
+        }
+
+        return $this->productVar($targetId);
     }
 
     public function productVar($id = '')

@@ -414,6 +414,11 @@ class ProductsController extends Controller
             $products->created_by =$login_id;
             //dd($products);
             $products->save();
+            $next_product_id = $products->id;
+            if ((int) $products->product_id !== (int) $products->id) {
+                $products->product_id = $products->id;
+                $products->save();
+            }
             //
                 
                   

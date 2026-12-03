@@ -501,15 +501,20 @@ $(document).ready(function() {
         $('.variant-images-wrapper').show();
         $('.variant-size-divider').remove();
 
-        // 4. Group by color
+        // 4. Group by color (for no-color products, group by first image so same-pattern sizes merge while different-pattern variants stay separate)
+        let isNoColor = ($('#is_color_summary').val() === 'no' || $('input[name="is_color"]').val() === 'no');
         let colorGroups = {};
         let cardOrder = [];
         $('.variant-card').each(function(idx) {
             let $card = $(this);
             let cardId = $card.attr('id');
+            let hasColorSelect = $card.find('select[name="attrcolor[]"]').length > 0;
             // Use first non-cloned color select for grouping
             let color = $card.find('.variant-fields-wrapper:not([data-inline-cloned]) select[name="attrcolor[]"]').first().val();
-            if (!color || color === 'Color') {
+            if (isNoColor || !hasColorSelect) {
+                let firstImg = ($card.find('.variant-images-wrapper input[name="old_mainimg[]"]').first().val() || '').trim();
+                color = firstImg ? ('__NOCOLOR_IMG_' + firstImg) : ('__NOCOLOR_' + idx);
+            } else if (!color || color === 'Color') {
                 color = '__NOCOLOR_' + idx;
             }
             if (!colorGroups[color]) {
@@ -800,18 +805,20 @@ $(document).ready(function() {
         $newRow.insertBefore($parentImages);
 
         // 7. Create hidden image inputs for form array alignment
-        //    (appended AFTER images wrapper so PHP array order matches)
+        //    (appended AFTER images wrapper so PHP array order matches; inherit parent variant's existing images)
+        let pOldMain = $parentImages.find('input[name="old_mainimg[]"]').val() || '';
+        let pOldSub1 = $parentImages.find('input[name="old_subimg1[]"]').val() || '';
+        let pOldSub2 = $parentImages.find('input[name="old_subimg2[]"]').val() || '';
+        let pOldSub3 = $parentImages.find('input[name="old_subimg3[]"]').val() || '';
         let $hiddenImgs = $('<div class="cloned-row-images" data-clone-uid="' + uid + '" style="display:none !important"></div>');
-        $hiddenImgs.html(
-            '<input type="file" name="mainimg[]">' +
-            '<input type="hidden" name="old_mainimg[]" value="">' +
-            '<input type="file" name="subimg1[]">' +
-            '<input type="hidden" name="old_subimg1[]" value="">' +
-            '<input type="file" name="subimg2[]">' +
-            '<input type="hidden" name="old_subimg2[]" value="">' +
-            '<input type="file" name="subimg3[]">' +
-            '<input type="hidden" name="old_subimg3[]" value="">'
-        );
+        $hiddenImgs.append('<input type="file" name="mainimg[]">');
+        $hiddenImgs.append($('<input type="hidden" name="old_mainimg[]">').val(pOldMain));
+        $hiddenImgs.append('<input type="file" name="subimg1[]">');
+        $hiddenImgs.append($('<input type="hidden" name="old_subimg1[]">').val(pOldSub1));
+        $hiddenImgs.append('<input type="file" name="subimg2[]">');
+        $hiddenImgs.append($('<input type="hidden" name="old_subimg2[]">').val(pOldSub2));
+        $hiddenImgs.append('<input type="file" name="subimg3[]">');
+        $hiddenImgs.append($('<input type="hidden" name="old_subimg3[]">').val(pOldSub3));
         $cardBody.append($hiddenImgs);
 
         // 8. Update button states so '+' moves to this newly appended row
@@ -952,6 +959,25 @@ $(document).ready(function() {
                 }
             });
         }
+    });
+
+    // Allow only numbers (and a single decimal point) in Retail Price & Selling Price
+    $(document).on('input paste', 'input[name="retail_price[]"], input[name="selling_price[]"]', function() {
+        var val = $(this).val();
+        var cleaned = val.replace(/[^0-9.]/g, '');
+        var parts = cleaned.split('.');
+        if (parts.length > 2) {
+            cleaned = parts[0] + '.' + parts.slice(1).join('');
+        }
+        if (val !== cleaned) {
+            $(this).val(cleaned);
+        }
+    });
+    $(document).on('keypress', 'input[name="retail_price[]"], input[name="selling_price[]"]', function(e) {
+        var char = String.fromCharCode(e.which || e.keyCode);
+        if (e.ctrlKey || e.metaKey || e.altKey || e.which === 0 || e.which === 8) return true;
+        if (!/[0-9.]/.test(char)) return false;
+        if (char === '.' && $(this).val().indexOf('.') !== -1) return false;
     });
 
     initColorSelect2();
