@@ -561,6 +561,7 @@
                                       <div class="product-action-vertical">
                                           <a href="#" onclick="addwishlist('{{  $row['id'] }}', this)" class="btn-product-icon btn-wishlist {{ in_array($row['id'], $wishlistedProductIds ?? []) ? 'w-icon-heart-full' : 'w-icon-heart' }}" style="{{ in_array($row['id'], $wishlistedProductIds ?? []) ? 'color: #ef4444 !important;' : '' }}"
                                               title="Add to wishlist"></a>
+                                          <a href="javascript:void(0)" onclick="event.preventDefault(); event.stopPropagation(); shareProductItem('{{ url('/products/'.($row['slug'] ?? $row['id'])) }}', '{{ addslashes($row['product_name'] ?? 'Product') }}')" class="btn-product-icon btn-product-share" title="Share"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></a>
                                       </div>
                                       <div class="product-action">
                                           <a href="javascript:void(0)" onclick="showQuickView('<?= $row['id'] ?>')" data-id='<?= $row['id'] ?>' class="btn-product btnquickview" title="Quick View">Quick
@@ -818,6 +819,7 @@
                                  <div class="product-action-vertical">
                                      <a href="#" onclick="addwishlist('{{  $row['id'] }}', this)" class="btn-product-icon btn-wishlist {{ in_array($row['id'], $wishlistedProductIds ?? []) ? 'w-icon-heart-full' : 'w-icon-heart' }}" style="{{ in_array($row['id'], $wishlistedProductIds ?? []) ? 'color: #ef4444 !important;' : '' }}"
                                          title="Add to wishlist"></a>
+                                     <a href="javascript:void(0)" onclick="event.preventDefault(); event.stopPropagation(); shareProductItem('{{ url('/products/'.($row['slug'] ?? $row['id'])) }}', '{{ addslashes($row['product_name'] ?? 'Product') }}')" class="btn-product-icon btn-product-share" title="Share"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></a>
                                  </div>
                                  <div class="product-action">
                                      <a href="javascript:void(0)" onclick="showQuickView('<?= $row['id'] ?>')" data-id='<?= $row['id'] ?>' class="btn-product btnquickview" title="Quick View">Quick
@@ -1204,6 +1206,7 @@
                                  <div class="product-action-vertical">
                                      <a href="#" onclick="addwishlist('{{  $row['id'] }}', this)" class="btn-product-icon btn-wishlist {{ in_array($row['id'], $wishlistedProductIds ?? []) ? 'w-icon-heart-full' : 'w-icon-heart' }}" style="{{ in_array($row['id'], $wishlistedProductIds ?? []) ? 'color: #ef4444 !important;' : '' }}"
                                          title="Add to wishlist"></a>
+                                     <a href="javascript:void(0)" onclick="event.preventDefault(); event.stopPropagation(); shareProductItem('{{ url('/products/'.($row['slug'] ?? $row['id'])) }}', '{{ addslashes($row['product_name'] ?? 'Product') }}')" class="btn-product-icon btn-product-share" title="Share"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></a>
                                  </div>
                                  <div class="product-action"> <!--  -->
                                      <a href="javascript:void(0)" onclick="showQuickView('<?= $row['id'] ?>')" data-id='<?= $row['id'] ?>' class="btn-product btnquickview" title="Quick View">Quick
@@ -1318,6 +1321,7 @@
                                  <div class="product-action-vertical">
                                      <a href="#" onclick="addwishlist('{{  $row['id'] }}', this)" class="btn-product-icon btn-wishlist {{ in_array($row['id'], $wishlistedProductIds ?? []) ? 'w-icon-heart-full' : 'w-icon-heart' }}" style="{{ in_array($row['id'], $wishlistedProductIds ?? []) ? 'color: #ef4444 !important;' : '' }}"
                                          title="Add to wishlist"></a>
+                                     <a href="javascript:void(0)" onclick="event.preventDefault(); event.stopPropagation(); shareProductItem('{{ url('/products/'.($row['slug'] ?? $row['id'])) }}', '{{ addslashes($row['product_name'] ?? 'Product') }}')" class="btn-product-icon btn-product-share" title="Share"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></a>
                                  </div>
                                  <div class="product-action"> <!--  -->
                                      <a href="javascript:void(0)" onclick="showQuickView('<?= $row['id'] ?>')" data-id='<?= $row['id'] ?>' class="btn-product btnquickview" title="Quick View">Quick
@@ -1429,6 +1433,7 @@
                                  <div class="product-action-vertical">
                                      <a href="#" onclick="addwishlist('{{  $row['id'] }}', this)" class="btn-product-icon btn-wishlist {{ in_array($row['id'], $wishlistedProductIds ?? []) ? 'w-icon-heart-full' : 'w-icon-heart' }}" style="{{ in_array($row['id'], $wishlistedProductIds ?? []) ? 'color: #ef4444 !important;' : '' }}"
                                          title="Add to wishlist"></a>
+                                     <a href="javascript:void(0)" onclick="event.preventDefault(); event.stopPropagation(); shareProductItem('{{ url('/products/'.($row['slug'] ?? $row['id'])) }}', '{{ addslashes($row['product_name'] ?? 'Product') }}')" class="btn-product-icon btn-product-share" title="Share"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></a>
                                  </div>
                                  <div class="product-action"> <!--  -->
                                      <a href="javascript:void(0)" onclick="showQuickView('<?= $row['id'] ?>')" data-id='<?= $row['id'] ?>' class="btn-product btnquickview" title="Quick View">Quick

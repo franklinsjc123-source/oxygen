@@ -72,7 +72,7 @@
             <div class="product-action-vertical">
                 <a href="{{ url('/products/'.($product->slug ?? $product->id)) }}" class="btn-product-icon  w-icon-cart"></a>
                 <a href="#" onclick="addwishlist('{{ $product->id }}', this)" class="btn-product-icon btn-wishlist {{ in_array($product->id, $wishlistedProductIds ?? []) ? 'w-icon-heart-full' : 'w-icon-heart' }}" style="{{ in_array($product->id, $wishlistedProductIds ?? []) ? 'color: #ef4444 !important;' : '' }}"><span></span></a>
-                <a href="#" onclick="showQuickView('{{ $product->id }}')" data-id="{{ $product->id }}" class="btn-product-icon btn-quickview w-icon-search"></a>
+                <a href="javascript:void(0)" onclick="event.preventDefault(); event.stopPropagation(); shareProductItem('{{ url('/products/'.($product->slug ?? $product->id)) }}', @json($product->product_name ?? 'Product'))" class="btn-product-icon btn-product-share" title="Share"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></a>
             </div>
         </figure>
 

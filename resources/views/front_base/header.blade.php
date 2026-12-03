@@ -87,7 +87,61 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
         .rupee, .currency-symbol, .currencySymbol {
             font-family: Arial, sans-serif !important;
         }
+        /* Always show wishlist icon on product cards across all pages; hide Quick View */
+        .product .product-action-vertical,
+        .product-wrap .product-action-vertical {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        .product .product-action-horizontal,
+        .product-wrap .product-action-horizontal,
+        .btnquickview,
+        .btn-quickview,
+        .product-action-vertical .w-icon-search {
+            display: none !important;
+        }
+        .product-action-vertical .btn-product-share {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+        }
     </style>
+    <script>
+        window.shareProductItem = function(url, title) {
+            var shareUrl = url || window.location.href;
+            var shareTitle = title || document.title;
+            if (navigator.share) {
+                navigator.share({ title: shareTitle, url: shareUrl }).catch(function() {});
+                return;
+            }
+            var showCopied = function() {
+                var toast = document.getElementById('global-share-toast');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'global-share-toast';
+                    toast.textContent = 'Link copied!';
+                    toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:rgba(17,24,39,0.92);color:#fff;padding:8px 14px;border-radius:6px;font-size:13px;z-index:999999;box-shadow:0 4px 12px rgba(0,0,0,0.2);';
+                    document.body.appendChild(toast);
+                }
+                toast.style.display = 'block';
+                clearTimeout(window.__shareToastTimer);
+                window.__shareToastTimer = setTimeout(function() { toast.style.display = 'none'; }, 1800);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareUrl).then(showCopied).catch(function() {
+                    var ta = document.createElement('textarea');
+                    ta.value = shareUrl;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (e) {}
+                    document.body.removeChild(ta);
+                    showCopied();
+                });
+            }
+        };
+    </script>
 
 </head>
 
