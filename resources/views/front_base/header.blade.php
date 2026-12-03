@@ -1179,12 +1179,13 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
             }
         }
 
-            /* Mobile Category Nav Bar styles */
+            /* Mobile Category Nav Bar styles - Curved Folder Tab Design */
             .mobile-categories-nav-wrapper {
-                background: #f8fcff;
-                border-bottom: 1px solid #ddecf8;
-                padding: 4px 0;
+                background: linear-gradient(180deg, #e8f3ff 0%, #f1f7ff 100%);
+                border-bottom: none;
+                padding: 6px 0 0 0;
                 overflow-x: auto;
+                overflow-y: hidden;
                 white-space: nowrap;
                 -webkit-overflow-scrolling: touch;
             }
@@ -1193,30 +1194,67 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
             }
             .mobile-categories-nav {
                 display: flex;
-                padding: 0 15px;
-                gap: 12px;
+                align-items: flex-end;
+                padding: 0 8px;
+                gap: 2px;
+                border-bottom: 1.5px solid #0088dd;
+                min-width: max-content;
+                width: 100%;
+                box-sizing: border-box;
             }
             .mobile-cat-nav-item {
-                font-size: 13px !important;
+                font-size: 12px !important;
                 font-weight: 700 !important;
-                color: #333333;
-                text-decoration: none;
+                color: #1f2937;
+                text-decoration: none !important;
                 display: inline-flex;
                 align-items: center;
-                gap: 4px;
-                padding-bottom: 1px;
-                border-bottom: 2px solid transparent;
-                transition: all 0.3s ease;
+                gap: 3px;
+                padding: 5px 9px 4px 9px;
+                border: 1.5px solid transparent;
+                border-bottom: none;
+                border-top-left-radius: 11px;
+                border-top-right-radius: 11px;
+                position: relative;
+                background: transparent;
+                transition: color 0.2s ease, background-color 0.2s ease;
+                margin-bottom: -1.5px;
             }
             .mobile-cat-nav-item.active {
-                color: #ff5e5e !important;
-                border-bottom-color: #ff5e5e !important;
+                color: #0088dd !important;
+                background: #ffffff !important;
+                border-color: #0088dd !important;
+                border-bottom: 2px solid #ffffff !important;
+                z-index: 3;
+            }
+            .mobile-cat-nav-item.active::before,
+            .mobile-cat-nav-item.active::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                width: 10px;
+                height: 10px;
+                pointer-events: none;
+            }
+            .mobile-cat-nav-item.active::before {
+                left: -10px;
+                border-bottom-right-radius: 10px;
+                border-bottom: 1.5px solid #0088dd;
+                border-right: 1.5px solid #0088dd;
+                box-shadow: 3px 3px 0 2px #ffffff;
+            }
+            .mobile-cat-nav-item.active::after {
+                right: -10px;
+                border-bottom-left-radius: 10px;
+                border-bottom: 1.5px solid #0088dd;
+                border-left: 1.5px solid #0088dd;
+                box-shadow: -3px 3px 0 2px #ffffff;
             }
             .mobile-cat-nav-item i {
                 font-size: 10px;
                 transition: transform 0.3s;
             }
-            .mobile-cat-nav-item.active i {
+            .mobile-cat-nav-item.panel-open i {
                 transform: rotate(180deg);
             }
 
@@ -1227,32 +1265,39 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
             }
             .mobile-cat-dropdown-panel {
                 background: #ffffff;
-                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-                border-bottom: 2px solid #ff5e5e;
-                max-height: 380px;
+                box-shadow: 0 12px 28px rgba(0, 72, 128, 0.14);
+                border-bottom: 2px solid #0088dd;
+                border-radius: 0 0 14px 14px;
+                max-height: 400px;
                 overflow-y: auto;
-                padding: 6px 10px;
+                padding: 12px 14px 14px;
                 display: none;
-                animation: slideDown 0.3s ease;
+                animation: slideDown 0.25s ease;
             }
             @keyframes slideDown {
-                from { opacity: 0; transform: translateY(-10px); }
+                from { opacity: 0; transform: translateY(-8px); }
                 to { opacity: 1; transform: translateY(0); }
             }
             .mobile-cat-group {
-                margin-bottom: 6px;
+                margin-bottom: 12px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid #eef4fa;
             }
             .mobile-cat-group:last-child {
                 margin-bottom: 0;
+                padding-bottom: 0;
+                border-bottom: none;
             }
             .mobile-cat-title {
-                font-size: 12px;
-                font-weight: 700;
-                color: #ff5e5e;
+                font-size: 11.5px;
+                font-weight: 800;
+                color: #0088dd;
                 text-transform: uppercase;
-                margin-bottom: 2px;
-                border-bottom: 1px solid #f0f0f0;
-                padding-bottom: 1px;
+                letter-spacing: 0.6px;
+                margin-bottom: 8px;
+                border-bottom: none;
+                border-left: 3px solid #0088dd;
+                padding: 1px 0 1px 8px;
             }
             .mobile-cat-title a {
                 color: inherit;
@@ -1262,20 +1307,35 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                 list-style: none;
                 padding: 0;
                 margin: 0;
-                display: flex;
-                flex-wrap: wrap;
-                gap: 4px;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px 8px;
             }
             .mobile-cat-list li {
-                width: calc(50% - 5px);
+                width: 100%;
+                margin: 0;
             }
             .mobile-cat-list li a {
-                font-size: 11px;
-                color: #666666;
+                font-size: 12px;
+                font-weight: 600;
+                color: #1f2937;
                 text-decoration: none;
-                display: block;
-                padding: 0;
-                transition: color 0.2s;
+                display: flex;
+                align-items: center;
+                padding: 7px 10px;
+                background: #f5f9ff;
+                border: 1px solid #e1eeff;
+                border-radius: 8px;
+                transition: all 0.18s ease;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .mobile-cat-list li a:hover,
+            .mobile-cat-list li a:active {
+                background: #e6f2ff;
+                color: #0088dd;
+                border-color: #b8daff;
             }
             .offer-icon-btn {
                 display: inline-flex !important;
@@ -1656,12 +1716,12 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                                 });
                             @endphp
                             @if($hasLiveAuction)
-                                <a href="{{ url('auction') }}" class="auction-pulse-btn" title="B&W Deals"><i class="fas fa-gavel"></i></a>
+                                <a href="{{ url('auction') }}" class="auction-pulse-btn" title="B&W Deals" style="margin-left: auto !important; align-self: center; margin-bottom: 3px;"><i class="fas fa-gavel"></i></a>
                             @endif
                             @if(session('customer_id'))
-                                <a href="{{ url('track-order') }}" class="offer-icon-btn" title="Track Order" style="{{ !$hasLiveAuction ? 'margin-left: auto !important;' : '' }}"><i class="w-icon-map-marker"></i></a>
+                                <a href="{{ url('track-order') }}" class="offer-icon-btn" title="Track Order" style="{{ !$hasLiveAuction ? 'margin-left: auto !important;' : 'margin-left: 8px !important;' }} align-self: center; margin-bottom: 3px;"><i class="w-icon-map-marker"></i></a>
                             @else
-                                <a href="javascript:void(0)" onclick="showLoginPopup()" class="offer-icon-btn" title="Track Order" style="{{ !$hasLiveAuction ? 'margin-left: auto !important;' : '' }}"><i class="w-icon-map-marker"></i></a>
+                                <a href="javascript:void(0)" onclick="showLoginPopup()" class="offer-icon-btn" title="Track Order" style="{{ !$hasLiveAuction ? 'margin-left: auto !important;' : 'margin-left: 8px !important;' }} align-self: center; margin-bottom: 3px;"><i class="w-icon-map-marker"></i></a>
                             @endif
                         </div>
                     </div>
@@ -1805,6 +1865,11 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                         // Mobile Category Navigation Dropdown Interaction
                         var catLinks = document.querySelectorAll('.mobile-cat-nav-item');
                         var panels = document.querySelectorAll('.mobile-cat-dropdown-panel');
+
+                        // Highlight first tab by default if none active
+                        if (catLinks.length && !document.querySelector('.mobile-cat-nav-item.active')) {
+                            catLinks[0].classList.add('active');
+                        }
                         
                         catLinks.forEach(function(link) {
                             link.addEventListener('click', function(e) {
@@ -1813,7 +1878,7 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                                 
                                 var targetId = this.getAttribute('data-target');
                                 var targetPanel = document.getElementById(targetId);
-                                var isActive = this.classList.contains('active');
+                                var isOpen = targetPanel && targetPanel.style.display === 'block';
                                 
                                 // Close all panels
                                 panels.forEach(function(panel) {
@@ -1821,10 +1886,12 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                                 });
                                 catLinks.forEach(function(l) {
                                     l.classList.remove('active');
+                                    l.classList.remove('panel-open');
                                 });
                                 
-                                if (!isActive && targetPanel) {
-                                    this.classList.add('active');
+                                this.classList.add('active');
+                                if (!isOpen && targetPanel) {
+                                    this.classList.add('panel-open');
                                     targetPanel.style.display = 'block';
                                 }
                             });
@@ -1837,7 +1904,7 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                                     panel.style.display = 'none';
                                 });
                                 catLinks.forEach(function(l) {
-                                    l.classList.remove('active');
+                                    l.classList.remove('panel-open');
                                 });
                             }
                         });
@@ -2172,6 +2239,11 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                             </div>
                             <div class="header-right" style="display: flex !important; align-items: center !important; margin-left: auto !important; margin-top: 0 !important; margin-bottom: 0 !important; margin-right: 0 !important; padding: 0 !important; gap: 22px !important;">
                                 <a href="{{ url('offers') }}" style="display: inline-flex !important; align-items: center !important; gap: 6px !important; margin: 0 !important;"><i class="w-icon-sale" style="font-size: 18px !important;"></i>Offers</a>
+                                @php
+                                    $hasLiveAuction = \Illuminate\Support\Facades\Cache::remember('has_live_auction', 30, function() {
+                                        return \App\Models\auction\auction::where('status', 1)->whereRaw("REPLACE(end_date, 'T', ' ') >= ?", [now('Asia/Kolkata')->format('Y-m-d H:i:s')])->exists();
+                                    });
+                                @endphp
                                 @if($hasLiveAuction)
                                     <a href="{{ url('auction') }}" style="display: inline-flex !important; align-items: center !important; gap: 6px !important; margin: 0 !important;"><i class="fas fa-gavel" style="font-size: 17px !important;"></i>B&amp;W Deals</a>
                                 @endif
