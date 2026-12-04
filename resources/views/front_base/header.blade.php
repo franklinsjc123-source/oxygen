@@ -157,8 +157,18 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
     use Darryldecode\Cart\Facades\CartFacade as Cart;
     use Illuminate\Support\Facades\Session;
     
-    $categorymain = \Illuminate\Support\Facades\Cache::remember('front_category_main_tree', 3600, function() {
-        return CategoryMain::with(['submenu.childmenu'])->orderBy('category_main_sortorder', 'asc')->get();
+    $categorymain = \Illuminate\Support\Facades\Cache::remember('front_category_main_tree_active', 60, function() {
+        return CategoryMain::where('status', 1)
+            ->with([
+                'submenu' => function($q) {
+                    $q->where('status', 1)->orderBy('category_sortorder', 'asc');
+                },
+                'submenu.childmenu' => function($q) {
+                    $q->where('status', 1)->orderBy('category_sub_sortorder', 'asc');
+                }
+            ])
+            ->orderBy('category_main_sortorder', 'asc')
+            ->get();
     });
     $menCategory = $categorymain->firstWhere('slug', 'men') ?? $categorymain->filter(fn($c) => strtolower($c->category_main_name) === 'men')->first();
     $womenCategory = $categorymain->firstWhere('slug', 'women') ?? $categorymain->filter(fn($c) => strtolower($c->category_main_name) === 'women')->first();
