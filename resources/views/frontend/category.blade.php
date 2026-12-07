@@ -391,8 +391,9 @@
                                     <a href="#" class="btn btn-primary btn-outline btn-rounded left-sidebar-toggle 
                                         btn-icon-left d-block d-lg-none"><i
                                             class="w-icon-category"></i><span>Filters</span></a>
-                                    <span id="category-product-count" class="fw-bold text-dark" style="font-size: 1.4rem; white-space: nowrap;">
-                                        {{ count($prouctsList) }} {{ count($prouctsList) == 1 ? 'Product' : 'Products' }}
+                                    <span id="category-product-count" style="display: inline-flex; align-items: center; gap: 6px; background: #eef6ff; color: #0077cc; border: 1px solid #cce3ff; border-radius: 20px; padding: 5px 14px; font-size: 13px; font-weight: 700; white-space: nowrap; letter-spacing: 0.2px;">
+                                        <i class="w-icon-bag" style="font-size: 13px;"></i>
+                                        <span class="count-text">{{ count($prouctsList) }} {{ count($prouctsList) == 1 ? 'Product' : 'Products' }} Available</span>
                                     </span>
                                 </div>
                                 <div id="active-filters" class="d-flex flex-wrap align-items-center" style="gap: 8px; flex: 1; margin: 0 10px; order: 2;"></div>
@@ -727,7 +728,7 @@
                 },
                 success: function(data) {
                     var prodCount = Array.isArray(data.products) ? data.products.length : 0;
-                    $('#category-product-count').text(prodCount + (prodCount === 1 ? ' Product' : ' Products'));
+                    $('#category-product-count .count-text').text(prodCount + (prodCount === 1 ? ' Product' : ' Products') + ' Available');
                     $('#productslist').empty();
                     if (data.products.length > 0) {
                         $.each(data.products, function(index, product) {
