@@ -138,12 +138,7 @@ Route::get('/main-category/{slug}', [FrontendController::class, 'mainCategorySho
 Route::get('/category/{category_slug}/{sub_category_slug?}', [FrontendController::class, 'categoryShopBySlug'])->name('categoryShop.slug');
 
 Route::get('/categories', function() {
-    $categorymain = \App\Models\Category\CategoryMain::where('status', 1)
-        ->with(['submenu' => function($q) {
-            $q->where('status', 1)->orderBy('category_sortorder', 'asc');
-        }])
-        ->orderBy('category_main_sortorder', 'asc')
-        ->get();
+    $categorymain = \App\Models\Category\CategoryMain::with('submenu')->orderBy('category_main_sortorder', 'asc')->get();
     
     $order = ['men', 'women', 'kids', 'living'];
     $categorymain = $categorymain->sortBy(function($item) use ($order) {

@@ -387,10 +387,13 @@
                         
                         <div class="main-content">
                             <nav class="toolbox sticky-toolbox sticky-content fix-top" style="flex-wrap: wrap; gap: 8px;">
-                                <div class="toolbox-left" style="order: 1;">
+                                <div class="toolbox-left d-flex align-items-center" style="order: 1; gap: 10px;">
                                     <a href="#" class="btn btn-primary btn-outline btn-rounded left-sidebar-toggle 
                                         btn-icon-left d-block d-lg-none"><i
                                             class="w-icon-category"></i><span>Filters</span></a>
+                                    <span id="category-product-count" class="fw-bold text-dark" style="font-size: 1.4rem; white-space: nowrap;">
+                                        {{ count($prouctsList) }} {{ count($prouctsList) == 1 ? 'Product' : 'Products' }}
+                                    </span>
                                 </div>
                                 <div id="active-filters" class="d-flex flex-wrap align-items-center" style="gap: 8px; flex: 1; margin: 0 10px; order: 2;"></div>
                                 <div class="toolbox-right" style="order: 3;">
@@ -723,6 +726,8 @@
                     rating: rating
                 },
                 success: function(data) {
+                    var prodCount = Array.isArray(data.products) ? data.products.length : 0;
+                    $('#category-product-count').text(prodCount + (prodCount === 1 ? ' Product' : ' Products'));
                     $('#productslist').empty();
                     if (data.products.length > 0) {
                         $.each(data.products, function(index, product) {

@@ -891,7 +891,6 @@
              @if($subCatItem)
                  <li><a href="{{ url('category/' . ($getProduct->CategorySub->slug ?? $getProduct->category) . '/' . ($subCatItem->slug ?? $subCatItem->id)) }}">{{ $subCatItem->category_sub_name }}</a></li>
              @endif
-             <li>{{ $getProduct->product_name }}</li>
          </ul>
          {{-- <ul class="product-nav list-style-none">
              <li class="product-nav-prev">
@@ -1157,6 +1156,7 @@
                                      <div class="flex-wrap d-flex align-items-center product-variations" id="product-size-options">
                                      </div>
                                  </div>
+                                 <div id="stock-availability-badge" style="font-size: 13px; font-weight: 600; margin-bottom: 10px;"></div>
 
                                    <div class="product-sticky-content sticky-content">
                                      <div class="product-form container">
@@ -2483,12 +2483,16 @@
          $('#product-size').val(size);
          const stock = Number($el.data('stock') || 0);
          $('#selected-stock').val(stock);
+         const $stockBadge = $('#stock-availability-badge');
          if (stock > 0) {
+             $stockBadge.html('<span style="color: #16a34a;">Available: <strong>' + stock + '</strong> in stock</span>');
              $('#quantity').attr('max', stock);
              const currentQty = Number($('#quantity').val() || 1);
              if (currentQty > stock) {
                  $('#quantity').val(stock);
              }
+         } else {
+             $stockBadge.html('<span style="color: #dc2626;">Out of Stock</span>');
          }
          updateProductPrice({
              selling_amount: $el.data('selling'),
