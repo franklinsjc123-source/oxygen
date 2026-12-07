@@ -533,11 +533,11 @@
                 let url = '{{ route('getCategory') }}?main_category_id=' + main_category_id;
                 let method = 'GET';
                 getAjaxValue(url, method, function(data) {
+                    $('#editcategory_id').empty().append('<option value="" selected hidden>Select Category</option>');
 
                     $.each(data, function(key, category) {
                         $('#editcategory_id').append(
-                            
-                            `<option value="${category.id}" selected>${category.category_name}</option>`
+                            `<option value="${category.id}">${category.category_name}</option>`
                         );
                     });
                 });
