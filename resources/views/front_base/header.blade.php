@@ -1205,8 +1205,8 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
             .mobile-categories-nav {
                 display: flex;
                 align-items: flex-end;
-                padding: 0 8px;
-                gap: 2px;
+                padding: 0 10px;
+                gap: 8px;
                 border-bottom: 1.5px solid #0088dd;
                 min-width: max-content;
                 width: 100%;
@@ -1220,7 +1220,7 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                 display: inline-flex;
                 align-items: center;
                 gap: 3px;
-                padding: 5px 9px 4px 9px;
+                padding: 5px 10px 5px 10px;
                 border: 1.5px solid transparent;
                 border-bottom: none;
                 border-top-left-radius: 11px;
@@ -1241,20 +1241,21 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
             .mobile-cat-nav-item.active::after {
                 content: "";
                 position: absolute;
-                bottom: 0;
-                width: 10px;
-                height: 10px;
+                bottom: -2px;
+                width: 11.5px;
+                height: 11.5px;
                 pointer-events: none;
+                background: transparent;
             }
             .mobile-cat-nav-item.active::before {
-                left: -10px;
+                left: -11.5px;
                 border-bottom-right-radius: 10px;
                 border-bottom: 1.5px solid #0088dd;
                 border-right: 1.5px solid #0088dd;
                 box-shadow: 3px 3px 0 2px #ffffff;
             }
             .mobile-cat-nav-item.active::after {
-                right: -10px;
+                right: -11.5px;
                 border-bottom-left-radius: 10px;
                 border-bottom: 1.5px solid #0088dd;
                 border-left: 1.5px solid #0088dd;
@@ -1709,16 +1710,16 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                     <div class="mobile-categories-nav-wrapper">
                         <div class="mobile-categories-nav">
                             @if(isset($menCategory) && $menCategory)
-                                <a href="javascript:void(0)" class="mobile-cat-nav-item" data-target="mobile-cat-men">Men <i class="w-icon-angle-down"></i></a>
+                                <a href="javascript:void(0)" class="mobile-cat-nav-item" data-target="mobile-cat-men">Men</a>
                             @endif
                             @if(isset($womenCategory) && $womenCategory)
-                                <a href="javascript:void(0)" class="mobile-cat-nav-item" data-target="mobile-cat-women">Women <i class="w-icon-angle-down"></i></a>
+                                <a href="javascript:void(0)" class="mobile-cat-nav-item" data-target="mobile-cat-women">Women</a>
                             @endif
                             @if(isset($kidsCategory) && $kidsCategory)
-                                <a href="javascript:void(0)" class="mobile-cat-nav-item" data-target="mobile-cat-kids">Kids <i class="w-icon-angle-down"></i></a>
+                                <a href="javascript:void(0)" class="mobile-cat-nav-item" data-target="mobile-cat-kids">Kids</a>
                             @endif
                             @if(isset($livingCategory) && $livingCategory)
-                                <a href="javascript:void(0)" class="mobile-cat-nav-item" data-target="mobile-cat-living">Living <i class="w-icon-angle-down"></i></a>
+                                <a href="javascript:void(0)" class="mobile-cat-nav-item" data-target="mobile-cat-living">Living</a>
                             @endif
                             @php
                                 $hasLiveAuction = \Illuminate\Support\Facades\Cache::remember('has_live_auction', 30, function() {
