@@ -1876,11 +1876,6 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                         // Mobile Category Navigation Dropdown Interaction
                         var catLinks = document.querySelectorAll('.mobile-cat-nav-item');
                         var panels = document.querySelectorAll('.mobile-cat-dropdown-panel');
-
-                        // Highlight first tab by default if none active
-                        if (catLinks.length && !document.querySelector('.mobile-cat-nav-item.active')) {
-                            catLinks[0].classList.add('active');
-                        }
                         
                         catLinks.forEach(function(link) {
                             link.addEventListener('click', function(e) {
@@ -1900,8 +1895,8 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                                     l.classList.remove('panel-open');
                                 });
                                 
-                                this.classList.add('active');
                                 if (!isOpen && targetPanel) {
+                                    this.classList.add('active');
                                     this.classList.add('panel-open');
                                     targetPanel.style.display = 'block';
                                 }
@@ -1915,6 +1910,7 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                                     panel.style.display = 'none';
                                 });
                                 catLinks.forEach(function(l) {
+                                    l.classList.remove('active');
                                     l.classList.remove('panel-open');
                                 });
                             }
