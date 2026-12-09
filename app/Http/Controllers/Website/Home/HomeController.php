@@ -1058,7 +1058,7 @@ class HomeController extends Controller
         }
 
         $rawTokens = preg_split('/\s+/', strtolower($keyword), -1, PREG_SPLIT_NO_EMPTY);
-        $stopWords = ['for', 'with', 'and', 'the', 'a', 'an', 'of', 'to', 'in', 'on'];
+        $stopWords = ['for', 'with', 'and', 'the', 'a', 'an', 'of', 'to', 'in', 'on', 'color', 'colour', 'colors', 'colours', 'size', 'sizes'];
         $tokens = array_values(array_filter($rawTokens, function ($token) use ($stopWords) {
             return !in_array($token, $stopWords, true) && strlen($token) > 1;
         }));
@@ -1172,30 +1172,33 @@ class HomeController extends Controller
             ->when(!empty($matchedColorNames), function ($query) use ($matchedColorNames) {
                 $query->whereIn(DB::raw('LOWER(pd.attributevalue1)'), $matchedColorNames);
             })
-            // Apply non-color search tokens to match product name/category/brand/color
+            // Apply non-color search tokens to match product name, seller name, category, attributes, or any specification
             ->when(!empty($searchTokens), function ($query) use ($searchTokens) {
                 $query->where(function ($q) use ($searchTokens) {
                     foreach ($searchTokens as $token) {
                         $q->where(function ($tokenQuery) use ($token) {
                             $tokenQuery->where('products.product_name', 'LIKE', '%' . $token . '%')
+                                ->orWhere('v.shop_name', 'LIKE', '%' . $token . '%')
                                 ->orWhere('cm.category_main_name', 'LIKE', '%' . $token . '%')
                                 ->orWhere('c.category_name', 'LIKE', '%' . $token . '%')
                                 ->orWhere('cs.category_sub_name', 'LIKE', '%' . $token . '%')
                                 ->orWhere('pd.attributevalue1', 'LIKE', '%' . $token . '%')
                                 ->orWhere('pd.attributevalue2', 'LIKE', '%' . $token . '%')
                                 ->orWhere('pd.attributevalue3', 'LIKE', '%' . $token . '%')
-                                ->orWhereExists(function ($brandTokenQuery) use ($token) {
-                                    $brandTokenQuery->select(DB::raw(1))
+                                ->orWhereExists(function ($specQuery) use ($token) {
+                                    $specQuery->select(DB::raw(1))
                                         ->from('products_specs as ps')
                                         ->whereColumn('ps.products_id', 'products.id')
-                                        ->whereRaw('LOWER(ps.specify_attribute) = ?', ['brand'])
-                                        ->where('ps.specify_value', 'LIKE', '%' . $token . '%');
+                                        ->where(function ($sq) use ($token) {
+                                            $sq->where('ps.specify_value', 'LIKE', '%' . $token . '%')
+                                               ->orWhere('ps.specify_attribute', 'LIKE', '%' . $token . '%');
+                                        });
                                 });
                         });
                     }
                 });
             })
-            ->orderByRaw("CASE WHEN LOWER(products.product_name) LIKE ? THEN 0 WHEN LOWER(MIN(pd.attributevalue1)) LIKE ? THEN 1 ELSE 2 END", ['%' . strtolower($keyword) . '%', '%' . strtolower($keyword) . '%'])
+            ->orderByRaw("CASE WHEN LOWER(products.product_name) LIKE ? THEN 0 WHEN LOWER(v.shop_name) LIKE ? THEN 1 WHEN LOWER(MIN(pd.attributevalue1)) LIKE ? THEN 2 ELSE 3 END", ['%' . strtolower($keyword) . '%', '%' . strtolower($keyword) . '%', '%' . strtolower($keyword) . '%'])
             ->orderBy('products.created_at', 'desc')
             ->limit(120)
             ->get();
@@ -1253,10 +1256,11 @@ class HomeController extends Controller
             ->get();
 
         $wishlistedProductIds = [];
-        if (auth()->check()) {
-            $wishlistedProductIds = DB::table('wishlist')
-                ->where('user_id', auth()->id())
-                ->pluck('product_id')
+        if (session()->has('customer_id')) {
+            $wishlistedProductIds = DB::table('ecom_wishlist')
+                ->join('products_details', 'products_details.id', '=', 'ecom_wishlist.ecom_product_id')
+                ->where('ecom_wishlist.customer_id', session('customer_id'))
+                ->pluck('products_details.products_id')
                 ->toArray();
         }
 
@@ -1293,7 +1297,7 @@ class HomeController extends Controller
 
         // Tokenize and separate color tokens from search tokens
         $rawTokens = preg_split('/\s+/', $termLower, -1, PREG_SPLIT_NO_EMPTY);
-        $stopWords = ['for', 'with', 'and', 'the', 'a', 'an', 'of', 'to', 'in', 'on'];
+        $stopWords = ['for', 'with', 'and', 'the', 'a', 'an', 'of', 'to', 'in', 'on', 'color', 'colour', 'colors', 'colours', 'size', 'sizes'];
         $tokens = array_values(array_filter($rawTokens, function ($t) use ($stopWords) {
             return !in_array($t, $stopWords, true) && strlen($t) > 1;
         }));
@@ -1332,11 +1336,21 @@ class HomeController extends Controller
                 foreach ($tokens as $token) {
                     $query->where(function ($q) use ($token) {
                         $q->where('products.product_name', 'LIKE', '%' . $token . '%')
+                          ->orWhere('v.shop_name', 'LIKE', '%' . $token . '%')
                           ->orWhere('cm.category_main_name', 'LIKE', '%' . $token . '%')
                           ->orWhere('c.category_name', 'LIKE', '%' . $token . '%')
                           ->orWhere('cs.category_sub_name', 'LIKE', '%' . $token . '%')
                           ->orWhere('pd.attributevalue1', 'LIKE', '%' . $token . '%')
-                          ->orWhere('pd.attributevalue2', 'LIKE', '%' . $token . '%');
+                          ->orWhere('pd.attributevalue2', 'LIKE', '%' . $token . '%')
+                          ->orWhereExists(function ($specQuery) use ($token) {
+                              $specQuery->select(DB::raw(1))
+                                  ->from('products_specs as ps')
+                                  ->whereColumn('ps.products_id', 'products.id')
+                                  ->where(function ($sq) use ($token) {
+                                      $sq->where('ps.specify_value', 'LIKE', '%' . $token . '%')
+                                         ->orWhere('ps.specify_attribute', 'LIKE', '%' . $token . '%');
+                                  });
+                          });
                     });
                 }
             })
@@ -1527,11 +1541,36 @@ class HomeController extends Controller
             $addedSuggestionValues[] = $rowLower;
         }
 
-        // 6. Brand suggestions
+        // 6. Seller suggestions
+        $sellerSuggestions = DB::table('vendor_details')
+            ->where('status', 1)
+            ->where(function ($q) {
+                $q->whereNull('expired_date')
+                  ->orWhereDate('expired_date', '>=', now()->toDateString());
+            })
+            ->where('shop_name', 'LIKE', '%' . $term . '%')
+            ->select('shop_name as value', 'profile_image')
+            ->limit(3)
+            ->get();
+
+        foreach ($sellerSuggestions as $row) {
+            $rowLower = strtolower($row->value);
+            if (in_array($rowLower, $addedSuggestionValues)) continue;
+
+            $suggestions->push([
+                'value' => $row->value,
+                'type' => 'seller',
+                'category' => 'Seller',
+                'image' => !empty($row->profile_image) ? asset('assets/images/vendor/profile/' . $row->profile_image) : null,
+                'url' => url('/productsearchdetails?keywords=' . urlencode($row->value)),
+            ]);
+            $addedSuggestionValues[] = $rowLower;
+        }
+
+        // 7. Specification & Brand suggestions (all products_specs attributes)
         $brandSuggestions = DB::table('products_specs')
             ->leftJoin('products as p', 'p.id', '=', 'products_specs.products_id')
             ->leftJoin('vendor_details as v', 'p.vendor_id', '=', 'v.id')
-            ->whereRaw('LOWER(specify_attribute) = ?', ['brand'])
             ->where('specify_value', 'LIKE', '%' . $term . '%')
             ->where('p.status', 1)
             ->where('v.status', 1)
@@ -1539,9 +1578,9 @@ class HomeController extends Controller
                 $q->whereNull('v.expired_date')
                   ->orWhereDate('v.expired_date', '>=', now()->toDateString());
             })
-            ->select('specify_value as value', 'p.product_image')
+            ->select('specify_value as value', 'specify_attribute', 'p.product_image')
             ->distinct()
-            ->limit(3)
+            ->limit(4)
             ->get();
 
         foreach ($brandSuggestions as $row) {
@@ -1551,7 +1590,7 @@ class HomeController extends Controller
             $suggestions->push([
                 'value' => $row->value,
                 'type' => 'brand',
-                'category' => null,
+                'category' => $row->specify_attribute ?: null,
                 'image' => !empty($row->product_image) ? asset('assets/images/products/' . $row->product_image) : null,
                 'url' => url('/productsearchdetails?keywords=' . urlencode($row->value)),
             ]);
