@@ -17,30 +17,22 @@
                                 height: 100% !important;
                                 object-fit: cover !important;
                             }
-                        .category-ellipse.sc-active .category-media,
-                        .category-ellipse:hover .category-media {
-                            padding: 0 !important;
-                            background: transparent !important;
-                            box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
-                        }
-                        .category-ellipse.sc-active .category-media img,
-                        .category-ellipse:hover .category-media img {
-                            border: none !important;
-                        }
-                        .category-ellipse.sc-active,
-                        .category-ellipse:hover {
-                            transform: none !important;
-                        }
-                        .category-ellipse.sc-active .category-name a,
-                        .category-ellipse:hover .category-name a {
-                            color: #0088dd !important;
-                            font-weight: 700 !important;
-                        }
+                            .category-ellipse.sc-active .category-media {
+                                padding: 2px !important;
+                            }
+                            .category-ellipse.sc-active .category-media img {
+                                border-width: 1.5px !important;
+                            }
                             .category-ellipse .category-name {
                                 font-size: 10px !important;
                                 line-height: 1.2 !important;
                                 margin-top: 4px !important;
                             }
+                        }
+                        .category-ellipse:not(.sc-active) .category-name a,
+                        .category-ellipse:not(.sc-active):hover .category-name a,
+                        .category-ellipse:not(.sc-active) .category-name a:hover {
+                            color: #333333 !important;
                         }
                     </style>
 

@@ -41,30 +41,45 @@
                             width: 100% !important;
                             height: 100% !important;
                         }
-                        /* ── Selected / Active & Hover Sub-Category: keep uniform circle, highlight text only ── */
-                        .category-ellipse.sc-active .category-media,
-                        .category-ellipse:hover .category-media {
+                        /* ── Selected / Active Sub-Category ── */
+                        .category-ellipse.sc-active .category-media {
                             position: relative;
                             border-radius: 50%;
-                            padding: 0 !important;
-                            background: transparent !important;
-                            box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
-                            transition: box-shadow 0.25s ease;
+                            padding: 4px;
+                            background: #ff5e5e !important;
+                            box-shadow: 0 4px 20px rgba(255, 94, 94, 0.45),
+                                        0 0 30px rgba(255, 94, 94, 0.2) !important;
+                            transition: all 0.35s cubic-bezier(.25,.8,.25,1);
                         }
-                        .category-ellipse.sc-active .category-media img,
-                        .category-ellipse:hover .category-media img {
+                        .category-ellipse.sc-active .category-media img {
                             border-radius: 50%;
-                            border: none !important;
+                            border: 3px solid #fff;
                         }
-                        .category-ellipse.sc-active,
-                        .category-ellipse:hover {
-                            transform: none !important;
+                        .category-ellipse.sc-active {
+                            transform: scale(1.08);
+                            transition: transform 0.35s cubic-bezier(.25,.8,.25,1);
                         }
-                        .category-ellipse.sc-active .category-name a,
-                        .category-ellipse:hover .category-name a {
-                            color: #0088dd !important;
+                        .category-ellipse.sc-active .category-name a {
+                            color: #ff5e5e !important;
                             font-weight: 700 !important;
                             letter-spacing: 0.2px;
+                        }
+                        /* Small "selected" dot indicator under the name */
+                     
+                        
+                        /* Hover effect for non-active items */
+                        .category-ellipse:not(.sc-active):hover {
+                            transform: translateY(-3px);
+                            transition: transform 0.25s ease;
+                        }
+                        .category-ellipse:not(.sc-active):hover .category-media {
+                            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                            transition: box-shadow 0.25s ease;
+                        }
+                        .category-ellipse:not(.sc-active) .category-name a,
+                        .category-ellipse:not(.sc-active):hover .category-name a,
+                        .category-ellipse:not(.sc-active) .category-name a:hover {
+                            color: #333333 !important;
                         }
 
                         /* Mobile Category Image & Text Size reduction */
@@ -82,10 +97,10 @@
                                 object-fit: cover !important;
                             }
                             .category-ellipse.sc-active .category-media {
-                                padding: 0 !important;
+                                padding: 2px !important;
                             }
                             .category-ellipse.sc-active .category-media img {
-                                border: none !important;
+                                border-width: 1.5px !important;
                             }
                             .category-ellipse .category-name {
                                 font-size: 10px !important;
