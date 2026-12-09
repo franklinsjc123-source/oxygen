@@ -2328,17 +2328,34 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                                 var safeCategory = item.category ? escapeHtml(item.category) : '';
                                 var imgSrc = item.image ? item.image : '';
 
-                                // Use product image if available, otherwise show search icon
+                                // Use product/shop image if available, otherwise show shop icon (for sellers) or search icon
+                                var fallbackIconClass = (safeType === 'seller') ? 'w-icon-shopify' : 'w-icon-search';
                                 var mediaHtml = '';
                                 if (imgSrc) {
-                                    mediaHtml = '<img class="search-suggest-thumb" src="' + escapeHtml(imgSrc) + '" alt="' + safeValue + '" onerror="this.parentNode.innerHTML=\'<span class=search-suggest-icon><i class=w-icon-search></i></span>\'">';
+                                    mediaHtml = '<img class="search-suggest-thumb" src="' + escapeHtml(imgSrc) + '" alt="' + safeValue + '" onerror="this.outerHTML=\'<span class=search-suggest-icon><i class=' + fallbackIconClass + '></i></span>\'">';
                                 } else {
-                                    mediaHtml = '<span class="search-suggest-icon"><i class="w-icon-search"></i></span>';
+                                    mediaHtml = '<span class="search-suggest-icon"><i class="' + fallbackIconClass + '"></i></span>';
                                 }
 
-                                // Category context line (Flipkart-style "in Casual Shirts")
+                                // Type badge (Shop, Product, Category, Brand, Colour)
+                                var typeLabels = {
+                                    seller: { label: 'Shop', bg: '#e8f3ff', color: '#0077cc' },
+                                    product: { label: 'Product', bg: '#eefbf3', color: '#15803d' },
+                                    category: { label: 'Category', bg: '#f3f4f6', color: '#4b5563' },
+                                    brand: { label: 'Spec', bg: '#fef3c7', color: '#b45309' },
+                                    color: { label: 'Colour', bg: '#fce7f3', color: '#be185d' }
+                                };
+                                var typeBadge = '';
+                                if (typeLabels[safeType]) {
+                                    var t = typeLabels[safeType];
+                                    typeBadge = '<span style="display:inline-block;margin-left:8px;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700;background:' + t.bg + ';color:' + t.color + ';vertical-align:middle;">' + t.label + '</span>';
+                                }
+
+                                // Context line (Flipkart-style "in Casual Shirts" or "Shop / Seller")
                                 var categoryHtml = '';
-                                if (safeCategory) {
+                                if (safeType === 'seller') {
+                                    categoryHtml = '<span class="search-suggest-category">Shop / Seller</span>';
+                                } else if (safeCategory) {
                                     categoryHtml = '<span class="search-suggest-category">in ' + safeCategory + '</span>';
                                 }
 
@@ -2346,7 +2363,7 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                                     '<span class="search-suggest-left">' +
                                         mediaHtml +
                                         '<span class="search-suggest-info">' +
-                                            '<span class="search-suggest-text">' + safeValue + '</span>' +
+                                            '<span class="search-suggest-text">' + safeValue + typeBadge + '</span>' +
                                             categoryHtml +
                                         '</span>' +
                                     '</span>' +

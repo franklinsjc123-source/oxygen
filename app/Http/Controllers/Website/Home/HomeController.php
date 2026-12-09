@@ -1387,8 +1387,34 @@ class HomeController extends Controller
         // Sort by count descending
         uasort($categoryGroups, function ($a, $b) { return $b['count'] - $a['count']; });
 
-        // Generate Flipkart-style suggestions: "blue shirt" → "blue shirt" in Casual Shirts
+        // 0. Direct Seller / Shop name matches first (e.g., "shop00" -> "Shop001", "Shop005")
         $addedSuggestionValues = [];
+        $sellerSuggestions = DB::table('vendor_details')
+            ->where('status', 1)
+            ->where(function ($q) {
+                $q->whereNull('expired_date')
+                  ->orWhereDate('expired_date', '>=', now()->toDateString());
+            })
+            ->where('shop_name', 'LIKE', '%' . $term . '%')
+            ->select('shop_name as value', 'profile_image')
+            ->limit(4)
+            ->get();
+
+        foreach ($sellerSuggestions as $row) {
+            $rowLower = strtolower($row->value);
+            if (in_array($rowLower, $addedSuggestionValues)) continue;
+
+            $suggestions->push([
+                'value' => $row->value,
+                'type' => 'seller',
+                'category' => 'Shop',
+                'image' => !empty($row->profile_image) ? asset('assets/images/vendor/profile/' . $row->profile_image) : null,
+                'url' => url('/productsearchdetails?keywords=' . urlencode($row->value)),
+            ]);
+            $addedSuggestionValues[] = $rowLower;
+        }
+
+        // Generate Flipkart-style suggestions: "blue shirt" → "blue shirt" in Casual Shirts
         $smartCount = 0;
         foreach ($categoryGroups as $catKey => $catInfo) {
             if ($smartCount >= 3) break;
@@ -1536,32 +1562,6 @@ class HomeController extends Controller
                 'type' => 'category',
                 'category' => null,
                 'image' => !empty($row->category_image) ? asset('assets/images/category/' . $row->category_image) : null,
-                'url' => url('/productsearchdetails?keywords=' . urlencode($row->value)),
-            ]);
-            $addedSuggestionValues[] = $rowLower;
-        }
-
-        // 6. Seller suggestions
-        $sellerSuggestions = DB::table('vendor_details')
-            ->where('status', 1)
-            ->where(function ($q) {
-                $q->whereNull('expired_date')
-                  ->orWhereDate('expired_date', '>=', now()->toDateString());
-            })
-            ->where('shop_name', 'LIKE', '%' . $term . '%')
-            ->select('shop_name as value', 'profile_image')
-            ->limit(3)
-            ->get();
-
-        foreach ($sellerSuggestions as $row) {
-            $rowLower = strtolower($row->value);
-            if (in_array($rowLower, $addedSuggestionValues)) continue;
-
-            $suggestions->push([
-                'value' => $row->value,
-                'type' => 'seller',
-                'category' => 'Seller',
-                'image' => !empty($row->profile_image) ? asset('assets/images/vendor/profile/' . $row->profile_image) : null,
                 'url' => url('/productsearchdetails?keywords=' . urlencode($row->value)),
             ]);
             $addedSuggestionValues[] = $rowLower;
