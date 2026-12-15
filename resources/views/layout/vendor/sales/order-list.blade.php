@@ -199,7 +199,7 @@
                                                             @endif
                                                         </td>
                                                         <td>
-                                                            <span> 
+                                                            <span class="d-inline-flex align-items-center" style="gap: 6px; white-space: nowrap;"> 
                                                                 <a href="#" class="btn btn-info btn-sm view-product-details text-white" 
                                                                     data-id="{{ $attribute->product_id }}"
                                                                     data-name="{{ $attribute->product_name }}"
@@ -211,6 +211,9 @@
                                                                     data-bs-toggle="modal" data-bs-target="#viewDetailsModal"
                                                                     data-toggle="tooltip" data-placement="top" title="View Details">
                                                                     <i class="fa fa-eye"></i>
+                                                                </a>
+                                                                <a href="{{ route('vendor.order.slip', $attribute->id) }}" target="_blank" class="btn btn-success btn-sm text-white ms-1" title="Download Parcel Slip">
+                                                                    <i class="fa fa-print"></i> Slip
                                                                 </a>
                                                             </span>
                                                         </td>
@@ -323,7 +326,7 @@
                                                             @endif
                                                         </td>
                                                         <td>
-                                                            <span> 
+                                                            <span class="d-inline-flex align-items-center" style="gap: 6px; white-space: nowrap;"> 
                                                                 <a href="#" class="btn btn-info btn-sm view-product-details text-white" 
                                                                     data-id="{{ $attribute->product_id }}"
                                                                     data-name="{{ $attribute->product_name }}"
@@ -335,6 +338,9 @@
                                                                     data-bs-toggle="modal" data-bs-target="#viewDetailsModal"
                                                                     data-toggle="tooltip" data-placement="top" title="View Details">
                                                                     <i class="fa fa-eye"></i>
+                                                                </a>
+                                                                <a href="{{ route('vendor.order.slip', $attribute->id) }}" target="_blank" class="btn btn-success btn-sm text-white ms-1" title="Download Parcel Slip">
+                                                                    <i class="fa fa-print"></i> Slip
                                                                 </a>
                                                             </span>
                                                         </td>
@@ -445,7 +451,7 @@
                                                             @endif
                                                         </td>
                                                         <td>
-                                                            <span> 
+                                                            <span class="d-inline-flex align-items-center" style="gap: 6px; white-space: nowrap;"> 
                                                                 <a href="#" class="btn btn-info btn-sm view-product-details text-white" 
                                                                     data-id="{{ $attribute->product_id }}"
                                                                     data-name="{{ $attribute->product_name }}"
@@ -457,6 +463,9 @@
                                                                     data-bs-toggle="modal" data-bs-target="#viewDetailsModal"
                                                                     data-toggle="tooltip" data-placement="top" title="View Details">
                                                                     <i class="fa fa-eye"></i>
+                                                                </a>
+                                                                <a href="{{ route('vendor.order.slip', $attribute->id) }}" target="_blank" class="btn btn-success btn-sm text-white ms-1" title="Download Parcel Slip">
+                                                                    <i class="fa fa-print"></i> Slip
                                                                 </a>
                                                             </span>
                                                         </td>
@@ -571,7 +580,7 @@
                                                             @endif
                                                         </td>
                                                         <td>
-                                                            <span> 
+                                                            <span class="d-inline-flex align-items-center" style="gap: 6px; white-space: nowrap;"> 
                                                                 <a href="#" class="btn btn-info btn-sm view-product-details text-white" 
                                                                     data-id="{{ $attribute->product_id }}"
                                                                     data-name="{{ $attribute->product_name }}"
@@ -583,6 +592,9 @@
                                                                     data-bs-toggle="modal" data-bs-target="#viewDetailsModal"
                                                                     data-toggle="tooltip" data-placement="top" title="View Details">
                                                                     <i class="fa fa-eye"></i>
+                                                                </a>
+                                                                <a href="{{ route('vendor.order.slip', $attribute->id) }}" target="_blank" class="btn btn-success btn-sm text-white ms-1" title="Download Parcel Slip">
+                                                                    <i class="fa fa-print"></i> Slip
                                                                 </a>
                                                             </span>
                                                         </td>
@@ -697,7 +709,7 @@
                                                             @endif
                                                         </td>
                                                         <td>
-                                                            <span> 
+                                                            <span class="d-inline-flex align-items-center" style="gap: 6px; white-space: nowrap;"> 
                                                                 <a href="#" class="btn btn-info btn-sm view-product-details text-white" 
                                                                     data-id="{{ $attribute->product_id }}"
                                                                     data-name="{{ $attribute->product_name }}"
@@ -709,6 +721,9 @@
                                                                     data-bs-toggle="modal" data-bs-target="#viewDetailsModal"
                                                                     data-toggle="tooltip" data-placement="top" title="View Details">
                                                                     <i class="fa fa-eye"></i>
+                                                                </a>
+                                                                <a href="{{ route('vendor.order.slip', $attribute->id) }}" target="_blank" class="btn btn-success btn-sm text-white ms-1" title="Download Parcel Slip">
+                                                                    <i class="fa fa-print"></i> Slip
                                                                 </a>
                                                             </span>
                                                         </td>
@@ -821,7 +836,7 @@
                                                             @endif
                                                         </td>
                                                         <td>
-                                                            <span> 
+                                                            <span class="d-inline-flex align-items-center" style="gap: 6px; white-space: nowrap;"> 
                                                                 <a href="#" class="btn btn-info btn-sm view-product-details text-white" 
                                                                     data-id="{{ $attribute->product_id }}"
                                                                     data-name="{{ $attribute->product_name }}"
@@ -833,6 +848,9 @@
                                                                     data-bs-toggle="modal" data-bs-target="#viewDetailsModal"
                                                                     data-toggle="tooltip" data-placement="top" title="View Details">
                                                                     <i class="fa fa-eye"></i>
+                                                                </a>
+                                                                <a href="{{ route('vendor.order.slip', $attribute->id) }}" target="_blank" class="btn btn-success btn-sm text-white ms-1" title="Download Parcel Slip">
+                                                                    <i class="fa fa-print"></i> Slip
                                                                 </a>
                                                             </span>
                                                         </td>
@@ -1426,24 +1444,53 @@ $(document).ready(function () {
         
         Swal.fire({
             title: 'Confirm Dispatch',
-            text: 'Are you sure you want to dispatch the selected ' + allVals.length + ' order(s)?',
+            html:
+                '<p class="mb-2" style="font-size:14px;">Upload packed product / parcel image for the selected <strong>' + allVals.length + '</strong> order(s):</p>' +
+                '<input type="file" id="dispatchParcelImage" accept="image/*" class="form-control mb-2">' +
+                '<img id="dispatchParcelPreview" src="" style="display:none;max-width:160px;max-height:140px;margin:8px auto 0;border-radius:6px;border:1px solid #ddd;object-fit:cover;">',
             icon: 'question',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes, Dispatch'
+            confirmButtonText: 'Yes, Dispatch',
+            didOpen: function() {
+                $('#dispatchParcelImage').on('change', function() {
+                    var file = this.files && this.files[0];
+                    if (file) {
+                        var reader = new FileReader();
+                        reader.onload = function(ev) {
+                            $('#dispatchParcelPreview').attr('src', ev.target.result).show();
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        $('#dispatchParcelPreview').hide();
+                    }
+                });
+            },
+            preConfirm: function() {
+                var input = document.getElementById('dispatchParcelImage');
+                if (!input || !input.files || !input.files[0]) {
+                    Swal.showValidationMessage('Please upload the product/parcel image before dispatching.');
+                    return false;
+                }
+                return input.files[0];
+            }
         }).then((result) => {
-            if (result.isConfirmed) {
-                var join_selected_values = allVals.join(","); 
+            if (result.isConfirmed && result.value) {
+                var join_selected_values = allVals.join(",");
+                var formData = new FormData();
+                formData.append('_token', "{{ csrf_token() }}");
+                formData.append('ids', join_selected_values);
+                formData.append('sts', 'Dispatch');
+                formData.append('formattedDate', formattedDate);
+                formData.append('dispatch_image', result.value);
+
                 $.ajax({
-                    url: "{{ url('vendor/orderbulkstatusupdate') }}", 
+                    url: "{{ route('vendor.orderbulkstatusupdate') }}",
                     type: "POST",
-                    data: {
-                        "_token": "{{ csrf_token() }}",
-                        "ids": join_selected_values,
-                        "sts": "Dispatch",
-                        "formattedDate": formattedDate
-                    },
+                    data: formData,
+                    processData: false,
+                    contentType: false,
                     dataType: "json",
                     success: function (data) {
                         Swal.fire({
@@ -1457,9 +1504,9 @@ $(document).ready(function () {
                             location.reload();
                         }, 1000);
                     },
-                    error: function (data) {
-                        console.log('Error:', data);
-                        Swal.fire('Error', 'Could not update orders.', 'error');
+                    error: function (xhr) {
+                        var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Could not update orders.';
+                        Swal.fire('Error', msg, 'error');
                     }
                 });
             }

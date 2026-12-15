@@ -436,6 +436,20 @@ class SalesController extends Controller
           if (!in_array($sts, $allowedStatuses, true)) {
               return response()->json(['success' => "Invalid status."], 422);
           }
+
+          $dispatchImageName = null;
+          if ($sts === 'Dispatch') {
+              if (!$request->hasFile('dispatch_image') || !$request->file('dispatch_image')->isValid()) {
+                  return response()->json(['message' => 'Please upload the product/parcel image before dispatching.'], 422);
+              }
+              $file = $request->file('dispatch_image');
+              $destDir = public_path('assets/images/orders/dispatch');
+              if (!is_dir($destDir)) {
+                  @mkdir($destDir, 0755, true);
+              }
+              $dispatchImageName = 'dispatch_' . time() . '_' . uniqid() . '.' . ($file->getClientOriginalExtension() ?: 'jpg');
+              $file->move($destDir, $dispatchImageName);
+          }
            // dd($sts);
               $ids = $request->ids;
               $id = explode(",",$ids);
@@ -450,7 +464,11 @@ class SalesController extends Controller
                 continue;
             }
 
-            Ecom_Order_product::where('id', $orderProduct->id)->update(['order_status' => $sts]);
+            $updateData = ['order_status' => $sts];
+            if ($dispatchImageName !== null) {
+                $updateData['dispatch_image'] = $dispatchImageName;
+            }
+            Ecom_Order_product::where('id', $orderProduct->id)->update($updateData);
             $affectedOrderIds[] = $orderProduct->order_id;
             $detailId = (int) ($orderProduct->product_id ?? 0);
             if ($detailId > 0) {
@@ -486,6 +504,43 @@ class SalesController extends Controller
 
     }
 
+
+    public function downloadParcelSlip($id)
+    {
+        $vendorId = session()->get('login_id');
+        $order = DB::table('ecom_order_product as op')
+            ->join('ecom_order_info as oi', 'oi.order_id', '=', 'op.order_id')
+            ->leftJoin('products as p', 'p.id', '=', 'op.product_id')
+            ->where('op.id', $id)
+            ->when($vendorId, function ($q) use ($vendorId) {
+                $q->where('p.created_by', $vendorId);
+            })
+            ->select(
+                'op.*',
+                'p.vendor_id as product_vendor_id',
+                'oi.order_date',
+                'oi.payment_type',
+                'oi.customer_firstname',
+                'oi.customer_lastname',
+                'oi.customer_address',
+                'oi.customer_city',
+                'oi.customer_state',
+                'oi.customer_pincode',
+                'oi.customer_mobileno'
+            )
+            ->first();
+
+        if (!$order) {
+            return redirect()->back()->with('error', 'Order not found.');
+        }
+
+        $vendor = DB::table('vendor_details')->where('id', $order->product_vendor_id ?: $vendorId)->first();
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('layout.vendor.sales.parcel-slip', compact('order', 'vendor'))
+            ->setPaper([0, 0, 288, 432], 'portrait');
+
+        return $pdf->download('parcel-slip-' . $order->order_id . '.pdf');
+    }
 
     public function transaction()
     {

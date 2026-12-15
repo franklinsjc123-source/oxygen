@@ -2351,11 +2351,9 @@ if (!session()->has('pincode') && session()->has('customer_id')) {
                                     typeBadge = '<span style="display:inline-block;margin-left:8px;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700;background:' + t.bg + ';color:' + t.color + ';vertical-align:middle;">' + t.label + '</span>';
                                 }
 
-                                // Context line (Flipkart-style "in Casual Shirts" or "Shop / Seller")
+                                // Context line (Flipkart-style "in Casual Shirts"; omit for seller since Shop badge is shown)
                                 var categoryHtml = '';
-                                if (safeType === 'seller') {
-                                    categoryHtml = '<span class="search-suggest-category">Shop / Seller</span>';
-                                } else if (safeCategory) {
+                                if (safeType !== 'seller' && safeCategory) {
                                     categoryHtml = '<span class="search-suggest-category">in ' + safeCategory + '</span>';
                                 }
 
