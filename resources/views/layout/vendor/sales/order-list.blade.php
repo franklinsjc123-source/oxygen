@@ -277,7 +277,8 @@
 
 
                             <div class="tab-pane fade" id="general" role="tabpanel" aria-labelledby="general-tab">
-                                        <div class="mt-3"> <button class="btn border border-primary text-primary dispatch" >Dispatch</button> 
+                                <div id="toolbar_dispatch">
+                                    <button class="btn border border-primary text-primary dispatch">Dispatch</button>
                                 </div>
                                 
                                 <div class="row">
@@ -285,7 +286,7 @@
                                     <div class="datatable-dashv1-list custom-datatable-overright" >
 
 
-                                        <table class="table fcolor" id="table" data-click-to-select="true" data-mobile-responsive="true" data-toggle="table" data-show-columns="true" data-sort="true" data-pagination="true" data-page-size="100" data-search="true" data-show-refresh="false" data-key-events="true" data-resizable="true" data-cookie="true" data-show-export="false" data-click-to-select="true" data-toolbar="#toolbar" >
+                                        <table class="table fcolor" id="table" data-click-to-select="true" data-mobile-responsive="true" data-toggle="table" data-show-columns="true" data-sort="true" data-pagination="true" data-page-size="100" data-search="true" data-show-refresh="false" data-key-events="true" data-resizable="true" data-cookie="true" data-show-export="false" data-click-to-select="true" data-toolbar="#toolbar_dispatch" >
                                             <thead>
                                                     <tr>
                                                         <th><input type="checkbox" id="dismaster"></th>
@@ -402,7 +403,9 @@
                             </div>
                 
                             <div class="tab-pane fade" id="dispatch" role="tabpanel" aria-labelledby="dispatch-tabs">
-                    <div class="mt-3"> <button class="btn border border-success text-success delivered" >Delivered</button> 		</div>
+                    <div id="toolbar_delivered">
+                        <button class="btn border border-success text-success delivered">Delivered</button>
+                    </div>
                             
                     
                     <div class="row">
@@ -410,7 +413,7 @@
                         <div class="datatable-dashv1-list custom-datatable-overright" >
 
 
-                            <table class="table fcolor" id="table" data-click-to-select="true" data-mobile-responsive="true" data-toggle="table" data-show-columns="true" data-sort="true" data-pagination="true" data-page-size="100" data-search="true" data-show-refresh="false" data-key-events="true" data-resizable="true" data-cookie="true" data-show-export="false" data-click-to-select="true" data-toolbar="#toolbar" >
+                            <table class="table fcolor" id="table" data-click-to-select="true" data-mobile-responsive="true" data-toggle="table" data-show-columns="true" data-sort="true" data-pagination="true" data-page-size="100" data-search="true" data-show-refresh="false" data-key-events="true" data-resizable="true" data-cookie="true" data-show-export="false" data-click-to-select="true" data-toolbar="#toolbar_delivered" >
                                 <thead>
                                                     <tr>
                                                         <th><input type="checkbox" id="dismaster"></th>
