@@ -452,7 +452,10 @@ class SalesController extends Controller
           }
            // dd($sts);
               $ids = $request->ids;
-              $id = explode(",",$ids);
+              $id = array_values(array_filter(explode(",", (string) $ids)));
+              if ($sts === 'Dispatch' && count($id) > 1) {
+                  return response()->json(['message' => 'Only one order can be dispatched at a time.'], 422);
+              }
              // print_r( $id );
         //   $sts = $request->sts;
         $invoiceIds = [];

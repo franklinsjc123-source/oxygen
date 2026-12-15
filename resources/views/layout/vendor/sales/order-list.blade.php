@@ -1435,6 +1435,14 @@ $(document).ready(function () {
             });
             return;
         }
+        if(allVals.length > 1) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'One Order at a Time',
+                text: 'Please select only one order at a time to dispatch.'
+            });
+            return;
+        }
 
         var currentDate = new Date();
         var year = currentDate.getFullYear();
@@ -1533,6 +1541,14 @@ $(document).ready(function () {
                 icon: 'info',
                 title: 'Notification',
                 text: 'Please select row.'
+            });
+            return;
+        }
+        if(allVals.length > 1) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'One Order at a Time',
+                text: 'Please select only one order at a time to dispatch.'
             });
             return;
         }
