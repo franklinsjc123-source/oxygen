@@ -1383,7 +1383,7 @@ $(document).ready(function () {
                 if (result.isConfirmed) {
                     var join_selected_values = allVals.join(","); 
                     $.ajax({
-                        url: "{{ url('vendor/orderbulkstatusupdate') }}", 
+                        url: "{{ route('vendor.orderbulkstatusupdate') }}", 
                         type: "POST",
                         data: {
                             "_token": "{{ csrf_token() }}",
@@ -1574,7 +1574,7 @@ $(document).ready(function () {
             if (result.isConfirmed) {
                 var join_selected_values = allVals.join(","); 
                 $.ajax({
-                    url: "{{ url('vendor/orderbulkstatusupdate') }}", 
+                    url: "{{ route('vendor.orderbulkstatusupdate') }}", 
                     type: "POST",
                     data: {
                         "_token": "{{ csrf_token() }}",
