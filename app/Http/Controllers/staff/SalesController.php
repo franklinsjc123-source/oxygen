@@ -49,12 +49,33 @@ class SalesController extends Controller
       $sts = $request->sts;
 
           $ids = $request->ids;
-          $id = explode(",",$ids);
+          $id = array_values(array_filter(explode(",", (string) $ids)));
+          if ($sts === 'Dispatch' && count($id) > 1) {
+              return response()->json(['message' => 'Only one order can be dispatched at a time.'], 422);
+          }
+
+          $dispatchImageName = null;
+          if ($sts === 'Dispatch') {
+              if (!$request->hasFile('dispatch_image') || !$request->file('dispatch_image')->isValid()) {
+                  return response()->json(['message' => 'Please upload the product/parcel image before dispatching.'], 422);
+              }
+              $file = $request->file('dispatch_image');
+              $destDir = public_path('assets/images/orders/dispatch');
+              if (!is_dir($destDir)) {
+                  @mkdir($destDir, 0755, true);
+              }
+              $dispatchImageName = 'dispatch_' . time() . '_' . uniqid() . '.' . ($file->getClientOriginalExtension() ?: 'jpg');
+              $file->move($destDir, $dispatchImageName);
+          }
          // print_r( $id );
     //   $sts = $request->sts;
 foreach($id as $idr)
 {
-    ordersproduct::where('id',$idr)->update(['order_status'=>$sts]);
+    $updateData = ['order_status' => $sts];
+    if ($dispatchImageName !== null) {
+        $updateData['dispatch_image'] = $dispatchImageName;
+    }
+    ordersproduct::where('id',$idr)->update($updateData);
 //   DB::table("ordersproduct")->whereIn('id',$idr)->update(['order_status'=>$sts]);
 }
     

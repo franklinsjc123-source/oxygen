@@ -315,7 +315,7 @@
                                                     <tr>
                                                     {{-- <th data-field="dd" data-checkbox="true">
                                                      </th> --}}
-                                                     <th width="50px"><input type="checkbox" id="dismaster"></th>
+                                                     <th width="50px"></th>
                                                      <th></th>
                                                     <th data-field="orderid" data-sortable="true">ORDER ID</th>
                                                     <th data-field="date" data-sortable="true">ORDER DATE</th>
@@ -1546,43 +1546,79 @@ $('#dismaster').on('click', function(e) {
             });  
             if(allVals.length <=0)  
             {  
-                alert("Please select row.");  
-            }  else {  
-
-               // alert("Accept.");  
-                var check = confirm("Are you sure you want to update this row?");  
-                if(check == true){  
-                    var join_selected_values = allVals.join(","); 
-
-
-
-
-
-                    $.ajax({
-
-                        url: "{{route('stafforderbulkstatusupdate')}}", 
-                        type: "POST",
-                        data: {
-                            "_token": "{{ csrf_token() }}",
-                            "ids": join_selected_values,
-                             "sts":"Dispatch"
-
-                        },
-
-                        dataType: "json",
-                        success: function (data) {
-                        // alert(data);
-                          
-                             location.reload();
-                        },
-                        error: function (data) {
-                            console.log('Error:', data);
-                        }
+                Swal.fire('Notification', 'Please select row.', 'info');
+            } else if (allVals.length > 1) {
+                Swal.fire('One Order at a Time', 'Please select only one order at a time to dispatch.', 'warning');
+            } else {  
+                Swal.fire({
+                    title: '',
+                    html:
+                        '<div style="text-align:center;padding:4px 6px;">' +
+                            '<div style="width:48px;height:48px;margin:0 auto 10px;border-radius:50%;background:#e8f3ff;color:#0088dd;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="fa fa-truck"></i></div>' +
+                            '<h4 style="margin:0 0 4px;font-weight:700;color:#1e293b;font-size:18px;">Dispatch Order</h4>' +
+                            '<p style="margin:0 0 14px;color:#64748b;font-size:13px;">Upload packed product / parcel photo to confirm dispatch</p>' +
+                            '<label for="dispatchParcelImage" style="display:block;border:2px dashed #93c5fd;background:#f8fbff;border-radius:10px;padding:16px 12px;cursor:pointer;transition:all 0.2s;">' +
+                                '<div style="font-size:22px;color:#0088dd;margin-bottom:4px;"><i class="fa fa-cloud-upload"></i></div>' +
+                                '<div id="dispatchFileLabel" style="font-size:13px;font-weight:600;color:#1e293b;">Click to choose parcel image</div>' +
+                                '<div style="font-size:11px;color:#94a3b8;margin-top:2px;">JPG, JPEG, PNG</div>' +
+                                '<input type="file" id="dispatchParcelImage" accept="image/*" style="display:none;">' +
+                            '</label>' +
+                            '<img id="dispatchParcelPreview" src="" style="display:none;max-width:170px;max-height:140px;margin:12px auto 0;border-radius:8px;border:1px solid #e2e8f0;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,0.08);">' +
+                        '</div>',
+                    showCancelButton: true,
+                    confirmButtonColor: '#0088dd',
+                    cancelButtonColor: '#ef4444',
+                    confirmButtonText: 'Yes, Dispatch',
+                    didOpen: function() {
+                        $('#dispatchParcelImage').on('change', function() {
+                            var file = this.files && this.files[0];
+                            if (file) {
+                                $('#dispatchFileLabel').text(file.name);
+                                var reader = new FileReader();
+                                reader.onload = function(ev) {
+                                    $('#dispatchParcelPreview').attr('src', ev.target.result).show();
+                                };
+                                reader.readAsDataURL(file);
+                            } else {
+                                $('#dispatchFileLabel').text('Click to choose parcel image');
+                                $('#dispatchParcelPreview').hide();
+                            }
                         });
+                    },
+                    preConfirm: function() {
+                        var input = document.getElementById('dispatchParcelImage');
+                        if (!input || !input.files || !input.files[0]) {
+                            Swal.showValidationMessage('Please upload the product/parcel image before dispatching.');
+                            return false;
+                        }
+                        return input.files[0];
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed && result.value) {
+                        var join_selected_values = allVals.join(",");
+                        var formData = new FormData();
+                        formData.append('_token', "{{ csrf_token() }}");
+                        formData.append('ids', join_selected_values);
+                        formData.append('sts', 'Dispatch');
+                        formData.append('dispatch_image', result.value);
 
-
-                   
-                }  
+                        $.ajax({
+                            url: "{{route('stafforderbulkstatusupdate')}}", 
+                            type: "POST",
+                            data: formData,
+                            processData: false,
+                            contentType: false,
+                            dataType: "json",
+                            success: function (data) {
+                                location.reload();
+                            },
+                            error: function (xhr) {
+                                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Could not update orders.';
+                                Swal.fire('Error', msg, 'error');
+                            }
+                        });
+                    }
+                });
             }  
         });
     });
