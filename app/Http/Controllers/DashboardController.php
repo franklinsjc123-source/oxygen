@@ -47,18 +47,20 @@ class DashboardController extends Controller
         }
 
         // Fetch counts overall
-        $vendorQuery = DB::table('vendor_details');
+        $vendorQuery = DB::table('vendor_details')->where('id', '!=', 22);
         if ($staffId) {
             $vendorQuery->where('staff_id', $staffId);
         }
         $vendorCount = $vendorQuery->count();
         $vendorIds = $vendorQuery->pluck('id')->toArray();
 
-        $productQuery = DB::table('products')->where('logintype', 'Vendor');
-        if (!empty($vendorIds)) {
-            $productQuery->whereIn('login_id', $vendorIds);
-        } else {
-            $productQuery->whereIn('login_id', [-1]);
+        $productQuery = DB::table('products');
+        if ($staffId) {
+            if (!empty($vendorIds)) {
+                $productQuery->whereIn('login_id', $vendorIds);
+            } else {
+                $productQuery->whereIn('login_id', [-1]);
+            }
         }
         $productCount = $productQuery->count();
 
@@ -2272,11 +2274,13 @@ class DashboardController extends Controller
         $vendorCount = $vendorQuery->count();
         $vendorIds = $vendorQuery->pluck('id')->toArray();
 
-        $productQuery = DB::table('products')->where('logintype', 'Vendor');
-        if (!empty($vendorIds)) {
-            $productQuery->whereIn('login_id', $vendorIds);
-        } else {
-            $productQuery->whereIn('login_id', [-1]);
+        $productQuery = DB::table('products');
+        if ($staffId) {
+            if (!empty($vendorIds)) {
+                $productQuery->whereIn('login_id', $vendorIds);
+            } else {
+                $productQuery->whereIn('login_id', [-1]);
+            }
         }
         $productCount = $productQuery->count();
 
