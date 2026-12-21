@@ -1861,8 +1861,13 @@
                     }
                 },
                error: function(xhr, status, error) {
+                   if (xhr.status === 419) {
+                       location.reload();
+                       return;
+                   }
+                   var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'An error occurred. Please try again.';
                    $('#pincodeResponse').html(
-                       '<p style="color: #e11d48; font-weight: 600; margin-top: 6px; font-size: 13px;">An error occurred. Please try again.</p>'
+                       '<p style="color: #e11d48; font-weight: 600; margin-top: 6px; font-size: 13px;">' + msg + '</p>'
                    );
                }
            });
