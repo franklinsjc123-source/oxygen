@@ -1105,9 +1105,13 @@
                 <div class="card" style="border-radius: 20px; border: none; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02); height: 100%; display: flex; flex-direction: column;">
                     <div class="card-header" style="background-color: transparent; border: none; padding: 24px 24px 0 24px;">
                         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-                            <!-- Chart Title Labels -->
-                            <div style="display: flex; gap: 20px; align-items: center;">
-                                <span style="font-size: 15px; font-weight: 700; color: #1a202c; letter-spacing: -0.3px;">Customer · Sales · Revenue</span>
+                            <!-- Left Filter Tabs (Customer, Order, Revenue) -->
+                            <div class="d-flex align-items-center gap-1">
+                                <ul class="vendor-nav-pills" id="vendor-left-tabs" style="display:flex;list-style:none;padding:0;margin:0;gap:6px;">
+                                    <li><button type="button" class="vendor-nav-link active" onclick="switchVendorLeftTab(this, 'customer')" style="padding:4px 10px;border:none;border-bottom:2px solid #f28b82;background:transparent;font-size:13px;font-weight:700;font-style:italic;color:#f28b82;cursor:pointer;">Customer</button></li>
+                                    <li><button type="button" class="vendor-nav-link" onclick="switchVendorLeftTab(this, 'order')" style="padding:4px 10px;border:none;border-bottom:2px solid transparent;background:transparent;font-size:13px;font-weight:700;font-style:italic;color:#111827;cursor:pointer;">Order</button></li>
+                                    <li><button type="button" class="vendor-nav-link" onclick="switchVendorLeftTab(this, 'revenue')" style="padding:4px 10px;border:none;border-bottom:2px solid transparent;background:transparent;font-size:13px;font-weight:700;font-style:italic;color:#111827;cursor:pointer;">Revenue</button></li>
+                                </ul>
                             </div>
                             <!-- Period / Location Tabs -->
                             <div style="display: flex; gap: 8px;">
@@ -2228,7 +2232,21 @@
         updateMainChart();
     }
 
-    // === Unified Chart Update - Always shows Customer + Sales + Revenue ===
+    // === Unified Chart Update by Left Filter (Customer, Order, Revenue) & Right Filter (Period, Location) ===
+    var activeVendorLeftTab = 'customer';
+    function switchVendorLeftTab(btn, tab) {
+        activeVendorLeftTab = tab;
+        document.querySelectorAll('#vendor-left-tabs .vendor-nav-link').forEach(function(el) {
+            el.classList.remove('active');
+            el.style.color = '#111827';
+            el.style.borderBottomColor = 'transparent';
+        });
+        btn.classList.add('active');
+        btn.style.color = '#f28b82';
+        btn.style.borderBottomColor = '#f28b82';
+        updateMainChart();
+    }
+
     function updateMainChart() {
         var titleEl = document.getElementById('chartTitle');
 
@@ -2236,6 +2254,7 @@
         var revenueSource = (currentChartViewMode === 'location') ? locationRevenue : periodRevenue;
         var salesSource = (currentChartViewMode === 'location') ? locationSales : periodSales;
         var customerSource = (currentChartViewMode === 'location') ? locationCustomers : periodCustomers;
+        var suffix = (currentChartViewMode === 'location') ? ' by Location' : ' by Period';
 
         salesCustomerChart.data.labels = labelsSource;
 
@@ -2244,9 +2263,22 @@
         salesCustomerChart.data.datasets[1].data = salesSource;
         salesCustomerChart.data.datasets[2].data = revenueSource;
 
-        titleEl.textContent = (currentChartViewMode === 'location')
-            ? 'Customer · Sales · Revenue by Location'
-            : 'Customer · Sales · Revenue';
+        if (activeVendorLeftTab === 'customer') {
+            salesCustomerChart.data.datasets[0].hidden = false;
+            salesCustomerChart.data.datasets[1].hidden = false;
+            salesCustomerChart.data.datasets[2].hidden = true;
+            titleEl.textContent = 'Customer Count & Sales Amount' + suffix;
+        } else if (activeVendorLeftTab === 'order') {
+            salesCustomerChart.data.datasets[0].hidden = true;
+            salesCustomerChart.data.datasets[1].hidden = false;
+            salesCustomerChart.data.datasets[2].hidden = false;
+            titleEl.textContent = 'Orders Count & Sales Amount' + suffix;
+        } else {
+            salesCustomerChart.data.datasets[0].hidden = true;
+            salesCustomerChart.data.datasets[1].hidden = false;
+            salesCustomerChart.data.datasets[2].hidden = false;
+            titleEl.textContent = 'Sales vs Revenue (Excl. Deductions)' + suffix;
+        }
 
         salesCustomerChart.update();
     }

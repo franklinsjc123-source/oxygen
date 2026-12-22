@@ -386,26 +386,29 @@
         }
 
         .activity-nav-link {
-            padding: 6px 16px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            background-color: #edf2f7;
-            color: #718096;
+            padding: 4px 10px;
+            border-radius: 0;
+            font-size: 13px;
+            font-weight: 700;
+            font-style: italic;
+            background-color: transparent;
+            color: #111827;
             border: none;
+            border-bottom: 2px solid transparent;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .activity-nav-link:hover {
-            background-color: #e2e8f0;
-            color: #2d3748;
+            background-color: transparent;
+            color: #f28b82;
         }
 
         .activity-nav-link.active {
-            background-color: #183543 !important;
-            color: #ffffff !important;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            background-color: transparent !important;
+            color: #f28b82 !important;
+            border-bottom: 2px solid #f28b82 !important;
+            box-shadow: none !important;
         }
 
         .activity-grid {

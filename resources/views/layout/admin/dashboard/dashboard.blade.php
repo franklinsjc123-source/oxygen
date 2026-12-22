@@ -386,26 +386,29 @@
         }
 
         .activity-nav-link {
-            padding: 6px 16px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            background-color: #edf2f7;
-            color: #718096;
+            padding: 4px 10px;
+            border-radius: 0;
+            font-size: 13px;
+            font-weight: 700;
+            font-style: italic;
+            background-color: transparent;
+            color: #111827;
             border: none;
+            border-bottom: 2px solid transparent;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .activity-nav-link:hover {
-            background-color: #e2e8f0;
-            color: #2d3748;
+            background-color: transparent;
+            color: #f28b82;
         }
 
         .activity-nav-link.active {
-            background-color: #183543 !important;
-            color: #ffffff !important;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            background-color: transparent !important;
+            color: #f28b82 !important;
+            border-bottom: 2px solid #f28b82 !important;
+            box-shadow: none !important;
         }
 
         .activity-grid {
@@ -979,8 +982,8 @@
                             <!-- Left Sub-Tabs -->
                             <div class="d-flex align-items-center gap-1">
                                 <ul class="activity-nav-pills" id="double-left-tabs">
-                                    <li><button type="button" class="activity-nav-link" onclick="switchDoubleLeftTab(this, 'target')">Revenue</button></li>
-                                    <li><button type="button" class="activity-nav-link active" onclick="switchDoubleLeftTab(this, 'client')">Client</button></li>
+                                    <li><button type="button" class="activity-nav-link active" onclick="switchDoubleLeftTab(this, 'client')">Seller</button></li>
+                                    <li><button type="button" class="activity-nav-link" onclick="switchDoubleLeftTab(this, 'target')">Target</button></li>
                                 </ul>
                             </div>
                             <div class="d-flex align-items-center gap-1">
@@ -1520,12 +1523,19 @@ function renderDoubleChart(leftTab, rightTab) {
         document.getElementById('btn-period').style.display = 'block';
         document.getElementById('btn-location').style.display = 'none';
         document.getElementById('btn-period').classList.add('active');
+        const btnLoc = document.getElementById('btn-location');
+        if (btnLoc) {
+            btnLoc.style.display = 'block';
+            btnLoc.disabled = true;
+            btnLoc.style.opacity = '0.45';
+            btnLoc.style.pointerEvents = 'none';
+        }
         
         labels = doubleChartsData.target.labels;
-        title = 'Revenue vs. Target';
+        title = 'Staff Revenue vs. Target';
         
         dataSets.push({
-            label: 'Actual Revenue (₹)',
+            label: 'Staff Revenue (₹)',
             data: doubleChartsData.target.revenue,
             borderColor: '#4285F4',
             backgroundColor: 'rgba(66, 133, 244, 0.1)',
@@ -1545,11 +1555,17 @@ function renderDoubleChart(leftTab, rightTab) {
         });
     } else {
         document.getElementById('btn-period').style.display = 'block';
-        document.getElementById('btn-location').style.display = 'block';
+        const btnLoc = document.getElementById('btn-location');
+        if (btnLoc) {
+            btnLoc.style.display = 'block';
+            btnLoc.disabled = false;
+            btnLoc.style.opacity = '1';
+            btnLoc.style.pointerEvents = 'auto';
+        }
         
         if (rightTab === 'period') {
             labels = doubleChartsData.client.period.labels;
-            title = 'Client vs. Revenue';
+            title = 'Seller & Sales by Period';
             
             dataSets.push({
                 label: 'Customer Count',
@@ -1734,6 +1750,9 @@ function switchDoubleLeftTab(btn, tab) {
 }
 
 function switchDoubleRightTab(btn, tab) {
+    if (activeDoubleLeftTab === 'target' && tab === 'location') {
+        return;
+    }
     document.querySelectorAll('#double-right-tabs-container .chart-sub-pill').forEach(link => {
         link.classList.remove('active');
     });
