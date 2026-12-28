@@ -1121,7 +1121,6 @@
                         </div>
                     </div>
                     <div class="card-body" style="padding: 16px 24px 24px 24px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1;">
-                        <h5 id="chartTitle" style="font-size: 16px; font-weight: 600; color: #3498db; margin-bottom: 16px;">Sales over Customers</h5>
                         <div style="position: relative; height: 300px; width: 100%;">
                             <canvas id="salesCustomerChart"></canvas>
                         </div>
@@ -1987,7 +1986,7 @@
         btnElement.classList.add('active');
     }
 
-    var currentChartViewMode = sessionStorage.getItem('currentChartViewMode') || 'period';
+    var currentChartViewMode = 'period';
 
     var periodLabels = @json($salesTrendLabels);
     var periodRevenue = @json($salesTrendRevenue);
@@ -2203,8 +2202,8 @@
             var onclickAttr = tab.getAttribute('onclick');
             if (onclickAttr && onclickAttr.includes(currentChartViewMode)) {
                 tab.classList.add('active');
-                tab.style.color = '#2d3748';
-                tab.style.backgroundColor = '#e2e8f0';
+                tab.style.color = '#ffffff';
+                tab.style.backgroundColor = '#183543';
             } else {
                 tab.classList.remove('active');
                 tab.style.color = '#718096';
