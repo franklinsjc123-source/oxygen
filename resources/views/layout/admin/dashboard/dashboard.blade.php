@@ -1528,7 +1528,7 @@ function renderDoubleChart(leftTab, rightTab) {
         document.getElementById('btn-period').classList.add('active');
         const btnLoc = document.getElementById('btn-location');
         if (btnLoc) {
-            btnLoc.style.display = 'block';
+            btnLoc.style.display = 'none';
             btnLoc.disabled = true;
             btnLoc.style.opacity = '0.45';
             btnLoc.style.pointerEvents = 'none';
