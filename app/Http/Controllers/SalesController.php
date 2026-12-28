@@ -329,6 +329,59 @@ class SalesController extends Controller
         return view('layout.admin.sales.order-transaction');
     }
 
+    public function recordTransfer(Request $request)
+    {
+        $request->validate([
+            'order_id' => 'required|string',
+            'order_amount' => 'required|numeric|min:0',
+            'commission_percent' => 'nullable|numeric|min:0|max:100',
+            'commission_amount' => 'nullable|numeric|min:0',
+            'transfer_amount' => 'required|numeric|min:0',
+            'payment_mode' => 'required|string|max:50',
+            'reference_no' => 'nullable|string|max:100',
+            'notes' => 'nullable|string|max:500',
+        ]);
+
+        $orderAmt = (float) $request->order_amount;
+        $commPct = (float) ($request->commission_percent ?? 0);
+        $commAmt = (float) ($request->commission_amount ?? 0);
+        $transferAmt = (float) $request->transfer_amount;
+        $status = 'Transferred';
+
+        DB::table('ecom_seller_payouts')->updateOrInsert(
+            [
+                'order_id' => $request->order_id,
+                'vendor_id' => $request->vendor_id ?? null,
+            ],
+            [
+                'order_amount' => $orderAmt,
+                'commission_percent' => $commPct,
+                'commission_amount' => $commAmt,
+                'transfer_amount' => $transferAmt,
+                'status' => $status,
+                'payment_mode' => $request->payment_mode,
+                'reference_no' => $request->reference_no,
+                'transferred_at' => now(),
+                'transferred_by' => auth()->id() ?? null,
+                'notes' => $request->notes,
+                'updated_at' => now(),
+                'created_at' => now(),
+            ]
+        );
+
+        return redirect()->back()->with('success', 'Seller payout recorded as Transferred.');
+    }
+
+    public function payoutHistory($order_id)
+    {
+        $history = DB::table('ecom_seller_payout_histories')
+            ->where('order_id', $order_id)
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return response()->json(['history' => $history]);
+    }
+
     public function returns()
     {
         $returns = DB::table('ecom_return_requests')

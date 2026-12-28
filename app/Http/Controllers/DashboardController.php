@@ -235,7 +235,19 @@ class DashboardController extends Controller
                 ->limit(5)
                 ->get();
 
+            $payoutStatuses = [];
+            try {
+                $payoutOrderIds = $dbTransactions->pluck('order_id')->toArray();
+                if (!empty($payoutOrderIds)) {
+                    $payoutStatuses = DB::table('ecom_seller_payouts')
+                        ->whereIn('order_id', $payoutOrderIds)
+                        ->pluck('status', 'order_id')
+                        ->toArray();
+                }
+            } catch (\Exception $e) {}
+
             foreach ($dbTransactions as $tx) {
+                $payoutStatus = $payoutStatuses[$tx->order_id] ?? 'Pending';
                 $transactionsList[] = [
                     'order_no' => '#' . $tx->order_id,
                     'customer' => $tx->customer_firstname . ' ' . $tx->customer_lastname,
@@ -243,7 +255,7 @@ class DashboardController extends Controller
                     'date' => date('d/m/Y', strtotime($tx->created_at)),
                     'location' => $tx->customer_city ?: 'N/A',
                     'amount' => '₹' . number_format($tx->grand_total, 2),
-                    'status' => $tx->payment_status === 'Paid' ? 'Paid' : 'Pending'
+                    'status' => ($payoutStatus === 'Transferred' || $payoutStatus === 'Fully Transferred') ? 'Transferred' : 'Pending'
                 ];
             }
 
@@ -2447,7 +2459,19 @@ class DashboardController extends Controller
                 ->limit(5)
                 ->get();
 
+            $payoutStatuses = [];
+            try {
+                $payoutOrderIds = $dbTransactions->pluck('order_id')->toArray();
+                if (!empty($payoutOrderIds)) {
+                    $payoutStatuses = DB::table('ecom_seller_payouts')
+                        ->whereIn('order_id', $payoutOrderIds)
+                        ->pluck('status', 'order_id')
+                        ->toArray();
+                }
+            } catch (\Exception $e) {}
+
             foreach ($dbTransactions as $tx) {
+                $payoutStatus = $payoutStatuses[$tx->order_id] ?? 'Pending';
                 $transactionsList[] = [
                     'order_no' => '#' . $tx->order_id,
                     'customer' => $tx->customer_firstname . ' ' . $tx->customer_lastname,
@@ -2455,7 +2479,7 @@ class DashboardController extends Controller
                     'date' => date('d/m/Y', strtotime($tx->created_at)),
                     'location' => $tx->customer_city ?: 'N/A',
                     'amount' => '₹' . number_format($tx->grand_total, 2),
-                    'status' => $tx->payment_status === 'Paid' ? 'Paid' : 'Pending'
+                    'status' => ($payoutStatus === 'Transferred' || $payoutStatus === 'Fully Transferred') ? 'Transferred' : 'Pending'
                 ];
             }
 

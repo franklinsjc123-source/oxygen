@@ -240,6 +240,8 @@ Route::post('zonaldelete/{id}', [MasterController::class, 'deletezonal'])->name(
 //sales
 // Route::get('order', [SalesController::class, 'order'])->name('order');
 Route::get('transaction', [SalesController::class, 'transaction'])->name('transaction');
+Route::post('transaction/transfer', [SalesController::class, 'recordTransfer'])->name('transaction.transfer');
+Route::get('transaction/history/{order_id}', [SalesController::class, 'payoutHistory'])->name('transaction.history');
 // Route::post('orderstatusupdate/{id}', [SalesController::class, 'orderstatusupdate'])->name('orderstatusupdate');
 
 
