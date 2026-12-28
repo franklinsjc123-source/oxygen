@@ -1199,10 +1199,16 @@
                                     <span class="catsub-tab" onclick="switchCatSubTab('Living', this)" style="cursor: pointer; font-size: 14px; font-weight: 600; color: #a0aec0; padding-bottom: 4px; transition: all 0.2s;">Living</span>
                                 @endif
                             </div>
-                            <!-- Right Category/Offer Buttons -->
-                            <div style="display: flex; gap: 8px;">
-                                <span class="catsub-mode-tab active" onclick="switchCatSubMode('category', this)" style="background-color: #183543; padding: 6px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #ffffff; cursor: pointer; transition: all 0.2s ease;">Category</span>
-                                <span class="catsub-mode-tab" onclick="switchCatSubMode('offer', this)" style="background-color: #edf2f7; padding: 6px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #718096; cursor: pointer; transition: all 0.2s ease;">Offer</span>
+                            <!-- Right Category/Offer & Metric Buttons -->
+                            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                                <div style="display: flex; gap: 6px;">
+                                    <span class="catsub-metric-tab active" onclick="switchCatSubMetric('products', this)" style="background-color: #5c67f2; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #ffffff; cursor: pointer; transition: all 0.2s ease;">Products</span>
+                                    <span class="catsub-metric-tab" onclick="switchCatSubMetric('customer', this)" style="background-color: #f1f5f9; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #64748b; cursor: pointer; transition: all 0.2s ease;">Customer</span>
+                                </div>
+                                <div style="display: flex; gap: 8px;">
+                                    <span class="catsub-mode-tab active" onclick="switchCatSubMode('category', this)" style="background-color: #183543; padding: 6px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #ffffff; cursor: pointer; transition: all 0.2s ease;">Category</span>
+                                    <span class="catsub-mode-tab" onclick="switchCatSubMode('offer', this)" style="background-color: #edf2f7; padding: 6px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #718096; cursor: pointer; transition: all 0.2s ease;">Offer</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1216,11 +1222,11 @@
                                 <span style="width: 24px; height: 12px; background-color: rgba(255, 118, 117, 0.35); border: 1.5px solid #ff7675; border-radius: 4px; display: inline-block;"></span>
                                 <span style="font-size: 12px; color: #718096; font-weight: 600;">Sales</span>
                             </div>
-                            <div style="display: flex; align-items: center; gap: 8px;">
+                            <div id="legend-catsub-products" style="display: flex; align-items: center; gap: 8px;">
                                 <span style="width: 16px; height: 3px; background-color: #3498db; border-radius: 2px; display: inline-block; position: relative; top: -1px;"></span>
                                 <span style="font-size: 12px; color: #718096; font-weight: 600;">Products</span>
                             </div>
-                            <div style="display: flex; align-items: center; gap: 8px;">
+                            <div id="legend-catsub-customer" style="display: none; align-items: center; gap: 8px;">
                                 <span style="width: 16px; height: 3px; background-color: #e67e22; border-radius: 2px; display: inline-block; position: relative; top: -1px;"></span>
                                 <span style="font-size: 12px; color: #718096; font-weight: 600;">Customer</span>
                             </div>
@@ -1233,11 +1239,10 @@
             <div class="col-lg-4 col-md-12 mb-4">
                 <div class="card" style="border-radius: 20px; border: none; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02); height: 100%; display: flex; flex-direction: column;">
                     <div class="card-header" style="background-color: transparent; border: none; padding: 24px 24px 0 24px;">
-                        <h4 style="font-weight: 700; color: #1a202c; margin: 0; font-size: 18px;">Total Orders</h4>
                     </div>
                     <div class="card-body" style="padding: 12px 24px 20px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-grow: 1;">
-                        <div style="position: relative; width: 170px; height: 170px; margin-bottom: 15px;">
-                            <canvas id="totalOrdersDoughnut" width="170" height="170"></canvas>
+                        <div style="position: relative; width: 220px; height: 220px; margin-bottom: 15px;">
+                            <canvas id="totalOrdersDoughnut" width="220" height="220"></canvas>
                             <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
                                 <div style="font-size: 11px; font-weight: 600; color: #a0aec0; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1;">Total</div>
                                 <div style="font-size: 10px; font-weight: 600; color: #a0aec0; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1; margin-bottom: 2px;">Orders</div>
@@ -1246,23 +1251,23 @@
                         </div>
                         <div style="width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; border-top: 1px solid #edf2f7; padding-top: 12px; margin-top: auto;">
                             <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #718096; font-weight: 600; white-space: nowrap;">
-                                <span style="width: 8px; height: 8px; border-radius: 2px; background-color: #3498db; display: inline-block;"></span>
+                                <span style="width: 11px; height: 11px; border-radius: 3px; background-color: #ff7675; display: inline-block;"></span>
                                 <span>Pending: <b style="color: #2d3748;">{{ $doughnutStatuses['Pending'] }}</b></span>
                             </div>
                             <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #718096; font-weight: 600; white-space: nowrap;">
-                                <span style="width: 8px; height: 8px; border-radius: 2px; background-color: #9b59b6; display: inline-block;"></span>
+                                <span style="width: 11px; height: 11px; border-radius: 3px; background-color: #2ecc71; display: inline-block;"></span>
                                 <span>Accepted: <b style="color: #2d3748;">{{ $doughnutStatuses['Accepted'] }}</b></span>
                             </div>
                             <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #718096; font-weight: 600; white-space: nowrap;">
-                                <span style="width: 8px; height: 8px; border-radius: 2px; background-color: #ff7675; display: inline-block;"></span>
+                                <span style="width: 11px; height: 11px; border-radius: 3px; background-color: #3498db; display: inline-block;"></span>
                                 <span>Delivered: <b style="color: #2d3748;">{{ $doughnutStatuses['Delivered'] }}</b></span>
                             </div>
                             <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #718096; font-weight: 600; white-space: nowrap;">
-                                <span style="width: 8px; height: 8px; border-radius: 2px; background-color: #2ecc71; display: inline-block;"></span>
+                                <span style="width: 11px; height: 11px; border-radius: 3px; background-color: #00cec9; display: inline-block;"></span>
                                 <span>Completed: <b style="color: #2d3748;">{{ $doughnutStatuses['Completed'] }}</b></span>
                             </div>
                             <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #718096; font-weight: 600; white-space: nowrap;">
-                                <span style="width: 8px; height: 8px; border-radius: 2px; background-color: #00cec9; display: inline-block;"></span>
+                                <span style="width: 11px; height: 11px; border-radius: 3px; background-color: #9b59b6; display: inline-block;"></span>
                                 <span>Returned: <b style="color: #2d3748;">{{ $doughnutStatuses['Returned'] }}</b></span>
                             </div>
                         </div>
@@ -1279,7 +1284,7 @@
                     <div class="card-header" style="background-color: transparent; border: none; padding: 24px 24px 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                         <div style="display: flex; align-items: center; gap: 10px;">
                             <h4 style="font-weight: 700; color: #1a202c; margin: 0; font-size: 18px;">Transaction</h4>
-                            <a href="#" style="font-size: 12.5px; font-weight: 600; color: #5c67f2; text-decoration: none;">See History</a>
+                            <a href="{{ route('vendor.transaction') }}" style="font-size: 12.5px; font-weight: 600; color: #5c67f2; text-decoration: none;">See History</a>
                         </div>
                         <!-- Transaction Filter Tabs -->
                         <div style="display: flex; gap: 16px; align-items: center;">
@@ -1293,10 +1298,8 @@
                             <table class="table table-borderless align-middle" style="margin: 0;">
                                 <thead style="background-color: transparent !important;">
                                     <tr style="border-bottom: 1px solid #edf2f7; background-color: transparent !important;">
-                                        <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Order No.</th>
-                                        <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Date</th>
                                         <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Customer</th>
-                                        <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Location</th>
+                                        <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Order No.</th>
                                         <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Amount</th>
                                         <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Status</th>
                                         <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px; text-align: right;"></th>
@@ -1305,21 +1308,25 @@
                                 <tbody>
                                     @forelse($transactionsList as $tx)
                                         <tr class="tx-row" data-status="{{ $tx['status'] }}" style="border-bottom: 1px solid #f7fafc; transition: all 0.2s;">
-                                            <td style="font-size: 13.5px; font-weight: 700; color: #2d3748; padding: 16px 8px;">{{ $tx['order_no'] }}</td>
-                                            <td style="font-size: 13px; color: #718096; font-weight: 500; padding: 16px 8px;">{{ $tx['date'] }}</td>
                                             <td style="padding: 16px 8px;">
                                                 <div style="display: flex; align-items: center; gap: 10px;">
                                                     @php
                                                         $colors = ['#5c67f2', '#e67e22', '#2ecc71', '#e74c3c', '#9b59b6', '#00cec9'];
                                                         $bg = $colors[abs(crc32($tx['customer'])) % count($colors)];
                                                     @endphp
-                                                    <div style="width: 32px; height: 32px; border-radius: 50%; background-color: {{ $bg }}20; color: {{ $bg }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">
+                                                    <div style="width: 32px; height: 32px; border-radius: 50%; background-color: {{ $bg }}20; color: {{ $bg }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;">
                                                         {{ $tx['initials'] }}
                                                     </div>
-                                                    <span style="font-size: 13.5px; font-weight: 600; color: #2d3748;">{{ $tx['customer'] }}</span>
+                                                    <div>
+                                                        <div style="font-size: 13.5px; font-weight: 600; color: #2d3748; line-height: 1.3;">{{ $tx['customer'] }}</div>
+                                                        <div style="font-size: 11.5px; color: #718096; font-weight: 500; line-height: 1.3;">{{ $tx['location'] }}</div>
+                                                    </div>
                                                 </div>
                                             </td>
-                                            <td style="font-size: 13px; color: #718096; font-weight: 600; padding: 16px 8px;">{{ $tx['location'] }}</td>
+                                            <td style="padding: 16px 8px;">
+                                                <div style="font-size: 13.5px; font-weight: 700; color: #2d3748; line-height: 1.3;">{{ $tx['order_no'] }}</div>
+                                                <div style="font-size: 11.5px; color: #718096; font-weight: 500; line-height: 1.3;">{{ $tx['date'] }}</div>
+                                            </td>
                                             <td style="font-size: 13.5px; font-weight: 700; color: #2d3748; padding: 16px 8px;">{{ $tx['amount'] }}</td>
                                             <td style="padding: 16px 8px;">
                                                 <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: {{ $tx['status'] === 'Paid' ? '#2ecc71' : '#a0aec0' }};">
@@ -1333,7 +1340,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="7" style="text-align: center; padding: 40px; color: #a0aec0; font-size: 14px; font-weight: 500;">
+                                            <td colspan="5" style="text-align: center; padding: 40px; color: #a0aec0; font-size: 14px; font-weight: 500;">
                                                 <div style="margin-bottom: 8px;"><i class="fa fa-receipt" style="font-size: 24px; color: #cbd5e1;"></i></div>
                                                 No transactions found
                                             </td>
@@ -2090,6 +2097,7 @@
         },
         plugins: [ChartDataLabels],
         options: {
+            animation: false,
             responsive: true,
             maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
@@ -2247,13 +2255,11 @@
     }
 
     function updateMainChart() {
-        var titleEl = document.getElementById('chartTitle');
 
         var labelsSource = (currentChartViewMode === 'location') ? locationLabels : periodLabels;
         var revenueSource = (currentChartViewMode === 'location') ? locationRevenue : periodRevenue;
         var salesSource = (currentChartViewMode === 'location') ? locationSales : periodSales;
         var customerSource = (currentChartViewMode === 'location') ? locationCustomers : periodCustomers;
-        var suffix = (currentChartViewMode === 'location') ? ' by Location' : ' by Period';
 
         salesCustomerChart.data.labels = labelsSource;
 
@@ -2266,17 +2272,14 @@
             salesCustomerChart.data.datasets[0].hidden = false;
             salesCustomerChart.data.datasets[1].hidden = false;
             salesCustomerChart.data.datasets[2].hidden = true;
-            titleEl.textContent = 'Customer Count & Sales Amount' + suffix;
         } else if (activeVendorLeftTab === 'order') {
             salesCustomerChart.data.datasets[0].hidden = true;
             salesCustomerChart.data.datasets[1].hidden = false;
             salesCustomerChart.data.datasets[2].hidden = false;
-            titleEl.textContent = 'Orders Count & Sales Amount' + suffix;
         } else {
             salesCustomerChart.data.datasets[0].hidden = true;
             salesCustomerChart.data.datasets[1].hidden = false;
             salesCustomerChart.data.datasets[2].hidden = false;
-            titleEl.textContent = 'Sales vs Revenue (Excl. Deductions)' + suffix;
         }
 
         salesCustomerChart.update();
@@ -2397,6 +2400,7 @@
             ]
         },
         options: {
+            animation: false,
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
@@ -2452,6 +2456,24 @@
         subcategoryMixChart.update();
     }
 
+    function switchCatSubMetric(metric, el) {
+        document.querySelectorAll('.catsub-metric-tab').forEach(function(tab) {
+            tab.classList.remove('active');
+            tab.style.color = '#64748b';
+            tab.style.backgroundColor = '#f1f5f9';
+        });
+        el.classList.add('active');
+        el.style.color = '#ffffff';
+        el.style.backgroundColor = '#5c67f2';
+
+        var showProducts = (metric === 'products');
+        subcategoryMixChart.data.datasets[1].hidden = !showProducts;
+        subcategoryMixChart.data.datasets[2].hidden = showProducts;
+        document.getElementById('legend-catsub-products').style.display = showProducts ? 'flex' : 'none';
+        document.getElementById('legend-catsub-customer').style.display = showProducts ? 'none' : 'flex';
+        subcategoryMixChart.update();
+    }
+
     function switchCatSubMode(mode, el) {
         document.querySelectorAll('.catsub-mode-tab').forEach(function(tab) {
             tab.classList.remove('active');
@@ -2490,7 +2512,7 @@
         ? [doughnutCounts.Pending, doughnutCounts.Accepted, doughnutCounts.Delivered, doughnutCounts.Completed, doughnutCounts.Returned]
         : [1];
     var doughnutColors = hasData
-        ? ['#3498db', '#9b59b6', '#ff7675', '#2ecc71', '#00cec9']
+        ? ['#ff7675', '#2ecc71', '#3498db', '#00cec9', '#9b59b6']
         : ['#edf2f7'];
 
     var doughnutCtx = document.getElementById('totalOrdersDoughnut').getContext('2d');
@@ -2507,9 +2529,10 @@
             }]
         },
         options: {
+            animation: false,
             responsive: true,
             maintainAspectRatio: false,
-            cutout: '72%',
+            cutout: '56%',
             plugins: {
                 legend: { display: false },
                 tooltip: {
@@ -2518,7 +2541,12 @@
                     titleFont: { size: 12, weight: '600' },
                     bodyFont: { size: 12 },
                     padding: 10,
-                    cornerRadius: 8
+                    cornerRadius: 8,
+                    callbacks: {
+                        label: function(context) {
+                            return ' ' + context.parsed;
+                        }
+                    }
                 }
             }
         }

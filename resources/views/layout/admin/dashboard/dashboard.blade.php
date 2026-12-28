@@ -1108,7 +1108,7 @@
                         <div class="card-header" style="background-color: transparent; border: none; padding: 24px 24px 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <h4 style="font-weight: 700; color: #1a202c; margin: 0; font-size: 18px;">Transaction</h4>
-                                <a href="{{ route('order') }}" style="font-size: 12.5px; font-weight: 600; color: #5c67f2; text-decoration: none;">See History</a>
+                                <a href="{{ route('transaction') }}" style="font-size: 12.5px; font-weight: 600; color: #5c67f2; text-decoration: none;">See History</a>
                             </div>
                             <!-- Transaction Filter Tabs -->
                             <div style="display: flex; gap: 16px; align-items: center;">
@@ -1123,9 +1123,7 @@
                                     <thead style="background-color: transparent !important;">
                                         <tr style="border-bottom: 1px solid #edf2f7; background-color: transparent !important;">
                                             <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Customer</th>
-                                            <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Location</th>
                                             <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Order No.</th>
-                                            <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Date</th>
                                             <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Amount</th>
                                             <th style="background-color: transparent !important; font-size: 11px; font-weight: 700; color: #4a5568 !important; text-transform: uppercase; padding: 12px 8px;">Status</th>
                                         </tr>
@@ -1139,15 +1137,19 @@
                                                             $colors = ['#5c67f2', '#e67e22', '#2ecc71', '#e74c3c', '#9b59b6', '#00cec9'];
                                                             $bg = $colors[abs(crc32($tx['customer'])) % count($colors)];
                                                         @endphp
-                                                        <div style="width: 32px; height: 32px; border-radius: 50%; background-color: {{ $bg }}20; color: {{ $bg }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">
+                                                        <div style="width: 32px; height: 32px; border-radius: 50%; background-color: {{ $bg }}20; color: {{ $bg }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;">
                                                             {{ $tx['initials'] }}
                                                         </div>
-                                                        <span style="font-size: 13.5px; font-weight: 600; color: #2d3748;">{{ $tx['customer'] }}</span>
+                                                        <div>
+                                                            <div style="font-size: 13.5px; font-weight: 600; color: #2d3748; line-height: 1.3;">{{ $tx['customer'] }}</div>
+                                                            <div style="font-size: 11.5px; color: #718096; font-weight: 500; line-height: 1.3;">{{ $tx['location'] }}</div>
+                                                        </div>
                                                     </div>
                                                 </td>
-                                                <td style="font-size: 13px; color: #718096; font-weight: 600; padding: 16px 8px;">{{ $tx['location'] }}</td>
-                                                <td style="font-size: 13.5px; font-weight: 700; color: #2d3748; padding: 16px 8px;">{{ $tx['order_no'] }}</td>
-                                                <td style="font-size: 13px; color: #718096; font-weight: 500; padding: 16px 8px;">{{ $tx['date'] }}</td>
+                                                <td style="padding: 16px 8px;">
+                                                    <div style="font-size: 13.5px; font-weight: 700; color: #2d3748; line-height: 1.3;">{{ $tx['order_no'] }}</div>
+                                                    <div style="font-size: 11.5px; color: #718096; font-weight: 500; line-height: 1.3;">{{ $tx['date'] }}</div>
+                                                </td>
                                                 <td style="font-size: 13.5px; font-weight: 700; color: #2d3748; padding: 16px 8px;">{{ $tx['amount'] }}</td>
                                                 <td style="padding: 16px 8px;">
                                                     <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: {{ $tx['status'] === 'Paid' ? '#2ecc71' : '#a0aec0' }};">
@@ -1158,7 +1160,7 @@
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="6" style="text-align: center; padding: 40px; color: #a0aec0; font-size: 14px; font-weight: 500;">
+                                                <td colspan="4" style="text-align: center; padding: 40px; color: #a0aec0; font-size: 14px; font-weight: 500;">
                                                     <div style="margin-bottom: 8px;"><i class="fa fa-receipt" style="font-size: 24px; color: #cbd5e1;"></i></div>
                                                     No transactions found
                                                 </td>
