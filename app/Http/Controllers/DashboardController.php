@@ -231,7 +231,7 @@ class DashboardController extends Controller
                     'ecom_order_info.grand_total',
                     'ecom_order_info.customer_city'
                 )
-                ->orderByDesc('ecom_order_info.created_at')
+                ->orderByRaw('MAX(ecom_order_info.id) DESC')
                 ->limit(5)
                 ->get();
 
@@ -2443,7 +2443,7 @@ class DashboardController extends Controller
                     'ecom_order_info.grand_total',
                     'ecom_order_info.customer_city'
                 )
-                ->orderByDesc('ecom_order_info.created_at')
+                ->orderByRaw('MAX(ecom_order_info.id) DESC')
                 ->limit(5)
                 ->get();
 

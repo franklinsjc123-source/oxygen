@@ -76,6 +76,7 @@
                                          <?php
                                           
                                                 $orderspro = DB::table('ecom_order_product')->join('ecom_order_info', 'ecom_order_product.order_id', '=', 'ecom_order_info.order_id')
+                                                ->orderBy('ecom_order_product.id', 'desc')
                                                 ->get();
                                                   
 
