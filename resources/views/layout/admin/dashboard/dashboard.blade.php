@@ -742,8 +742,12 @@
                                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
                                         <h4 class="employee-name" title="{{ $staffDetails->fullname }}">{{ $staffDetails->fullname }}</h4>
                                     </div>
-                                    <div class="employee-role text-truncate">
-                                        {{ $staffDetails->designation }} &middot; Zone - {{ $staffDetails->zone_id ?? 'N/A' }}
+                                    <div class="employee-role text-truncate" style="text-transform: none;">
+                                        @if(strtolower($staffDetails->designation ?? '') === 'admin')
+                                            Admin - All Zones
+                                        @else
+                                            {{ $staffDetails->designation }} &middot; Zone - {{ $staffDetails->zone_id ?? 'N/A' }}
+                                        @endif
                                     </div>
                                     <p class="employee-address" title="{{ $staffDetails->curr_addr ?? 'Address not specified' }}">
                                         <i class="fa fa-map-marker" style="color: #ffffff; margin-top: 2px; font-size: 12px; width: 12px; text-align: center; flex-shrink: 0;"></i>
@@ -993,7 +997,6 @@
                                 </div>
                             </div>
                         </div>
-                        <h5 style="margin: 0 0 10px 0; font-size: 16px; font-weight: 600; color: #3498db; text-transform: none; letter-spacing: 0;" id="double-chart-title">Client vs. Revenue</h5>
                         <div style="flex-grow: 1; min-height: 300px; position: relative;">
                              <canvas id="doubleLineChart"></canvas>
                         </div>
@@ -1607,7 +1610,6 @@ function renderDoubleChart(leftTab, rightTab) {
         }
     }
 
-    document.getElementById('double-chart-title').innerText = title;
 
     let scalesConfig = {
         x: {
