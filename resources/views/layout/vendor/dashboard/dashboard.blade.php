@@ -1200,14 +1200,14 @@
                                 @endif
                             </div>
                             <!-- Right Category/Offer & Metric Buttons -->
-                            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                                <div style="display: flex; gap: 6px;">
-                                    <span class="catsub-metric-tab active" onclick="switchCatSubMetric('products', this)" style="background-color: #5c67f2; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #ffffff; cursor: pointer; transition: all 0.2s ease;">Products</span>
-                                    <span class="catsub-metric-tab" onclick="switchCatSubMetric('customer', this)" style="background-color: #f1f5f9; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #64748b; cursor: pointer; transition: all 0.2s ease;">Customer</span>
+                            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;">
+                                <div style="display: inline-flex; align-items: center; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 20px; padding: 2px; gap: 2px;">
+                                    <span class="catsub-metric-tab active" onclick="switchCatSubMetric('products', this)" style="background-color: #183543; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.12); padding: 4px 10px; border-radius: 16px; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;">Products</span>
+                                    <span class="catsub-metric-tab" onclick="switchCatSubMetric('customer', this)" style="background-color: transparent; color: #64748b; box-shadow: none; padding: 4px 10px; border-radius: 16px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;">Customer</span>
                                 </div>
-                                <div style="display: flex; gap: 8px;">
-                                    <span class="catsub-mode-tab active" onclick="switchCatSubMode('category', this)" style="background-color: #183543; padding: 6px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #ffffff; cursor: pointer; transition: all 0.2s ease;">Category</span>
-                                    <span class="catsub-mode-tab" onclick="switchCatSubMode('offer', this)" style="background-color: #edf2f7; padding: 6px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #718096; cursor: pointer; transition: all 0.2s ease;">Offer</span>
+                                <div style="display: flex; gap: 4px;">
+                                    <span class="catsub-mode-tab active" onclick="switchCatSubMode('category', this)" style="background-color: #183543; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; color: #ffffff; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;">Category</span>
+                                    <span class="catsub-mode-tab" onclick="switchCatSubMode('offer', this)" style="background-color: #edf2f7; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; color: #718096; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;">Offer</span>
                                 </div>
                             </div>
                         </div>
@@ -2271,14 +2271,18 @@
         if (activeVendorLeftTab === 'customer') {
             salesCustomerChart.data.datasets[0].hidden = false;
             salesCustomerChart.data.datasets[1].hidden = false;
+            salesCustomerChart.data.datasets[1].yAxisID = 'y';
             salesCustomerChart.data.datasets[2].hidden = true;
         } else if (activeVendorLeftTab === 'order') {
             salesCustomerChart.data.datasets[0].hidden = true;
             salesCustomerChart.data.datasets[1].hidden = false;
+            salesCustomerChart.data.datasets[1].yAxisID = 'y';
             salesCustomerChart.data.datasets[2].hidden = false;
         } else {
             salesCustomerChart.data.datasets[0].hidden = true;
             salesCustomerChart.data.datasets[1].hidden = false;
+            salesCustomerChart.data.datasets[1].data = revenueSource;
+            salesCustomerChart.data.datasets[1].yAxisID = 'y1';
             salesCustomerChart.data.datasets[2].hidden = false;
         }
 
@@ -2460,11 +2464,15 @@
         document.querySelectorAll('.catsub-metric-tab').forEach(function(tab) {
             tab.classList.remove('active');
             tab.style.color = '#64748b';
-            tab.style.backgroundColor = '#f1f5f9';
+            tab.style.backgroundColor = 'transparent';
+            tab.style.boxShadow = 'none';
+            tab.style.fontWeight = '600';
         });
         el.classList.add('active');
         el.style.color = '#ffffff';
-        el.style.backgroundColor = '#5c67f2';
+        el.style.backgroundColor = '#183543';
+        el.style.boxShadow = '0 1px 3px rgba(0,0,0,0.12)';
+        el.style.fontWeight = '700';
 
         var showProducts = (metric === 'products');
         subcategoryMixChart.data.datasets[1].hidden = !showProducts;
