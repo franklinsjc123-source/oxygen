@@ -1317,6 +1317,62 @@ class DashboardController extends Controller
                     }
                 }
             }
+            $diffDaysVendor = (new \DateTime($startDate))->diff(new \DateTime($endDate))->days;
+            if ($diffDaysVendor > 93) {
+                $groupedLabels = [];
+                $groupedRev = [];
+                $groupedOrd = [];
+                $groupedCust = [];
+                $groupedVis = [];
+                foreach ($salesTrendRevenue as $dayKey => $revVal) {
+                    $mKey = date('Y-m', strtotime($dayKey));
+                    $mLabel = date('M Y', strtotime($dayKey));
+                    if (!isset($groupedRev[$mKey])) {
+                        $groupedLabels[$mKey] = $mLabel;
+                        $groupedRev[$mKey] = 0;
+                        $groupedOrd[$mKey] = 0;
+                        $groupedCust[$mKey] = 0;
+                        $groupedVis[$mKey] = 0;
+                    }
+                    $groupedRev[$mKey] += $revVal;
+                    $groupedOrd[$mKey] += $salesTrendOrders[$dayKey] ?? 0;
+                    $groupedCust[$mKey] += $salesTrendCustomers[$dayKey] ?? 0;
+                    $groupedVis[$mKey] += $salesTrendVisitors[$dayKey] ?? 0;
+                }
+                $salesTrendLabels = array_values($groupedLabels);
+                $salesTrendRevenue = $groupedRev;
+                $salesTrendOrders = $groupedOrd;
+                $salesTrendCustomers = $groupedCust;
+                $salesTrendVisitors = $groupedVis;
+            } elseif ($diffDaysVendor > 31) {
+                $startDtVendor = new \DateTime($startDate);
+                $groupedLabels = [];
+                $groupedRev = [];
+                $groupedOrd = [];
+                $groupedCust = [];
+                $groupedVis = [];
+                foreach ($salesTrendRevenue as $dayKey => $revVal) {
+                    $daysFromStart = (int) $startDtVendor->diff(new \DateTime($dayKey))->days;
+                    $w = (int) floor($daysFromStart / 7) + 1;
+                    $wKey = 'w_' . $w;
+                    if (!isset($groupedRev[$wKey])) {
+                        $groupedLabels[$wKey] = 'Week ' . $w;
+                        $groupedRev[$wKey] = 0;
+                        $groupedOrd[$wKey] = 0;
+                        $groupedCust[$wKey] = 0;
+                        $groupedVis[$wKey] = 0;
+                    }
+                    $groupedRev[$wKey] += $revVal;
+                    $groupedOrd[$wKey] += $salesTrendOrders[$dayKey] ?? 0;
+                    $groupedCust[$wKey] += $salesTrendCustomers[$dayKey] ?? 0;
+                    $groupedVis[$wKey] += $salesTrendVisitors[$dayKey] ?? 0;
+                }
+                $salesTrendLabels = array_values($groupedLabels);
+                $salesTrendRevenue = $groupedRev;
+                $salesTrendOrders = $groupedOrd;
+                $salesTrendCustomers = $groupedCust;
+                $salesTrendVisitors = $groupedVis;
+            }
         }
 
         $salesTrendRevenue = array_values($salesTrendRevenue);
@@ -2059,6 +2115,62 @@ class DashboardController extends Controller
                     }
                 }
             }
+            $diffDaysVendor = (new \DateTime($startDate))->diff(new \DateTime($endDate))->days;
+            if ($diffDaysVendor > 93) {
+                $groupedLabels = [];
+                $groupedRev = [];
+                $groupedOrd = [];
+                $groupedCust = [];
+                $groupedVis = [];
+                foreach ($salesTrendRevenue as $dayKey => $revVal) {
+                    $mKey = date('Y-m', strtotime($dayKey));
+                    $mLabel = date('M Y', strtotime($dayKey));
+                    if (!isset($groupedRev[$mKey])) {
+                        $groupedLabels[$mKey] = $mLabel;
+                        $groupedRev[$mKey] = 0;
+                        $groupedOrd[$mKey] = 0;
+                        $groupedCust[$mKey] = 0;
+                        $groupedVis[$mKey] = 0;
+                    }
+                    $groupedRev[$mKey] += $revVal;
+                    $groupedOrd[$mKey] += $salesTrendOrders[$dayKey] ?? 0;
+                    $groupedCust[$mKey] += $salesTrendCustomers[$dayKey] ?? 0;
+                    $groupedVis[$mKey] += $salesTrendVisitors[$dayKey] ?? 0;
+                }
+                $salesTrendLabels = array_values($groupedLabels);
+                $salesTrendRevenue = $groupedRev;
+                $salesTrendOrders = $groupedOrd;
+                $salesTrendCustomers = $groupedCust;
+                $salesTrendVisitors = $groupedVis;
+            } elseif ($diffDaysVendor > 31) {
+                $startDtVendor = new \DateTime($startDate);
+                $groupedLabels = [];
+                $groupedRev = [];
+                $groupedOrd = [];
+                $groupedCust = [];
+                $groupedVis = [];
+                foreach ($salesTrendRevenue as $dayKey => $revVal) {
+                    $daysFromStart = (int) $startDtVendor->diff(new \DateTime($dayKey))->days;
+                    $w = (int) floor($daysFromStart / 7) + 1;
+                    $wKey = 'w_' . $w;
+                    if (!isset($groupedRev[$wKey])) {
+                        $groupedLabels[$wKey] = 'Week ' . $w;
+                        $groupedRev[$wKey] = 0;
+                        $groupedOrd[$wKey] = 0;
+                        $groupedCust[$wKey] = 0;
+                        $groupedVis[$wKey] = 0;
+                    }
+                    $groupedRev[$wKey] += $revVal;
+                    $groupedOrd[$wKey] += $salesTrendOrders[$dayKey] ?? 0;
+                    $groupedCust[$wKey] += $salesTrendCustomers[$dayKey] ?? 0;
+                    $groupedVis[$wKey] += $salesTrendVisitors[$dayKey] ?? 0;
+                }
+                $salesTrendLabels = array_values($groupedLabels);
+                $salesTrendRevenue = $groupedRev;
+                $salesTrendOrders = $groupedOrd;
+                $salesTrendCustomers = $groupedCust;
+                $salesTrendVisitors = $groupedVis;
+            }
         }
 
         $salesTrendRevenue = array_values($salesTrendRevenue);
@@ -2782,7 +2894,7 @@ class DashboardController extends Controller
 
         if ($startDate && $endDate) {
             $diffDays = (new \DateTime($startDate))->diff(new \DateTime($endDate))->days;
-            if ($diffDays > 60) {
+            if ($diffDays > 93) {
                 $dateRange = new \DatePeriod(
                     (new \DateTime($startDate))->modify('first day of this month'),
                     new \DateInterval('P1M'),
@@ -2804,6 +2916,31 @@ class DashboardController extends Controller
                         if (!in_array($sale->customer_id, $trendStats[$monthLabel]['client_ids'])) {
                             $trendStats[$monthLabel]['client_ids'][] = $sale->customer_id;
                             $trendStats[$monthLabel]['clients']++;
+                        }
+                    }
+                }
+            } elseif ($diffDays > 31) {
+                $totalWeeks = (int) ceil(($diffDays + 1) / 7);
+                $startDt = new \DateTime($startDate);
+                for ($w = 1; $w <= $totalWeeks; $w++) {
+                    $weekLabel = 'Week ' . $w;
+                    $trendLabels[] = $weekLabel;
+                    $trendStats[$weekLabel] = [
+                        'revenue' => 0.0,
+                        'clients' => 0,
+                        'client_ids' => []
+                    ];
+                }
+                foreach ($yearlySales as $sale) {
+                    $saleDt = new \DateTime(date('Y-m-d', strtotime($sale->created_at)));
+                    $daysFromStart = (int) $startDt->diff($saleDt)->days;
+                    $w = (int) floor($daysFromStart / 7) + 1;
+                    $weekLabel = 'Week ' . $w;
+                    if (isset($trendStats[$weekLabel])) {
+                        $trendStats[$weekLabel]['revenue'] += (float) $sale->total_price;
+                        if (!in_array($sale->customer_id, $trendStats[$weekLabel]['client_ids'])) {
+                            $trendStats[$weekLabel]['client_ids'][] = $sale->customer_id;
+                            $trendStats[$weekLabel]['clients']++;
                         }
                     }
                 }
