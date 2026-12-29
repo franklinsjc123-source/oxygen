@@ -75,6 +75,8 @@ class PackageController extends Controller
             $package->days = $request->days;
             $package->wallet  = $request->wallet;
             $package->commission  = $request->commission;
+            $package->payment_gateway_commission = $request->payment_gateway_commission ?? 0;
+            $package->delivery_charge = $request->delivery_charge ?? 0;
             $package->description = $request->description;
             $package->status = $request->status;
             $package->flag =1;

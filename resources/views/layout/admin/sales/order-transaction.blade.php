@@ -96,10 +96,12 @@
                                                         'ecom_order_info.delivery_date',
                                                         'ecom_order_info.grand_total',
                                                         'ecom_order_info.payment_status',
+                                                        'ecom_order_info.payment_type',
                                                         'vendor_details.id as vendor_id',
                                                         'vendor_details.shop_name as seller_shop_name',
                                                         'vendor_details.commission as vendor_commission',
                                                         'ecom_seller_payouts.status as payout_status',
+                                                        'ecom_seller_payouts.payment_mode as payout_payment_mode',
                                                         'ecom_seller_payouts.transfer_amount as payout_transfer_amount',
                                                         'ecom_seller_payouts.reference_no as payout_reference_no',
                                                         'ecom_seller_payouts.transferred_at as payout_transferred_at'
@@ -121,7 +123,7 @@
                                        <td>{{$attribute->delivery_date}}</td>
                                       <td>{{$attribute->grand_total}}</td>
                                       
-                                       <td>{{$attribute->payment_status}}</td>
+                                       <td>{{ $attribute->payout_payment_mode ?? ($attribute->payment_type ?: '-') }}</td>
                                        @php
                                            $orderAmt = (float) ($attribute->grand_total ?? 0);
                                            $commPct = (float) ($attribute->vendor_commission ?? 0);
@@ -209,8 +211,9 @@
                             <input type="number" step="0.01" name="transfer_amount" id="tr_transfer_amt" class="form-control" readonly required>
                         </div>
                         <div class="col-md-6 form-group">
-                            <label>Payment Mode</label>
+                            <label>Payment Mode <span class="text-danger">*</span></label>
                             <select name="payment_mode" class="form-control" required>
+                                <option value="">-- Select Payment Mode --</option>
                                 <option value="Bank Transfer">Bank Transfer</option>
                                 <option value="UPI">UPI</option>
                                 <option value="Cash">Cash</option>

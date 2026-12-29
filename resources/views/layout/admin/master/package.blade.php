@@ -81,57 +81,62 @@
 													@csrf
 													<div class="form">
                                                         
+														<input type="hidden" name="status" value="1">
 														<div class="row">
-															<div class="col-md-6">														
-														<div class="form-group">
-															<label for="validationCustom01" class="mb-1">Pack</label>
-															<input class="form-control" id="" required=""  name="name" type="text">
+															<div class="col-md-6">
+																<div class="form-group">
+																	<label for="validationCustom01" class="mb-1">Pack</label>
+																	<input class="form-control" id="" required="" name="name" type="text">
+																</div>
+															</div>
+															<div class="col-md-6">
+																<div class="form-group">
+																	<label for="validationCustom01" class="mb-1">Price</label>
+																	<input class="form-control" id="" required="" name="price" type="number" step="0.01" min="0" oninput="this.value=this.value.replace(/[^0-9.]/g,'')">
+																</div>
+															</div>
 														</div>
-														</div><div class="col-md-6">	
-														<div class="form-group">
-															<label for="validationCustom01" class="mb-1">Status</label>
-															<select class="custom-select w-100 form-control" name="status" required="">
-																
-																
-																<option value="1">Active</option>
-																<option value="0">Inactive</option>
-																
-															</select>
-															
-														</div>
-														</div>
-														</div>
-														{{-- <div class="form-group">
-                                                                <label for="validationCustom02" class="mb-1"> Image :</label>
-                                                                <input class="form-control" require="" name="image" type="file">
-                                                            </div> --}}
-                                                        <div class="form-group">
-															<label for="validationCustom01" class="mb-1">Price</label>
-															<input class="form-control" id="" required="" name="price" type="text">
-														</div>
-
-
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <label for="validationCustom01" class="mb-1">Wallet </label>
+                                                                    <input class="form-control" id="" required="" name="wallet" type="number" step="0.01" min="0" oninput="this.value=this.value.replace(/[^0-9.]/g,'')">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <label for="validationCustom01" class="mb-1">Validity</label>
+                                                                    <input class="form-control" id="" required="" name="validity" type="number" min="0" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                                                                </div>
+                                                            </div>
+                                                        </div>
 														<div class="row">
-															<div class="col-md-6">														
-														
-															<div class="form-group">
-															<label for="validationCustom01" class="mb-1">Validity</label>
-															<input class="form-control" id="" required="" name="validity" type="text">
+															<div class="col-md-6">
+																<div class="form-group">
+																	<label for="validationCustom01" class="mb-1">++ Days</label>
+																	<input class="form-control" id="" required="" name="days" type="number" min="0" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+																</div>
+															</div>
+															<div class="col-md-6">
+																<div class="form-group">
+																	<label for="validationCustom01" class="mb-1">Commission %</label>
+																	<input class="form-control" id="" required="" name="commission" type="number" step="0.01" min="0" oninput="this.value=this.value.replace(/[^0-9.]/g,'')">
+																</div>
+															</div>
 														</div>
-														</div><div class="col-md-6">	
-														<div class="form-group">
-															<label for="validationCustom01" class="mb-1">++ Days</label>
-															<input class="form-control" id="" required=""  name="days" type="text">
-														</div>
-														</div>
-														</div>
-                                                        <div class="form-group">
-															<label for="validationCustom01" class="mb-1">Wallet </label>
-															<input class="form-control" id="" required="" name="wallet" type="text">
-														</div>
-														   <div class="form-group">
-															<label for="validationCustom01" class="mb-1">Commission %</label>
-															<input class="form-control" id="" required="" name="commission" type="text">
+														<div class="row">
+															<div class="col-md-6">
+																<div class="form-group">
+																	<label for="validationCustom01" class="mb-1">Payment Gateway Commission %</label>
+																	<input class="form-control" id="" name="payment_gateway_commission" type="number" step="0.01" value="2.5">
+																</div>
+															</div>
+															<div class="col-md-6">
+																<div class="form-group">
+																	<label for="validationCustom01" class="mb-1">Delivery Charge (₹)</label>
+																	<input class="form-control" id="" name="delivery_charge" type="number" step="0.01" value="0">
+																</div>
+															</div>
 														</div>
 														
 														<div class="form-group">
