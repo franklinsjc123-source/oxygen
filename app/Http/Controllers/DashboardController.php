@@ -1344,7 +1344,7 @@ class DashboardController extends Controller
                 $salesTrendOrders = $groupedOrd;
                 $salesTrendCustomers = $groupedCust;
                 $salesTrendVisitors = $groupedVis;
-            } elseif ($diffDaysVendor > 31) {
+            } elseif ($diffDaysVendor > 7) {
                 $startDtVendor = new \DateTime($startDate);
                 $groupedLabels = [];
                 $groupedRev = [];
@@ -2142,7 +2142,7 @@ class DashboardController extends Controller
                 $salesTrendOrders = $groupedOrd;
                 $salesTrendCustomers = $groupedCust;
                 $salesTrendVisitors = $groupedVis;
-            } elseif ($diffDaysVendor > 31) {
+            } elseif ($diffDaysVendor > 7) {
                 $startDtVendor = new \DateTime($startDate);
                 $groupedLabels = [];
                 $groupedRev = [];
