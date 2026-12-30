@@ -2171,10 +2171,7 @@
                     position: 'left',
                     grid: { color: 'rgba(0,0,0,0.04)', drawBorder: false },
                     ticks: {
-                        font: { size: 11, weight: '500' },
-                        color: '#94a3b8',
-                        padding: 8,
-                        stepSize: 5
+                        display: false
                     },
                     beginAtZero: true,
                     min: 0,
@@ -2188,16 +2185,7 @@
                     position: 'right',
                     grid: { drawOnChartArea: false, drawBorder: false },
                     ticks: {
-                        font: { size: 11, weight: '500' },
-                        color: '#94a3b8',
-                        padding: 8,
-                        callback: function(value) {
-                            if (value >= 1000) {
-                                var kValue = value / 1000;
-                                return '₹' + (kValue % 1 === 0 ? kValue : kValue.toFixed(1)) + 'K';
-                            }
-                            return '₹' + value;
-                        }
+                        display: false
                     },
                     beginAtZero: true,
                     min: 0,
@@ -2313,6 +2301,12 @@
             salesCustomerChart.data.datasets[1].label = 'Sales Amount';
             salesCustomerChart.data.datasets[2].hidden = false;
         }
+
+        salesCustomerChart.data.datasets.forEach(function(ds) {
+            if (!ds.hidden && !ds.data.some(function(v) { return v > 0; })) {
+                ds.hidden = true;
+            }
+        });
 
         salesCustomerChart.update();
     }

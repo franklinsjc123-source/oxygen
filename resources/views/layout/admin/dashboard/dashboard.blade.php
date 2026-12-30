@@ -1334,14 +1334,13 @@ function renderPerformanceChart(leftTab, rightTab) {
                         display: false
                     },
                     ticks: {
+                        font: {
+                            weight: '600',
+                            size: 11
+                        },
                         callback: function(value) {
                             var label = this.getLabelForValue(value);
                             return (label && label.length > 15) ? label.substring(0, 15) + '...' : label;
-                        }
-                    },
-                    ticks: {
-                        font: {
-                            weight: '600'
                         }
                     }
                 }
