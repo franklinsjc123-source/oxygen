@@ -1334,6 +1334,12 @@ function renderPerformanceChart(leftTab, rightTab) {
                         display: false
                     },
                     ticks: {
+                        callback: function(value) {
+                            var label = this.getLabelForValue(value);
+                            return (label && label.length > 15) ? label.substring(0, 15) + '...' : label;
+                        }
+                    },
+                    ticks: {
                         font: {
                             weight: '600'
                         }
@@ -1628,6 +1634,7 @@ function renderDoubleChart(leftTab, rightTab) {
             position: 'left',
             min: 0,
             grid: { color: 'rgba(0,0,0,0.03)' },
+            ticks: { display: false },
             title: {
                 display: true,
                 text: leftTab === 'target' ? 'Revenue (₹)' : 'Customer Count'
@@ -1642,6 +1649,7 @@ function renderDoubleChart(leftTab, rightTab) {
             position: 'right',
             min: 0,
             grid: { drawOnChartArea: false },
+            ticks: { display: false },
             title: {
                 display: true,
                 text: 'Revenue (₹)'
@@ -1657,6 +1665,7 @@ function renderDoubleChart(leftTab, rightTab) {
         },
         plugins: [ChartDataLabels],
         options: {
+            layout: { padding: { top: 20 } },
             responsive: true,
             maintainAspectRatio: false,
             interaction: {
@@ -1666,7 +1675,12 @@ function renderDoubleChart(leftTab, rightTab) {
             plugins: {
                 datalabels: {
                     display: function(context) {
-                        return context.dataset.data[context.dataIndex] > 0;
+                        var val = context.dataset.data[context.dataIndex];
+                        if (!(val > 0)) return false;
+                        if (context.dataset.label && context.dataset.label.indexOf('Target') !== -1 && context.dataset.data.length > 5) {
+                            return context.dataIndex === context.dataset.data.length - 1;
+                        }
+                        return true;
                     },
                     align: 'top',
                     anchor: 'end',
