@@ -1131,15 +1131,15 @@
                             <canvas id="salesCustomerChart"></canvas>
                         </div>
                         <div style="display: flex; justify-content: center; gap: 24px; margin-top: 12px;">
-                            <div style="display: flex; align-items: center; gap: 6px;">
+                            <div id="legend-main-customer" style="display: flex; align-items: center; gap: 6px;">
                                 <span style="width: 20px; height: 10px; background: linear-gradient(180deg, rgba(66, 133, 244, 0.5) 0%, rgba(66, 133, 244, 0.05) 100%); border: 1.5px solid #4285F4; border-radius: 3px;"></span>
                                 <span style="font-size: 12px; color: #718096; font-weight: 600;">Customer</span>
                             </div>
-                            <div style="display: flex; align-items: center; gap: 6px;">
+                            <div id="legend-main-sales" style="display: flex; align-items: center; gap: 6px;">
                                 <span style="width: 20px; height: 3px; background-color: #F4A842; border-radius: 2px; position: relative;"><span style="position: absolute; width: 6px; height: 6px; background: #F4A842; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%);"></span></span>
                                 <span style="font-size: 12px; color: #718096; font-weight: 600;">Sales</span>
                             </div>
-                            <div style="display: flex; align-items: center; gap: 6px;">
+                            <div id="legend-main-revenue" style="display: flex; align-items: center; gap: 6px;">
                                 <span style="width: 20px; height: 3px; background-color: #E04B3A; border-radius: 2px; position: relative;"><span style="position: absolute; width: 6px; height: 6px; background: #E04B3A; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%);"></span></span>
                                 <span style="font-size: 12px; color: #718096; font-weight: 600;">Revenue</span>
                             </div>
@@ -2308,6 +2308,14 @@
             }
         });
 
+        var legCust = document.getElementById('legend-main-customer');
+        var legSales = document.getElementById('legend-main-sales');
+        var legRev = document.getElementById('legend-main-revenue');
+        if (legCust) legCust.style.display = salesCustomerChart.data.datasets[0].hidden ? 'none' : 'flex';
+        if (legSales) legSales.style.display = salesCustomerChart.data.datasets[1].hidden ? 'none' : 'flex';
+        if (legRev) legRev.style.display = salesCustomerChart.data.datasets[2].hidden ? 'none' : 'flex';
+
+        salesCustomerChart.options.scales.x.ticks.autoSkip = (currentChartViewMode !== 'location');
         salesCustomerChart.update();
     }
 
